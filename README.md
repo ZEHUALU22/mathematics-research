@@ -1,0 +1,51 @@
+# Mathematics research
+
+**ZeHua Lu** · Independent Researcher · [ORCID](https://orcid.org/0009-0000-2307-5599)
+
+This collection mirrors five preprints archived on Zenodo. The PDF links open the original files in this repository. Each DOI links to the cited version on Zenodo, including supplementary materials where available.
+
+[Gaussian analysis and voting](#gaussian-analysis-and-voting) · [Number theory](#number-theory) · [Extremal combinatorics](#extremal-combinatorics)
+
+[BibTeX citations](references.bib) · [SHA-256 checksums](SHA256SUMS)
+
+## Gaussian analysis and voting
+
+### [The three-cell standard simplex conjecture at positive correlation](gaussian-analysis/Triod.pdf)
+
+For three equal cells, the paper identifies the optimal Gaussian partition at every positive correlation and characterizes equality.
+
+2026-12-14 · [PDF](gaussian-analysis/Triod.pdf) · [DOI 10.5281/zenodo.25177958](https://doi.org/10.5281/zenodo.25177958)
+
+### [Balanced counterexamples to the Standard Simplex and Plurality is Stablest conjectures](gaussian-analysis/reserve_revised.pdf)
+
+For each fixed positive correlation and sufficiently many labels, the paper constructs balanced counterexamples to both conjectures.
+
+2026-12-16 · [PDF](gaussian-analysis/reserve_revised.pdf) · [DOI 10.5281/zenodo.25276618](https://doi.org/10.5281/zenodo.25276618)
+
+
+## Number theory
+
+### [Universal lower bounds for the lonely runner problem](number-theory/lonely.pdf)
+
+Uniform separation bounds for runners on a circle, including a positive lower bound on the proportion of time spent isolated.
+
+2026-12-14 · [PDF](number-theory/lonely.pdf) · [DOI 10.5281/zenodo.25190405](https://doi.org/10.5281/zenodo.25190405)
+
+### [Signed repunits and the Nagell–Ljunggren equation](number-theory/signed-repunits.pdf)
+
+The main classification is conditional on Hypothesis D. The short-exponent and diagonal results are independent of that hypothesis.
+
+2026-12-16 · [PDF](number-theory/signed-repunits.pdf) · [DOI 10.5281/zenodo.25247278](https://doi.org/10.5281/zenodo.25247278)
+
+
+## Extremal combinatorics
+
+### [Nine-vertex certificates and finite optimizers for Turán's tetrahedron problem](extremal-combinatorics/tetrahedron.pdf)
+
+A nine-vertex integer certificate gives an upper bound of 0.557073 on the tetrahedron density. The conjectured value is 5/9.
+
+2026-12-17 · [PDF](extremal-combinatorics/tetrahedron.pdf) · [DOI 10.5281/zenodo.25323190](https://doi.org/10.5281/zenodo.25323190)
+
+## Rights
+
+© 2026 ZeHua Lu. All rights reserved. Please cite the relevant version DOI when referencing a preprint.
