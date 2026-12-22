@@ -2,7 +2,7 @@
 
 **ZeHua Lu** · Independent Researcher · [ORCID](https://orcid.org/0009-0000-2307-5599)
 
-This collection mirrors five preprints archived on Zenodo. The PDF links open the original files in this repository. Each DOI links to the cited version on Zenodo, including supplementary materials where available.
+The preprints below are grouped by subject. PDF and TeX links open files in this repository. Where available, DOI links lead to the archived version and supplementary materials on Zenodo.
 
 [Gaussian analysis and voting](#gaussian-analysis-and-voting) · [Number theory](#number-theory) · [Extremal combinatorics](#extremal-combinatorics)
 
@@ -24,6 +24,12 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 
 ## Number theory
+
+### [Hilbert Functions and Low-Degree Coverings of Finite Sets of Integral Points](number-theory/hilbert-coverings.pdf)
+
+How much does the rank of a polynomial evaluation matrix tell us about a finite set of integral points? The paper uses this rank to bound the degrees and dimensions of varieties covering the set, combining generic projections with interpolation in finite local algebras.
+
+2026 · 19 pages · [PDF](number-theory/hilbert-coverings.pdf) · [TeX source](number-theory/hilbert-coverings.tex)
 
 ### [Universal lower bounds for the lonely runner problem](number-theory/lonely.pdf)
 
@@ -48,4 +54,4 @@ A nine-vertex integer certificate gives an upper bound of 0.557073 on the tetrah
 
 ## Rights
 
-© 2026 ZeHua Lu. All rights reserved. Please cite the relevant version DOI when referencing a preprint.
+© 2026 ZeHua Lu. All rights reserved. Please cite the version DOI where available.

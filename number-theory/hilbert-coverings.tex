@@ -1,0 +1,761 @@
+\documentclass[11pt,a4paper,reqno,oneside]{amsart}
+\usepackage[a4paper,textwidth=153mm,textheight=229mm,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,63,95}
+\usepackage[unicode,colorlinks,allcolors=linkblue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Hilbert Functions and Low-Degree Coverings of Finite Sets of Integral Points},
+ pdfsubject={Integral points, Hilbert functions and the determinant method},
+ pdfkeywords={integral points, Hilbert function, algebraic covering, determinant method, generic projection}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\poly}{T^{O_M(1)}}
+\newcommand{\NB}{N_B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.7em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\renewcommand{\footnotesize}{\small}
+\title[Hilbert functions and low-degree coverings]{Hilbert Functions and Low-Degree Coverings\\ of Finite Sets of Integral Points}
+\subjclass[2020]{Primary 11G35, 11D45. Secondary 13D40, 14G05, 14N05}
+\keywords{Integral points, Hilbert functions, determinant method, generic projections, algebraic coverings}
+\DeclareMathSizes{9}{10}{7}{5}
+\begin{document}
+\begin{abstract}
+Let $S$ be a nonempty finite set of integral points of height at most $B$, and let $J$ be the rank of polynomial evaluation on $S$ in degrees at most $h$. If $J<\binom{h+M}{M}$, we cover $S$ by irreducible varieties $V$ of dimension less than $M$ lying in its degree-$h$ closure. The largest degree and the ratio $J^{-1}\sum_V h^{\dim V}\deg V$ are bounded by powers of $\log(2B)$ depending only on $M$. With a loss of $B^\epsilon$ the individual degrees are bounded in terms of $M$ and $\epsilon$. The proof combines descent through generic projections with interpolation in finite local algebras. In fixed ambient dimension we also bound the number of integral points on a degree-$D$ component of equations of degree at most $g$ by $DgB^{\dim V-1}$ up to logarithmic factors, for $D$ above a logarithmic threshold. Smooth complete intersections attain this scale. A separate argument gives bounds in terms of the affine span for curves and for smooth points of surfaces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+A determinant argument often ends with a bound on the rank of a polynomial evaluation matrix. If the columns are all monomials of degree at most $h$ and the rank is less than the number of columns, there is a hypersurface of degree at most $h$ through the points. This observation uses only the existence of a relation. We ask what the \emph{value} of the rank tells us about the degrees and dimensions of a cover of the points.
+
+For $S\subset k^q$ write
+\[
+ H_{S,k}(h)=\dim_k\operatorname{im}\bigl(k[X_1,\ldots,X_q]_{\le h}
+                   \longrightarrow k^S\bigr).
+\]
+We omit $k$ when it is clear. Ranks are unchanged by extension of scalars. The degree-$h$ closure $\cl_h S$ is the common zero set of the kernel, taken over an algebraic closure. For a finite collection $\mathcal V$ of irreducible affine varieties define
+\[
+ \wt_h(\mathcal V)=\sum_{V\in\mathcal V}h^{\dim V}\deg V.
+\]
+Here and below degree means the degree of the projective closure. For instance, a line through more than $h$ points has weight $h$ and accounts for $h+1$ independent evaluations. More generally, if $\mathcal V$ covers $S$ and $\dim V<M$ for every member, the elementary Hilbert upper bound in Lemma~\ref{basic} gives
+\begin{equation}\label{necessary}
+ H_S(h)\le \sum_{V\in\mathcal V}H_V(h)
+ \le \sum_{V\in\mathcal V}\deg V\binom{h+\dim V}{\dim V}
+ \le M\wt_h(\mathcal V).
+\end{equation}
+Our main result gives a converse up to a power of a logarithm, with simultaneous control of every degree.
+
+\subsection{The covering theorem}
+Let $B\ge2$, put $T=\log(2B)$ and write $\NB(X)=\#(X\cap[-B,B]^q\cap\Z^q)$ for a set $X$ in affine $q$-space. Varieties in the covering theorems are geometric and need not be defined over $\Q$.
+
+\begin{theorem}[Integral covering]\label{main}
+Let $q,h\ge1$ and $M\ge2$ be integers. Suppose
+\begin{equation}\label{threshold}
+ S\subset[-B,B]^q\cap\Z^q,\qquad
+ J=H_S(h)<\binom{h+M}{M}.
+\end{equation}
+There is a finite cover $\mathcal V$ of $S$ by irreducible affine varieties over $\overline{\Q}$ contained in $\cl_h S$ and of dimension less than $M$, with
+\begin{equation}\label{mainpoly}
+ \deg V\le T^{C_M}\quad(V\in\mathcal V),\qquad
+ \wt_h(\mathcal V)\le T^{C_M}J .
+\end{equation}
+For every $\epsilon>0$ there is also such a cover with
+\begin{equation}\label{mainconstant}
+ \deg V\le D_*(M,\epsilon)\quad(V\in\mathcal V),\qquad
+ \wt_h(\mathcal V)\ll_{M,\epsilon}B^\epsilon J.
+\end{equation}
+All bounds are uniform in $q$ and $h$.
+\end{theorem}
+
+The strict inequality in \eqref{threshold} is the point at which one can exclude an $M$-dimensional component of the closure by rank alone. An $M$-dimensional variety has $M$ algebraically independent coordinates. Conversely, a product of $M$ sets of at least $h+1$ elements has full degree-$h$ rank in $\A^M$, by successive univariate interpolation. If $M$ is fixed and $q$ grows, a direct use of estimates in $q$ variables can lose much more than the factor in \eqref{mainpoly}.
+
+Over an arbitrary algebraically closed field of characteristic zero, Theorem~\ref{geo} gives a cover of weight at most $(2M)^{2M+2}J$. Its members can have large degrees and we do not require them to lie in $\cl_h S$. This geometric result supplies the initial reduction for Theorem~\ref{main}.
+
+\subsection{Counting by the degrees of defining equations}
+Call $V$ a component defined in degree at most $g$ if it is an irreducible component of the common zero set of a family of polynomials of degrees at most $g$. Other components, even of larger dimension, are allowed. This is the last partial degree condition of Walsh \cite[Def.~2.2]{W}. We distinguish $g$ from the geometric degree $D$.
+
+\begin{theorem}[Counting on a component]\label{dg}
+For each $r\ge2$ there are constants $c_r,C_r>0$ with the following property. Let $V\subset\A^r_{\C}$ be a component defined in degree at most $g$, with $\dim V=e\ge1$ and $\deg V=D$. If $D>T^{c_r}$, then
+\begin{equation}\label{dg-eq}
+ \NB(V)\ll_r Dg\,B^{e-1}T^{C_r}.
+\end{equation}
+\end{theorem}
+
+For comparison, Dehennin \cite[Thm.~8]{Deh} obtains a bound of order $D^2B^{e-1+1/D}$ up to logarithmic powers for irreducible affine varieties over $\Q$. In the range above, $B^{1/D}$ is bounded after taking $c_r\ge1$. A complete intersection of two degree-$g$ surfaces in $\A^3$ may have $D=g^2$. In this case the degree factor in \eqref{dg-eq} is $g^3$ in place of $g^4$. Proposition~\ref{complete} constructs smooth examples containing $g^3$ integral points. More generally, it gives sharpness up to logarithmic factors in each fixed codimension. Theorem~\ref{dg} follows from one auxiliary polynomial and does not require the descent or multiplier ideal arguments in the proof of Theorem~\ref{main}.
+
+\subsection{Relation to earlier work}
+The identity $H_{\cl_h S}(h)=H_S(h)$ is the finite-degree closure principle of Nie and Wang \cite[Prop.~5.2]{NW}. In fixed ambient dimension a single layer of components can be handled by the Hilbert function estimate of Chardin and Philippon \cite[Cor.~3]{CP}, in the form stated by Walsh \cite[Thm.~2.6]{W}. Indeed the union of the $e$-dimensional components of $\cl_h S$ has partial degree at most $h$. Applying that estimate at degree $2qh$ and rescaling by standard monomials gives a bound $\ll_q H_S(h)$ for their weight. Two issues arise here. We must remove the dependence on $q$, and a component can cease to be a component when a larger closed set is introduced. Lemma~\ref{slice} counts components at their first occurrence.
+
+The inverse sieve of Walsh \cite{WI,WA} and its extension to varieties by Menconi, Paredes and Sasyk \cite{MPS} obtain low-degree relations from restrictions on the number of residue classes occupied by a set. Our hypothesis concerns a single rank in characteristic zero. The argument itself identifies the residue classes that can support large local ranks and bounds the evaluation rank of their centres.
+
+Local determinant estimates in terms of Hilbert--Samuel functions occur, for example, in Liu \cite[Prop.~3.4]{Liu}. Binyamini, Cluckers and Kato \cite[Prop.~9]{BCK} separate points of low and high multiplicity on reductions of a hypersurface. Dehennin \cite[Lem.~2.4 and Prop.~2.5]{Deh} uses coordinate projections and pullbacks to obtain auxiliary hypersurfaces in arbitrary codimension. We use the image of integral polynomial evaluation on each finite residue class. Interpolation among its local quotients allows the auxiliary degree to be measured in units of $g$.
+
+\subsection{Structure of the proof}
+Section~\ref{descent} follows each point through a sequence of generic projections. When two adjacent local dimensions agree, the component through the point descends to the original space. Section~\ref{local} treats the arithmetic obstacle that the projected coordinates are indeterminates. Each prime has its own integral specialization, and a simultaneous test for small minors lets us return to characteristic zero after the residue classes have been selected. Section~\ref{chains} combines the cuts in a nested family. Section~\ref{proofmain} lifts a cover of the generic image, restores the original closure condition and proves the bounded-degree variant.
+
+Section~\ref{curves} gives the complete intersection examples and a separate application of the Wronskian method of Binyamini, Cluckers and Novikov \cite{BCN}. For curves of large affine span $R$ the resulting bound has degree factor $D^2/R$ with an absolute constant. Section~\ref{arithmetic} applies the covering theorem to simultaneous congruences arising from equal binomial coefficients.
+
+\section{Evaluation rank and generic projections}\label{descent}
+In this section $k$ is algebraically closed of characteristic zero. All zero sets are reduced, although the ideals used to define them may be nonradical. We use the affine Hilbert function defined in Section~\ref{intro}, which equals the homogeneous Hilbert function of the projective closure by homogenization. The empty set has rank zero and admits the empty cover.
+
+\subsection{Two Hilbert estimates}
+If $Z$ is a reduced projective variety and $\Gamma$ its reduced general hyperplane section, multiplication by the hyperplane form is injective on the homogeneous coordinate ring. The quotient surjects onto the homogeneous coordinate ring of $\Gamma$. Consequently
+\begin{equation}\label{difference}
+ H_Z(j)-H_Z(j-1)\ge H_\Gamma(j),\qquad H_Z(-1)=0 .
+\end{equation}
+
+\begin{lemma}\label{basic}
+Let $V$ be irreducible of dimension $e$ and degree $D$. For $d\ge0$,
+\begin{equation}\label{hilb}
+ H_V(d)\le D\binom{d+e}{e},\qquad
+ D>d\ \Longrightarrow\ H_V(d)\ge\binom{d+e+1}{e+1}.
+\end{equation}
+If $V$ has affine span dimension $R$, then $R\le D+e-1$.
+\end{lemma}
+\begin{proof}
+For the upper bound pass to global sections of $\mathcal O(d)$ on the projective closure. The kernel of restriction to a general hyperplane is the space of sections of the preceding twist. Bertini gives integral sections down to a curve, and the final section consists of $D$ distinct points. Starting with the constant sections in degree zero and summing the inequalities gives the stated bound. For $D>d$, powers of an affine linear form separating the last $D$ points give at least $i+1$ independent functions in each degree $0\le i\le d$. Sum \eqref{difference} $e$ times. The zero-dimensional case is immediate.
+
+For the span bound, a general hyperplane section of a positive-dimensional integral projective variety spans the hyperplane in its linear span. Indeed, any other linear form vanishing on the reduced section defines, on division by the hyperplane form, a regular function on the variety. The section is scheme-theoretically reduced by Bertini and the quotient is constant by properness. After $e$ sections the $D$ points therefore span dimension $R-e$.
+\end{proof}
+
+\begin{lemma}[Components in a chain]\label{slice}
+Let $Z_1\subseteq\cdots\subseteq Z_f=X\subseteq\A^a$ be closed sets, each given by equations of degrees at most $g$. For $0\le e<a$, let $\mathcal D_e$ be the set of distinct $e$-dimensional irreducible components appearing anywhere in the chain. For $1\le h\le g$,
+\begin{equation}\label{chain-est}
+ g^e\sum_{V\in\mathcal D_e}\deg V\le H_X(ag)
+ \le \lceil ag/h\rceil^a H_X(h).
+\end{equation}
+For any nonempty subcollection the first inequality holds with its union in place of $X$ and its own degree sum on the left.
+\end{lemma}
+\begin{proof}
+We first construct a separator at an isolated common zero $z$ in $c$ variables. Choose $c$ linear combinations $f_1,\ldots,f_c$ of the given equations that still isolate $z$. At each step one avoids the finitely many proper linear subspaces of combinations vanishing on a positive-dimensional local component. Put
+\[
+ R=k[y_1,\ldots,y_c]_{\mathfrak m_z},\qquad A_z=R/(f_1,\ldots,f_c).
+\]
+Changing one coordinate at a time gives
+\[
+ f_i(x)-f_i(y)=\sum_{j=1}^c B_{ij}(x,y)(x_j-y_j),\qquad \deg B_{ij}\le g-1 .
+\]
+The determinant $\Delta(x)=\det B(x,y)\in A_z[x]$ vanishes at every other common zero $w$. The matrix annihilates $w-y$ and at least one of its coordinates is a unit, so the adjugate identity applies.
+
+We claim that $\Delta(z)\ne0$ in $A_z$. The parameter sequences $f$ and $y-z$ are regular in $R$. Since $f(y)=B(z,y)(y-z)$, comparison of the two Koszul resolutions lifting the quotient $A_z\to k$ induces
+\[
+ \operatorname{Ext}_R^c(k,R)\longrightarrow
+ \operatorname{Ext}_R^c(A_z,R),\qquad 1\longmapsto\det B(z,y)
+\]
+under the usual identifications. The kernel of $A_z\to k$ has finite length. Its Ext groups below degree $c$ vanish by a composition series and the Koszul resolution of $k$. The displayed map is therefore injective. Applying a $k$-linear functional on $A_z$ that is nonzero on $\Delta(z)$ gives a separator of degree at most $c(g-1)$. This argument allows multiple isolated zeros.
+
+Now take $e$ general affine hyperplanes simultaneously for the whole chain. Each selected $V$ contributes $\deg V$ distinct points, isolated in the section of the first layer in which $V$ occurs. The contributions are pairwise disjoint, since the intersection of distinct $e$-folds has dimension below $e$. At its first layer a component meets every other component in a proper subset, also avoided by the section. The separator of each point in that layer, with $c=a-e$, vanishes at all earlier points by nesting. In order of first occurrence the resulting evaluation matrix is triangular with nonzero diagonal.
+
+Thus the last section of the selected union has full rank from degree $c(g-1)$ onwards. Summing \eqref{difference} gives the factor
+\[
+ \binom{ag-c(g-1)+e}{e}\ge g^e
+\]
+in degree $ag$. This proves the first assertion, including the case $e=0$. For the second use a degree-compatible monomial order. Dividing the exponents of a standard monomial by $\lceil ag/h\rceil$ and rounding down yields a divisor, hence a standard monomial of degree at most $h$. Each image has at most $\lceil ag/h\rceil^a$ preimages.
+\end{proof}
+
+\subsection{A descent lemma}
+A generic matrix has algebraically independent entries over $k$. Write $A$ for a generic $a\times q$ matrix, $K=\overline{k(A)}$, and $X_A=\cl_d(AU)$ for a fixed finite set $U\subset k^q$. The degree-$d$ relations have a basis over $k(A)$ by linear algebra. For a surjection $\pi:k^a\to k^{a-1}$ we have
+\begin{equation}\label{functorial}
+ \pi X_A\subset X_{\pi A},\qquad X_{gA}=gX_A\quad(g\in\mathrm{GL}_a(k)).
+\end{equation}
+We call directions and projections defined over $k$ constant.
+
+A fixed constant direction is in general position for the components of $X_A$ for the projection properties below. To see this, first choose a direction good for all the finitely many components at once. The conditions are open and a good constant direction exists by Zariski density of $k$-points over $K$. The parameter change $A\mapsto gA$ extends to a field automorphism of $K$. By \eqref{functorial}, the good-direction statement for all components transfers to every constant direction. The same argument applies to two-planes. In particular, on components of dimension $e\le a-2$, projection along a fixed direction is finite onto its closed image, since the centre avoids the projective closure at infinity. A fixed two-plane intersects the tangent space at the generic point trivially, since $e+2\le a$.
+
+\begin{lemma}[Descent of a component]\label{lift}
+Let $Y$ be an irreducible component of $X_A$ of dimension $e\le a-2$. Suppose that for every constant surjection $\pi:k^a\to k^{a-1}$, the image $\pi Y$ is an irreducible component of $X_{\pi A}$ of dimension $e$. Then there is an irreducible $V\subset\A^q$ defined over $k$ such that
+\[
+ Y=A(V_K),\qquad \dim V=e,\qquad \deg V=\deg Y.
+\]
+For every $u\in k^q$, $Au\in Y$ implies $u\in V$.
+\end{lemma}
+\begin{proof}
+Let $y$ be the generic point of $Y$, let $E=K(y)$, and write $e_i$ for the standard coordinate vectors of $k^a$.
+
+\smallskip\noindent\emph{Lifting parameter derivatives.}
+Fix a nonzero $v\in k^a$ and a quotient $\pi$ with kernel $kv$. The derivation $\sum_i v_i\partial/\partial A_{ij}$ of $K$ kills the algebraic closure of $k(\pi A)$ inside $K$. By the component hypothesis the ideal of $\pi Y$ is defined over this subfield. Hence the derivation extends to $K(\pi y)$ fixing $\pi y$, by differentiating coefficients in the coordinate ring and passing to fractions. Since $E/K(\pi y)$ is finite separable, the extension to $E$ is unique. Its value on $y$ belongs to $Ev$.
+
+Write $D_{ij}$ for this extension with $v=e_i$, and $D_{ij}y=b_{ij}e_i$. For $i\ne l$ compare $D_{ij}+D_{lj}$ with the lift along $e_i+e_l$. Their difference is a $K$-derivation of $E$. Its value on $y$ is tangent to $Y$ and supported on coordinates $i,l$, hence zero by general position. Thus $b_{ij}=b_{lj}=b_j$. Similarly the commutator $[D_{ij},D_{ls}]$ vanishes on $K$ and is supported on these two coordinates when applied to $y$. Its $l$th coordinate gives
+\begin{equation}\label{constant}
+ D_{ij}b_s=0\qquad\text{for every }i,j,s.
+\end{equation}
+
+\smallskip\noindent\emph{Recovering the original coordinates.}
+Put $g_t=I+tE_{il}$, where $E_{il}$ is a matrix unit. If $F(A;y)$ is a relation in the reduced ideal of the whole $X_A$ over $k(A)$, then
+$F(g_tA;g_t y)=0$. For constant $t$ with $g_t$ invertible this follows by parameter change and \eqref{functorial}, and therefore holds identically in $t$. Differentiate at zero and subtract the result of applying $\sum_j A_{lj}D_{ij}$ to $F(A;y)=0$. It follows that
+\[
+ \left(y_l-\sum_j A_{lj}b_j\right)e_i
+\]
+annihilates the gradients of all these relations. Over the perfect field $k(A)$ the reduced ideal stays reduced after extension. At the generic point of $Y$ it gives exactly the tangent space of $Y$. Thus the vector vanishes and $y=Ab$.
+
+\smallskip\noindent\emph{Descent to the constant field.}
+We have $K(b)=E$. For each degree the vector space of coefficient rows of relations on $b$ is stable under every partial derivative on $K$ by \eqref{constant}. Differentiate a reduced row echelon basis. The resulting rows have all pivot entries zero and still lie in the space, hence vanish. The common field of constants in $K$ is $k$. Indeed the monic minimal polynomial of a constant over $k(A)$ has constant coefficients by differentiation and minimality. The equations of $b$ therefore descend to $k$, defining an irreducible variety $V$ of dimension $e$.
+
+Only now do we regard $A$ as a generic projection of a fixed variety. The projective map $[x_0:x]\mapsto[x_0:Ax]$ has centre disjoint from the closure of $V$ and is finite there, since it pulls back the hyperplane bundle to an ample bundle. Its affine image is closed and equals $Y$. Each pair of distinct affine points $v,w$ imposes $a$ independent conditions $A(v-w)=0$. The locus of colliding pairs for generic $A$ has dimension at most $2e-a<e$. The map is thus birational in characteristic zero, and the degree formula gives $\deg V=\deg Y$. For a fixed $u\notin V$, the analogous incidence with $A(v-u)=0$ has generic fibre dimension at most $e-a<0$, proving the last assertion.
+\end{proof}
+
+\subsection{A cover with no dependence on the ambient dimension}
+\begin{theorem}\label{geo}
+For a finite $S\subset k^q$ with $J=H_S(h)<\binom{h+M}{M}$, there is a finite cover by irreducible varieties in $\A^q$ of dimension less than $M$ with
+\[
+ \wt_h(\mathcal V)\le (2M)^{2M+2}J .
+\]
+\end{theorem}
+\begin{proof}
+Let $A_a$ be the first $a$ rows of a generic $2M\times q$ matrix, where $M\le a\le2M$. Set $X_a=\cl_h(A_aS)$. We have
+$H_{X_a}(h)=H_{A_a S}(h)\le J$. Hence $X_M$ is proper. A constant projection dropping one dimension sends a component of dimension $e$ to an image of dimension $\min(e,a-1)$, by the general position argument above. Induction using \eqref{functorial} gives $\dim X_a<M$. For $a>M$ the projections are therefore finite on every component.
+
+For $u\in S$, the numbers $\dim_{A_a u}X_a$ are nonincreasing in $a$ and take values in $\{0,\ldots,M-1\}$. There is an adjacent pair with equal values $e$. Choose a component $Y$ through $A_a u$ of dimension $e$ at the larger index. For every constant projection $\pi$ the matrix $\pi A_a$ is generic and $u$ is constant. Thus the local dimension of $X_{\pi A_a}$ at $\pi A_a u$ is still $e$. The closed image $\pi Y$ has dimension $e$ and must be a component. Lemma~\ref{lift} applies.
+
+Use just one lift for each selected pair $(a,Y)$. It contains every point assigned to that pair. For each $a,e$, Lemma~\ref{slice} with $g=h$ bounds the weight by $a^a J$. There are at most $M^2$ choices of $(a,e)$, giving the assertion.
+\end{proof}
+
+\begin{cor}[Reduction of the size parameters]\label{compress}
+For $S$ satisfying \eqref{threshold}, if $h\ge B$ then $|S|\ll_M J$. If $h<B$, then $|S|\ll_M B^{2M}$, and after an affine identification of its span we can retain at most $J$ original coordinates.
+\end{cor}
+\begin{proof}
+Coordinate slicing gives, for every irreducible $e$-fold of degree $D$,
+\begin{equation}\label{trivial}
+ \NB(V)\le D(2\lfloor B\rfloor+1)^e .
+\end{equation}
+Indeed slice a nonconstant coordinate at each possible integer and apply B\'ezout and induction. Apply this to Theorem~\ref{geo} to get $|S|\ll_M \max(1,B/h)^{M-1}J$, and use \eqref{threshold}. Finally choose a basis of the coordinate restrictions modulo constants from the original coordinates. The resulting projection is an affine isomorphism on the span, with affine inverse there. It preserves degree, rank and the closure in question, since all linear relations of $S$ vanish on $\cl_h S$.
+\end{proof}
+
+\section{Integral evaluation and auxiliary polynomials}\label{local}
+We now prove the cutting result used in both main theorems. We call a polynomial a \emph{proper cut} for $U\subset V$ if it vanishes on $U$ and its restriction to $V$ is nonzero. There is such a polynomial of degree at most $a$ precisely when $H_U(a)<H_V(a)$.
+
+\subsection{The local quotient}
+Let $P\subset\Z^m$ be finite and $p$ prime. For each occupied residue class $y\in\F_p^m$ let $P_y$ be the set of points reducing to $y$. Fix an integral lift $\tilde y$, let $R=\Z_{(p)}$ and set
+\begin{align*}
+ E_y&=\operatorname{im}\bigl(R[X_1,\ldots,X_m]\longrightarrow R^{P_y}\bigr),\\
+ I_y&=(X_1-\tilde y_1,\ldots,X_m-\tilde y_m)E_y,\\
+ j_y(u)&=\dim_{\F_p} E_y/(pE_y+I_y^u),\qquad u\ge1.
+\end{align*}
+We use the same letter for a polynomial and its evaluation in $E_y$. The ideal defining the last quotient is independent of the lift, as can be seen after reduction modulo $pE_y$. The order of the operations matters. For $P_y=\{0,p\}\subset\Z$, the image is free on $1,X$ with $X^2=pX$. Thus $j_0(2)=2$, whereas evaluating on the reduced set $\{0\}$ gives rank one.
+
+\begin{lemma}[Local divisibility and interpolation]\label{jets}
+Let $\Delta$ be a determinant of order $s$ obtained by evaluating integral polynomials on points in $P_y$. Then
+\begin{equation}\label{divis}
+ v_p(\Delta)\ge u\max(0,s-j_y(u)).
+\end{equation}
+Suppose that $y_1,\ldots,y_v$ are occupied centres with independent evaluation rows in degree at most $b$ over $\F_p$. Then
+\begin{equation}\label{many}
+ \sum_{i=1}^v j_{y_i}(u)\le H_P((b+1)u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The evaluation image is finite free over $R$ as a submodule of a finite free module over a principal ideal domain. Lift a basis of the truncated quotient. By Nakayama's lemma the lifts generate $E_y/I_y^u$ over $R$. Write each column as a linear combination of the lifted columns plus a column from $I_y^u$. In any nonzero term of the multilinear expansion at most $j_y(u)$ columns can come from the span of the lifts. Every other column is divisible entrywise by $p^u$, proving \eqref{divis}.
+
+For \eqref{many} take integral lifts $L_i$ of interpolators of degree at most $b$ with $L_i(y_j)=\delta_{ij}$ modulo $p$. In the $i$th quotient $L_i^u$ is a unit since its residue is one modulo the nilpotent difference ideal. In every other selected quotient it is zero. The products of $L_i^u$ with the shifted monomials of degree below $u$ therefore span the direct sum of the quotients. These products have degree less than $(b+1)u$. The map factors through the integral evaluation image on $P$ in degrees at most $(b+1)u$, reduced modulo $p$ times that image. Its dimension equals the characteristic-zero rank by freeness.
+\end{proof}
+
+\subsection{Specializing a generic matrix}
+Fix $m,L$ and assume in the remainder of this section that
+\begin{equation}\label{size}
+ S\subset[-B,B]^q\cap\Z^q,\qquad \max(q,|S|)\le B^L .
+\end{equation}
+Let $A$ be a generic $m\times q$ matrix, put $b=\lceil T^{m+3}\rceil$, and denote the degree-$d$ monomial evaluation matrix on $AS$ by
+\[
+ \mathcal M_d(A)=\bigl((Ax)^\alpha\bigr)_{x\in S,\ |\alpha|\le d}.
+\]
+The minors belong to $\Z[A]$. We need uniform control over subsets of rows that will themselves depend on the reductions of $A$.
+
+\begin{lemma}[Simultaneous detection of minors]\label{test}
+For sufficiently large $B$ there are a set $\mathcal P$ of primes $p\le T^{C(m,L)}$ and matrices $A_p\in\F_p^{m\times q}$ such that each nonzero square minor of $\mathcal M_b(A)$ is nonzero at $A_p$ modulo $p$ for at least one $p\in\mathcal P$.
+\end{lemma}
+\begin{proof}
+Put $n=\binom{b+m}{m}$. Each minor has degree at most $bn$ in the matrix entries. The sum of the absolute values of its coefficients is at most $n!(qB)^{bn}$ by expansion of the determinant. There are at most $2^n(1+|S|)^n$ minors. By \eqref{size} the logarithm of this count, the log of the coefficient bound and $bn$ are all at most $T^K$ for a constant $K=K(m,L)$ and large $B$.
+
+Take all primes in $[T^{K+3},2T^{K+3}]$. For any fixed nonzero minor at most $T^K/\log 2$ primes divide a chosen nonzero coefficient. By the prime number theorem at least $3T^K$ primes remain for that minor. Choose $A_p$ independently and uniformly at each prime. For each remaining prime the polynomial zero bound over $\F_p$ gives probability of vanishing at most $bn/p\le1/2$. Summing the failure probabilities over the minors gives at most $\exp(T^K)2^{-3T^K}<1$.
+\end{proof}
+
+The next lemma treats a different degree, potentially much larger than $b$. At this degree we need preserve the ranks of only one partition at a time.
+
+\begin{lemma}[Lifting one partition]\label{intlift}
+Fix $p\in\mathcal P$ and $U\subset S$. Write $U_y=\{x\in U:A_px=y\}$, using reduction modulo $p$ on the right. For $1\le a\le mB^c$, where $c>0$ is fixed, there is an integral lift $A'_p$ of $A_p$ with
+\begin{equation}\label{local-lift}
+ H_{A'_pU_y}(a)=H_{AU_y}(a)\quad(\forall y),\qquad
+ \max_{x\in S}\|A'_p x\|_\infty\le B^{O_{m,L,c}(1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each nonempty class take one nonzero minor in the corresponding rows of $\mathcal M_a(A)$ of order equal to the generic rank. The product of the chosen minors is nonzero and has degree at most $p^m a\binom{a+m}{m}$. Substituting $\widetilde A_p+pZ$ for $A$ preserves nonvanishing as a polynomial in $Z$ over $\Q$, where the entries of $\widetilde A_p$ are in $[0,p-1]$. An integral grid from zero to this degree in each variable contains a nonzero evaluation, by univariate interpolation in succession. This proves the height estimate. The chosen minors preserve rank since specialization cannot increase the generic rank.
+\end{proof}
+
+\subsection{Cutting on the scale of the defining equations}
+\begin{prop}\label{cut}
+Assume \eqref{size}. Let $k$ be an algebraically closed field of characteristic zero, and let $V\subset\A^m_{\overline{k(A)}}$ be an irreducible component defined in degree at most $g\le B^c$. If $D=\deg V>b$, then $AS\cap V$ admits a proper cut on $V$ of degree at most $gT^{O_{m,L,c}(1)}$.
+\end{prop}
+\begin{proof}
+Write $e=\dim V$, $U=\{x\in S:Ax\in V\}$ and $a=mg$. Since $D>b$, we have $1\le e<m$. We may take $B$ sufficiently large. For bounded $B$, use a product of hyperplanes through the individual points, each avoiding the generic point of $V$, and apply \eqref{size}. We may also take $U\ne\varnothing$.
+
+\smallskip\noindent\emph{The local estimate.}
+For each test prime choose the lift from Lemma~\ref{intlift} and apply Lemma~\ref{jets} to $P=A'_pU$. Write $u=\lceil C_0aT\rceil$, with $C_0$ depending only on $m,L,c$. We claim that
+\begin{equation}\label{smallrank}
+ H_{AU_y}(a)=H_{P_y}(a)\le2j_y(u).
+\end{equation}
+Otherwise choose a nonzero integer minor of order $s=H_{P_y}(a)>2j_y(u)$. Its log absolute value is at least $us\log 2/2$ by \eqref{divis}. The upper bound from \eqref{local-lift} is $s(O_{m,L,c}(aT)+\log s)$, with $s\le\binom{a+m}{m}$. Choose $C_0$ large enough to contradict this. The matrices $A'_p$ can vary with $U$ and $p$. We have specialized only the evaluation matrix, so no reduction of $V$ is needed.
+
+\smallskip\noindent\emph{Classes with small local quotient.}
+If $j_y(u)<Dg^e/3$, then \eqref{smallrank} and Lemma~\ref{slice} give
+\[
+ H_{AU_y}(a)<Dg^e\le H_V(a).
+\]
+Choose a proper cut in degree at most $a$ on $V$ containing $AU_y$. Over all primes and all such classes the degree of the product is at most $a\sum_{p\in\mathcal P}p^m\ll_{m,L}gT^{O_{m,L}(1)}$.
+
+\smallskip\noindent\emph{The remaining points.}
+Let $Y_p$ be the set of centres where $j_y(u)\ge Dg^e/3$. Choose a row basis of their degree-$b$ evaluations over $\F_p$. With $d=(b+1)u$, equation \eqref{many} gives
+\begin{align}
+ H_{Y_p,\F_p}(b)
+ &\le \frac{3H_P(d)}{Dg^e}
+ \le \frac{3H_{AU}(d)}{Dg^e}
+ \le \frac{3H_V(d)}{Dg^e}
+ \ll_{m,L,c} b^e T^e .\label{centres}
+\end{align}
+Here the second inequality only uses that rank cannot increase on specialization at $A'_p$. The final estimate follows from \eqref{hilb} and $d\ll_{m,L,c} bgT$.
+
+Define $U_*=\{x\in U:A_p x\in Y_p\text{ for all }p\in\mathcal P\}$. If $H_{AU_*}(b)$ exceeded the common upper bound in \eqref{centres}, a larger nonzero minor on these rows would remain nonzero at one of the $A_p$ by Lemma~\ref{test}. Its rows are evaluations at centres in $Y_p$, a contradiction. This is where the simultaneous assertion of that lemma is necessary. By \eqref{hilb},
+\[
+ H_{AU_*}(b)\ll_{m,L,c} b^eT^e
+       <\binom{b+e+1}{e+1}\le H_V(b)
+\]
+for large $B$, since $b/T^e\to\infty$. One more proper cut of degree at most $b$ covers the remaining points. The product of all the cuts stays nonzero on $V$ by irreducibility.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dg}]
+If $g\ge B$, \eqref{trivial} suffices. Otherwise let $S$ consist of the integral points of $V$ in the box. Take $k=\C$, $m=q=r$, $c=1$ and $L$ large in terms of $r$ in Proposition~\ref{cut}. The generic matrix is invertible. Thus $AV$ is a component defined in degree at most $g$ and has degree $D$. Take $c_r$ so that $T^{c_r}\ge\lceil T^{r+3}\rceil$ for $B\ge2$. Pulling the proper cut back from $AV$ gives a degree-$gT^{O_r(1)}$ polynomial through $S$ nonzero on $V$. This existence statement descends to $\C$ by the rank criterion for a proper cut. B\'ezout bounds the sum of degrees of the resulting $(e-1)$-folds by $DgT^{O_r(1)}$. Applying \eqref{trivial} to them proves \eqref{dg-eq}.
+\end{proof}
+
+\section{Components in a nested sequence}\label{chains}
+Retain \eqref{size} and the notation of Section~\ref{local}, now with $k=\overline{\Q}$. Multiplying auxiliary polynomials over all components would introduce a factor depending on their number. Instead we order the components at each layer and use the resulting polynomials as separate equations. Lemma~\ref{slice} will account for the whole chain at once.
+
+\subsection{Separating components in one direction} All constructions can be made over $\overline{\Q(A)}$, using an embedding into $\C$ for the vanishing theorem. Existence of a polynomial of bounded degree under linear vanishing and nonvanishing conditions descends by linear algebra.
+
+\begin{lemma}[Ordered separation]\label{order}
+For the irreducible components of a proper algebraic set $X\subset\A^m$ defined in degree $\le g$, one can choose numbers $\lambda_V>0$ and polynomials $R_V$ of degree at most $(m+1)g$ not identically zero on $V$ and vanishing identically on every other $W$ with $\lambda_W\le\lambda_V$.
+\end{lemma}
+\begin{proof}
+Homogenize the equations to degree $g$ and let $\mathfrak a$ be the resulting ideal sheaf on $\PP^m$. Use the log canonical threshold at the generic point of $V$ for $\lambda_V$. It is positive rational and at most $m$ by blowing up the smooth generic locus. For a fixed $V$, choose a homogeneous form $G$ vanishing on all $W\ne V$ with $\lambda_W\le\lambda_V$ and nonzero at the generic point of $V$. Such a form exists by taking a product of equations, since no component contains another. Use $G=1$ if this collection is empty. There is no bound needed on $d=\deg G$. Fix a small positive rational $\eta$ with $\eta d<1/2$. For rational $\theta$ just below $\lambda_V$ the multiplier ideal
+$\mathcal J(\mathfrak a^\theta(G)^\eta)$ is the unit ideal generically on $V$ and is contained in the ideal of every competitor. Indeed, on a common log resolution a divisor computing $\lambda_W$ has discrepancy coefficient $k$, orders $s>0,t>0$ on $\mathfrak a,G$, and $\lambda_W s=k+1$. The positivity of $t$ follows because the centre of the divisor is $W$ at its generic point. We may impose
+\[
+ (\lambda_V-\theta)s<\eta t
+\]
+for all the finitely many chosen divisors. It follows that $\theta s+\eta t\ge k+1$ even when $\lambda_W=\lambda_V$. Every local section of the multiplier ideal must therefore vanish at each such generic point. The perturbation by $G$ is what permits equality of thresholds.
+
+For clarity, replace $\mathfrak a^\theta$ by sufficiently many general members of the generating system with equal coefficients below one summing to $\theta$. On the resolution the moving parts are free and meet the fixed divisors with normal crossings, so the multiplier ideal is unchanged \cite[Ex.~1.11]{Laz}. The resulting rational divisor $\Delta$ has degree $\theta g+\eta d$. For $1\le i\le m$ the divisor $((m+1)g+m+1-i)H-\Delta$ is ample, with $H$ the hyperplane class. Nadel vanishing and the Castelnuovo--Mumford lemma \cite[Thm.~2.4 and Lem.~2.13]{Laz} give global generation of $\mathcal J(\Delta)((m+1)g)$. Indeed the higher cohomology in degree $i$ of its twist by $-i$ vanishes since $K_{\PP^m}=-(m+1)H$. A section generating at the generic point of $V$ dehomogenizes to the required $R_V$.
+\end{proof}
+
+\subsection{Reducing the first local dimension}
+\begin{prop}\label{projected}
+If $X=\cl_h(AS)$ is proper and $h\le B$, then $AS$ has a cover inside $X$ of weight at most $T^{O_{m,L}(1)} H_X(h)$ and individual degrees at most $b$ for large $B$.
+\end{prop}
+\begin{proof}
+Start with the one-term chain $X$, with $g=h$. In a current chain
+\[
+ \varnothing=Z_0\subseteq Z_1\subseteq\cdots\subseteq Z_f=X
+\]
+defined in degree at most $g$, write $i(x)=\min\{i:x\in Z_i\}$ for each uncovered $x\in AS$. Its assigned dimension is $\dim_x Z_{i(x)}$, the largest dimension of a component of this first layer through $x$. Let $e$ be the largest assigned dimension. Keep all dimension-$e$ components of degree $\le b$ from the chain, counting each once. For $e=0$ this finishes the process.
+
+In each $Z_i$ process those dimension-$e$ components $V$ of degree $>b$ first occurring here. They are not contained in $Z_{i-1}$, since otherwise they would already be components. Choose an equation $G_V$ of degree $\le g$ for $Z_{i-1}$ nonzero on $V$ (use $1$ for the empty set). With the cut $F_V$ from Proposition~\ref{cut} and the separator for $Z_i$, set
+\[
+ E_V=G_VR_VF_V .
+\]
+This polynomial vanishes on $Z_{i-1}$ and cuts $V$ properly. Insert between $Z_{i-1}$ and $Z_i$ the increasing chain
+\[
+ Z_{i,\alpha}=Z_i\cap\bigcap_{V:\lambda_V\ge\alpha}\{E_V=0\},
+\]
+where $V$ ranges over the processed components at $i$ and $\alpha$ runs through their thresholds in increasing order.
+
+Consider a point $x$ of assigned dimension $e$ first appearing at $i$ and still uncovered. Every dimension-$e$ component of $Z_i$ through $x$ occurs for the first time here, since otherwise $x\in Z_{i-1}$. Each has degree greater than $b$, so all of them are processed. Take $V_0$ with smallest threshold among these. At $\alpha=\lambda_{V_0}$ the point remains by $F_{V_0}$ and the vanishing of every other imposed separator on $V_0$. Each dimension-$e$ component through it is cut properly by its own equation. Consequently $\dim_x Z_{i,\alpha}<e$. If $x$ already occurs in an earlier new layer, the local dimension there can only be smaller. Inserting layers cannot increase the assigned dimension of any other point either.
+
+There are at most $m$ rounds, including the final collection of isolated points. Fix $c=2$ in Proposition~\ref{cut} from the outset. For some $K=K(m,L)$ each round replaces $g$ by at most $gT^K$. The bound $hT^{mK}\le B^2$ holds for large $B$, so the chosen value of $c$ suffices throughout. By Lemma~\ref{slice}, the components kept in each round have weight at most
+\[
+ (h/g)^e H_X(mg)\le (h/g)^e\lceil mg/h\rceil^m H_X(h)
+ \le T^{O_{m,L}(1)}H_X(h).
+\]
+This estimate is independent of the length of the chain.
+\end{proof}
+
+\section{Proof of the integral covering theorem}\label{proofmain}
+
+We return to \eqref{threshold}. By Corollary~\ref{compress} the cover by points suffices for $h\ge B$, and also for bounded $B$ after changing the constants. In the remaining range we may assume \eqref{size} with $L$ depending only on $M$. A singleton can always be covered by itself.
+
+\subsection{Lifting from a fixed number of coordinates}
+We shall first prove \eqref{mainpoly} without requiring containment in $\cl_h S$. Let $m=M+1$ and $A$ be a generic $m\times q$ matrix. We have
+\[
+ H_{\cl_h(AS)}(h)=H_{AS}(h)\le J<\binom{h+M}{M}.
+\]
+Thus $\dim\cl_h(AS)<M$ by algebraic independence of coordinates. Proposition~\ref{projected} supplies a cover of $AS$ of weight at most $\poly J$, each member having degree at most $b=\lceil T^{m+3}\rceil$.
+
+An arbitrary irreducible subvariety of the projection space need not descend to the original space. We prepare each member for Lemma~\ref{lift} by testing it at its own degree. We use the following elementary separation property.
+
+\begin{lemma}\label{define}
+If $Y\subset\A^m$ is irreducible of degree $D$, then $\cl_D Y=Y$.
+\end{lemma}
+\begin{proof}
+It suffices to separate a given exterior point $z$ from the projective closure $\overline Y$. Write $e=\dim Y$. In the hypersurface case use its equation. In higher codimension take a general projective $(m-e-1)$-plane through $z$. It misses $\overline Y$, since the family through each additional point has codimension $e+1$ in the family through $z$. Project to $\PP^{e+1}$ from a hyperplane of this plane missing $z$. The projection of $\overline Y$ is finite and its image is a hypersurface of degree at most $D$. The image of $z$ lies outside it. Pull back a defining equation and dehomogenize.
+\end{proof}
+
+For each member $Y$ write $D=\deg Y$ and $U=\{x\in S:Ax\in Y\}$. Discard empty pieces. If $H_{AU}(D)<H_Y(D)$, choose a proper cut of degree at most $D$ through $AU$. Replace $Y$ by the irreducible components of the intersection. Their degree sum is at most $D^2$ by B\'ezout. Repeat with the newly assigned sets. Dimension decreases at each replacement, so there are fewer than $M$ replacements along any branch. Each new degree is at most $b^{2^M}$ and each replacement multiplies the local weight by at most the parent degree. Both the final degrees and the total weight loss are therefore bounded by $\poly$.
+
+For a terminal member the equality of ranks implies equality of the relation spaces in degree $D$, as $AU\subset Y$. Lemma~\ref{define} gives $Y=\cl_D(AU)$. For a constant surjection $\pi:k^m\to k^{m-1}$, the general position argument in Section~\ref{descent} applies to this closure. Its image $\pi Y$ is closed of the same dimension and has degree at most $D$. Every degree-$D$ relation on $\pi AU$ pulls back to one on $AU$, thus vanishes on $Y$ after pullback. It follows that
+\[
+ \pi Y\subseteq\cl_D(\pi AU)\subseteq\cl_D(\pi Y)=\pi Y.
+\]
+The set $U$, although selected using the generic matrix, is a subset of the original constant points. It is fixed in the parameter automorphisms of Lemma~\ref{lift}. That lemma now lifts each terminal member with its degree and assigned points, proving the claimed cover without containment.
+
+\subsection{Restoring the original closure}
+Write $X=\cl_h S$. Suppose that a lifted member $V$ of dimension $e$ and degree $D$ meets $S$ but is not contained in $X$. Then $e\ge1$ and some equation of degree at most $h$ defining $X$ cuts $V$ properly. The intersection has degree sum at most $Dh$ in dimension $e-1$. For $S'=V\cap S$ and $k=2eDh$, Lemma~\ref{basic} yields
+\begin{equation}\label{rerank}
+ H_{S'}(k)\le Dh\binom{k+e-1}{e-1}
+     <\binom{k+e}{e},
+\end{equation}
+where the ratio of the two binomial coefficients, larger to smaller, is $(k+e)/e$.
+
+For $e=1$ use at most $Dh$ points. For $e\ge2$ apply the version just proved without containment at scale $k$ and with parameter $e$. All replacement members have dimension less than $e$ and degrees at most $\poly$. As $k\ge h$, their total weight at $h$ is bounded by
+\[
+ \poly H_{S'}(k)\ll_M \poly D^e h^e .
+\]
+Relative to the original weight $Dh^e$ the loss is again a power of $T$, since $D\le\poly$. Discard members containing no assigned points and test the others against the same $X$. The replacement varieties need not lie in their parents, but their dimensions strictly decrease. In fewer than $M$ steps along each branch all members are contained in $X$. This proves \eqref{mainpoly}.
+
+\subsection{Degrees bounded independently of the box}
+We next give an explicit admissible value of $D_*(M,\epsilon)$ in \eqref{mainconstant}. For this step the use of only $e+1$ projected coordinates on an $e$-fold is important.
+
+\begin{lemma}\label{smallmap}
+Let $V\subset\A^q$ be irreducible of dimension $e\ge1$ and degree $D\ge2$. There is an integral linear map $P:\A^q\to\A^{e+1}$ such that $\overline{P(V)}$ is a hypersurface of degree $D$. At most $D+e-1$ columns are nonzero and the entries have absolute value at most
+\[
+ e+(D-1)\binom{D+e}{e+1}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{basic} choose at most $D+e-1$ original coordinates inducing an affine isomorphism on the span. A generic projection of the resulting variety to $\A^{e+1}$ gives a degree-$D$ hypersurface by the incidence and degree argument at the end of Lemma~\ref{lift}. Hence all monomials of degree at most $D-1$ are independent there. Their rank is witnessed on finitely many points of $V$ over the constant field, by Zariski density after extension. The resulting evaluation determinant has degree at most $(D-1)\binom{D+e}{e+1}$ in the matrix entries. Multiply by a nonzero order-$e$ minor of the map on the tangent space at a fixed smooth point. Choosing entries from zero to the product's degree preserves both nonvanishings by interpolation. The image has dimension $e$ and degree at most $D$ by linear projection. A smaller degree would give a dependence among the selected monomials.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Choose
+\begin{equation}\label{explicit}
+ \rho=\min\left\{\frac12,\frac{\epsilon}{4(M^2+1)}\right\},\qquad
+ d_0=1+\left\lceil 2M(8/\rho)^{M-1}\right\rceil,\qquad
+ u=\lceil6d_0/\rho\rceil .
+\end{equation}
+We show that $D_*=d_0$ is admissible. For $1\le e<M$ we have $u+e\le8d_0/\rho$, and therefore
+\begin{equation}\label{rankfixed}
+ 2\binom{u-1+e}{e}\le\frac{2(8d_0/\rho)^e}{e!}
+ < \frac{d_0^{e+1}}{(e+1)!}\le\binom{d_0+e+1}{e+1}.
+\end{equation}
+
+Take a member $V$ of the cover in \eqref{mainpoly} with $D=\deg V>d_0$ and $e=\dim V$. The same argument will be used on its descendants, so allow $D\le T^{O_{M,\epsilon}(1)}$. Apply Lemma~\ref{smallmap} and write $W=\overline{P(V)}$ and $P_0=P(V\cap S)$. For all sufficiently large $B$ the coordinates in $P_0$ have modulus at most $B^2$ by the two bounds in that lemma.
+
+Choose coordinates $(x_1,\ldots,x_e,z)$ so that the equation of $W$ depends on $z$. We claim that there is an integral polynomial $F$ of degree at most $D$ vanishing on $P_0$ such that $F_z=\partial F/\partial z$ is nonzero on $W$ and the logarithms of the absolute values of the nonzero coefficients are $T^{O_{M,\epsilon}(1)}$. Indeed, the degree-$D$ evaluation matrix on $P_0$ has $\binom{D+e+1}{e+1}$ columns and entries bounded by $B^{2D}$. Choose a maximal nonsingular minor and solve for the pivot variables, clearing its determinant. This gives integral generators of the kernel over $\Q$ with the stated log height bound by determinant expansion. Their span over the algebraic closure contains the defining equation of $W$, whose $z$-derivative is nonzero on $W$ by characteristic zero and degree. At least one generator therefore works. We only use $F=0$ on the finite set $P_0$.
+
+The exceptional locus $V\cap\{F_z\circ P=0\}$ has degree sum at most $D^2$. At any other point under consideration, $F_z$ takes a nonzero integer value with log absolute value $T^{O_{M,\epsilon}(1)}$. Select $T^{O_{M,\epsilon}(1)}$ distinct primes in $[B^\rho,2B^\rho]$ whose log product exceeds this common upper bound. The prime number theorem permits this for large $B$. Each remaining point has a prime at which this value is nonzero modulo $p$.
+
+For a selected $p$ there are at most $Dp^e$ such good classes in $P_0$. Once $x$ is fixed modulo $p$, the last coordinate must be a simple root of a nonzero polynomial of degree at most $D$. Consider the local quotient of Lemma~\ref{jets} on a good class. Expanding $F$ about the centre by successive coordinate differences gives, modulo $p$,
+\[
+ 0=\sum_{i=1}^e (x_i-\tilde y_i)G_i+(z-\tilde y_{e+1})G_{e+1}.
+\]
+The last coefficient has nonzero residue $F_z(y)$ and is a unit. Thus the difference ideal in this quotient is generated by the $e$ differences in $x$. Filtering by its powers up to $u-1$ yields $j_y(u)\le\binom{u-1+e}{e}$.
+
+The rank on the class in degree $d_0$ is at most $2j_y(u)$. Indeed a nonzero minor of order $s>2j_y(u)$ would have log absolute value at least $su\rho\log B/2$ by \eqref{divis} and at most $s(2d_0\log B+\log s)$. This is impossible for large $B$ by \eqref{explicit}, since $s\le\binom{d_0+e+1}{e+1}$ is bounded. By \eqref{rankfixed} and \eqref{hilb} the class admits a degree-$d_0$ proper cut on $W$.
+
+Pull these cuts back to $V$. Each intersection has degree at most $Dd_0$, and all components, including those on the exceptional locus, have degree sum at most
+\[
+ T^{O_{M,\epsilon}(1)}B^{e\rho}D .
+\]
+Each individual degree remains a power of $T$, and containment in $\cl_h S$ persists. Iterate until all degrees are at most $d_0$. Along each branch dimension decreases at most $M$ times. Since $h\ge1$, the total loss in weight, including \eqref{mainpoly}, is at most $T^{O_{M,\epsilon}(1)}B^{M^2\rho}\ll_{M,\epsilon} B^\epsilon$. For the bounded range of $B$ the point cover suffices by Corollary~\ref{compress}. This proves \eqref{mainconstant}.
+\end{proof}
+
+\section{Integral points on curves and surfaces}\label{curves}
+\subsection{Complete intersections attaining the degree factor}
+In the hypersurface case the constructions of Castryck, Cluckers, Dittmann and Nguyen \cite[Lem.~6.1]{CCDN} realize large integral grids. We use a system of equations to test the two degrees in Theorem~\ref{dg} simultaneously.
+
+\begin{prop}\label{complete}
+For fixed $r\ge2$ and every $g\ge2$ there is a smooth geometrically irreducible projective complete intersection curve over $\Q$ of degree $D=g^{r-1}$ whose affine chart contains the whole grid $\{1,\ldots,g\}^r$.
+\end{prop}
+\begin{proof}
+Take $P(t)=\prod_{j=1}^g(t-j)$ and let $E$ be its finite set of critical values. Since $0\notin E$ choose nonzero rational $\lambda_i$ so that the sets $E,-E/\lambda_1,\ldots,-E/\lambda_{r-1}$ are pairwise disjoint. In coordinates $x_1,\ldots,x_{r-1},z$ use
+\[
+ P(x_i)+\lambda_i P(z)=0,\qquad 1\le i\le r-1.
+\]
+The affine part is finite over the $z$-line. At most one $P'(x_i)$ vanishes at any solution, and if one vanishes then $P'(z)\ne0$. Thus the Jacobian has full row rank. At infinity $z\ne0$ and every $x_i\ne0$, so the leading equations again give full rank and only finitely many points. The projective complete intersection is smooth and connected by the connectedness theorem for positive-dimensional projective complete intersections, hence irreducible. Its degree is $g^{r-1}$ and grid containment is immediate.
+\end{proof}
+
+
+In this family $g$ is the least possible defining degree, since a curve defined as a component in degree $g'$ has degree at most $(g')^{r-1}$ by B\'ezout. Indeed, one can choose $r-1$ linear combinations cutting to the required codimension at its generic point. Taking $B=g^r$ and letting $g$ tend to infinity gives $\NB(V)\ge g^r=Dg$ within the range of Theorem~\ref{dg}. For dimension $e>1$ take the product of the affine chart with $\A^{e-1}$. Its degree remains $D$ and its point count is at least $Dg(2\lfloor B\rfloor+1)^{e-1}$.
+
+\subsection{Large affine span}
+For the remainder of this section set $\ell=\lceil8\log(2B)\rceil$. All implicit constants are absolute. We work over $\C$. The next results are independent of the arithmetic covering argument. In \cite[Thm.~2, (27)]{BCN} the bound for an affine curve is $c(q)D^2B^{1/D}(\log B)^\kappa$. We keep independent coordinate functions on the normalization so that the genus of a general plane model need not enter the estimate.
+
+\begin{theorem}\label{curve}
+Let $C\subset\A^q_\C$ be an irreducible curve of degree $D$ whose affine span has dimension $R\ge\ell$. Then
+\[
+ \NB(C)\ll (D+D^2/R)T^5.
+\]
+\end{theorem}
+\begin{lemma}\label{genus}
+Let $C$ be a projective integral curve of degree $D$ spanning a projective $R$-space, $R\ge2$. Then $p_a(C)\ll D+D^2/R$. The same bound holds for the union of $C$ with its conjugate if the two curves are distinct.
+\end{lemma}
+\begin{proof}
+The first assertion is a form of Castelnuovo's genus bound. For the union we give the section argument. In a general hyperplane section the $D$ points of each curve are in linear general position within the section of their own span. We recall the monodromy argument for this fact, following the method of \cite{Harris}. The incidence of ordered distinct smooth points and hyperplanes through them is a projective space bundle over the space of pairs. Restriction to transverse sections avoiding the singularities gives a doubly transitive monodromy action.
+
+A general tangent hyperplane gives an ordinary tangency at one point. Indeed, for a local lift $v(t)$ the vectors $v,v',v''$ are generically independent on a nonlinear curve in characteristic zero, as one sees by taking a nonconstant affine coordinate for $t$. At a general contact $H v=H v'=0$ one has $H v''\ne0$. Differentiating these two equations shows that the image in the dual space is a hypersurface and that its tangent space is given by $\dot H v=0$. A general smooth point of the dual hypersurface thus determines its unique point of contact. Higher contacts form a smaller family. The dual hypersurface cannot consist of hyperplanes through any fixed singular point, since the recovered point of contact varies. A small loop around a general tangency gives a transposition, and double transitivity gives the full symmetric group. Since the section spans by Lemma~\ref{basic}, some $R$ points are independent. The cover marking $R$ distinct points is irreducible by monodromy, so the closed dependence locus does not dominate the space of hyperplanes.
+
+For two curves the two general sections are disjoint. To separate a point $z$, partition the other points of each section into independent blocks of size at most $R$. Each block can be covered by at most two hyperplanes missing $z$. If $z$ is outside the span, one suffices. Otherwise at least two coefficients of $z$ in the corresponding basis are nonzero and the two associated dual forms suffice. Thus a product of linear forms separates $z$ in degree at most $u=4\lceil D/R\rceil+4$.
+
+Write $Z$ for either the single curve or the union and $D_0=\deg Z$. Its section has constant Hilbert function $D_0$ from degree $u$ on. Summing \eqref{difference} and comparing with $D_0j+1-p_a(Z)$ for large $j$ yields $p_a(Z)\le D_0u$.
+\end{proof}
+
+\begin{lemma}[Counting on the normalization]\label{arcs}
+Let $X$ be a smooth geometrically integral projective real curve of genus $g$. Suppose $f_1=1,f_2=x,\ldots,f_\ell$ are linearly independent real rational functions with poles bounded by a common effective divisor $E$ of degree $D$. The number of real points where all these functions take integral values in $[-B,B]$ is
+\begin{equation}\label{arc}
+ O((D+g)T^5).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $L$ be the ramification divisor of $x$, of degree at most $2g-2+2D$. For $D_x f=\dd f/\dd x$ one has
+\[
+ (D_x^j f_i)_\infty\le(j+1)E+2jL.
+\]
+Indeed differentiation adds at most one at an existing pole, and division by $\dd x$ adds at most the ramification order at a zero of $\dd x$. Cut the real locus at the supports of $E,L$, at zeros and poles of the nonzero functions $f_i\pm B$, $D_x^j f_i$ for $0\le j\le\ell$, and of the partial Wronskians $W_j=\det(D_x^{a-1} f_b)_{a,b\le j}$. The Wronskians are nonzero by independence in characteristic zero. Each has pole degree $O(j^2(D+g))$ using the same divisor for every summand. This gives $O(\ell^3(D+g))$ cuts and arcs, since every real circle meets a pole or critical point of $x$.
+
+On each retained arc $x$ is a coordinate in an interval $I\subset[-B,B]$, and every selected function is bounded by $B$. Nonvanishing of the partial Wronskians implies invertibility of the evaluation matrix at any $\ell$ distinct points by P\'olya's criterion, as in \cite[\S\S2--3]{BCN}. Equivalently divide by the first function, differentiate, and use Rolle's theorem inductively, since the new partial Wronskians are $W_j/f_1^j$ for $j\ge2$.
+
+Let $r$ be the distance from $x$ to the nearer endpoint. Each derivative of order $1\le j<\ell$ has constant sign and is monotone, allowing zero. Take a $j$th finite difference with step $r/(2j)$ towards the side on which its modulus increases. The integral formula for differences and $j!\ge(j/\mathrm e)^j$ give
+\[
+ |D_x^j f_i(x)|/j!\le B(4\mathrm e/r)^j .
+\]
+Only $O(1)$ integer $x$ lie within unit distance of an endpoint. Dyadic subdivision of the rest, followed by a bounded subdivision, gives $O(T)$ intervals $I'$ with $|I'|\le\inf_{I'}r/512$. If $\ell$ such points lie on one interval, order their distinct $x$-values and replace the evaluation rows by successive divided differences. The row of order $j$ is bounded entrywise by $B(4\mathrm e/\inf_{I'}r)^j$ by the mean value theorem for divided differences. Restoring the Vandermonde factor, bounded by $|I'|^{\ell(\ell-1)/2}$, gives a bound for the absolute determinant of
+\[
+ \ell!B^\ell(4\mathrm e/512)^{\ell(\ell-1)/2}<1.
+\]
+For the strict inequality use $\ell!\le\ell^\ell$, $\log B\le\ell/8$ and $\log\ell\le\ell/4$ for $\ell\ge12$. The determinant is a nonzero integer, a contradiction. Each arc therefore contributes $O(\ell T)$ points. Adding the cut points and summing over the arcs proves \eqref{arc}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{curve}]
+Write $\widehat C$ for the projective closure and $C'$ for its complex conjugate. If they differ, all real points belong to their intersection. By the exact sequence of the union its length is
+\[
+ p_a(\widehat C\cup C')+1-p_a(\widehat C)-p_a(C')\ll D+D^2/R
+\]
+by Lemma~\ref{genus}. Otherwise the normalization is a real curve. Its genus and the number of singular points of $\widehat C$ are bounded by $p_a(\widehat C)$, by the normalization exact sequence. Smooth real points lift uniquely. Choose $1$ and $\ell-1$ original coordinates linearly independent on the curve, and use the pullback of infinity for $E$. Lemmas~\ref{arcs} and \ref{genus} give the assertion.
+\end{proof}
+
+\begin{prop}[Scale of the span dependence]\label{sharp}
+There are smooth affine curves satisfying Theorem~\ref{curve} with unbounded $R$ and at least $cD^2/R$ integral points for an absolute $c>0$. In this family $R$ grows polynomially in $D$.
+\end{prop}
+\begin{proof}
+Take the plane curve from Proposition~\ref{complete} with $r=2$ and $g=d$ large. Embed by all monomials of degree at most $k=\lfloor\sqrt d\rfloor$ in the affine chart of the Veronese map. We have
+\[
+ B=d^k,\quad D=dk,\quad R=\binom{k+2}{2}-1,\quad
+ R/(8\log(2B))\longrightarrow\infty .
+\]
+There is no linear relation because $k<d$. The span condition also holds for $32\log d\le k<d$ for all large $d$, including $k=d-1$ where $R$ is comparable to $D$. The grid survives and $D^2/R\le2d^2$. This gives a lower bound for the scale, with logarithmic losses left open.
+\end{proof}
+
+
+\subsection{Smooth points of surfaces}
+\begin{theorem}\label{surface}
+Let $V\subset\A^q_\C$ be an irreducible surface invariant under complex conjugation, of degree $D$ and affine span dimension $R\ge\ell^2$. Then
+\[
+ \NB(V_{\sm})\ll B(D+D^2/R)T^5 .
+\]
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\emph{Choosing a slicing coordinate.}
+Take algebraically independent original coordinates $x,y$. In $F=\C(V)$ let $F_x,F_y$ denote the relative algebraic closures of $\C(x),\C(y)$, respectively. For the span $\mathcal L$ of $1$ and the original coordinates put $r_x=\dim_{F_x}F_x\mathcal L$, and similarly for $y$. We have
+\[
+ R+1\le r_xr_y .
+\]
+Indeed the map to the product of the two base curves with function fields $F_x,F_y$ is dominant generically finite. Choose $R+1$ independent generic points on each base, all mutually independent, and lift every grid pair in an algebraic closure. The diagonal is a tuple of independent generic points of $V$, so evaluation has rank $R+1$. Over the field of a row base point the lifts in that row are independent generic points of the generic fibre. Indeed their opposite base coordinates are algebraically independent and the map to the product is generically finite. The generic fibre is geometrically integral because $F_x$ is relatively algebraically closed in $F$ in characteristic zero. Thus the first $r_x$ values determine the row, by the nonzero evaluation determinant of a basis on independent points. The analogous statement holds in columns. From the $r_y\times r_x$ corner, first recover those $r_y$ entire rows and then recover each column. The grid rank is at most $r_xr_y$, proving the inequality.
+
+Interchange $x,y$ to have $r_x\ge\ell$. Choose $\ell$ functions $1,y,\ldots$ from the indicated generators independent over $F_x$. The derivation $\partial x=0,\partial y=1$ has constants $F_x$ by separability and relative transcendence degree one. The Wronskian $\mathcal W$ of these functions for $\partial$ is nonzero.
+
+\smallskip\noindent\emph{All hyperplane sections, including nonreduced ones.}
+On the relatively minimal smooth resolution $X$ of the projective normalization write $H$ for the pullback hyperplane class, $E$ for infinity and $K$ for the canonical class. Conjugation lifts by uniqueness of the minimal resolution. We have $H^2=D$ and $H$ is nef. A general member of the pulled-back system is smooth and birational to a general hyperplane section of $V$, which spans dimension $R-1$. Thus adjunction and Lemma~\ref{genus} give
+\[
+ K\cdot H+D=2g_{\rm sec}-2,\qquad g_{\rm sec}\ll G:=D+D^2/R.
+\] For any section $\sum m_i C_i\sim H$ write $D_i=H\cdot C_i$. Then
+\begin{equation}\label{slice-genus}
+ \sum_{D_i>0}p_a(C_i)+
+ \sum_{\substack{i<j\\D_iD_j>0}} C_i\cdot C_j\ll G .
+\end{equation}
+Indeed $C_i^2\le D_i^2/D\le D_i$ by the Hodge index theorem. When $D_i=0$, $C_i^2<0$ and relative minimality excludes a smooth rational exceptional curve of square $-1$, so $K\cdot C_i\ge0$ by adjunction. Otherwise $-K\cdot C_i\le2+D_i$. Thus the weighted negative parts sum to at most $3D$ and the positive parts to $O(G)$. Adjunction bounds the first sum. For $D_i>0$ we have
+\[
+ \sum_{j\ne i}m_j C_i\cdot C_j=D_i-m_i C_i^2\le D_i+m_i(2+(K\cdot C_i)_+).
+\]
+Summing this inequality bounds the second sum, since $\sum_i m_iD_i=D$.
+
+\smallskip\noindent\emph{Exceptional curves in all slices.}
+Let $Z$ be the zero divisor of $\dd x\wedge\dd y$. Its poles are bounded by $4E$, giving $H\cdot Z\ll G$. The formula
+$\partial f=(\dd x\wedge\dd f)/(\dd x\wedge\dd y)$ gives
+$(\partial^j f)_\infty\le(1+3j)E+2jZ$
+for each selected function, since differentiation adds at most one along each existing pole. A common pole bound for the terms of the Wronskian determinant is $O(\ell^2)(E+Z)$. Intersecting with $H$ and using linear equivalence of the zero and pole divisors gives $H\cdot(\mathcal W)_0\ll\ell^2G$.
+
+In all integer slices $x=a$ together, noncontracted components with affine image lying generically in the exceptional divisors $Z$ or $(\mathcal W)_0$ have total image degree $O(\ell^2G)$, since a component with affine image occurs for at most one $a$. They contribute $O(B\ell^2G)$ by coordinate slicing. On every remaining relevant component $x,y$ are local coordinates at its generic point and $\partial$ restricts to differentiation along the fibre. Restricting the nonzero Wronskian to the component proves that the selected functions stay independent.
+
+\smallskip\noindent\emph{Counting on a fibre.}
+Each smooth real point of the original surface lifts uniquely away from contracted curves. Components exchanged by conjugation contribute through pairwise intersections, and singular points of invariant components are counted by arithmetic genus. On their normalizations the common pole divisor has degree at most $D_i$. Apply Lemma~\ref{arcs} on each invariant component and then use \eqref{slice-genus}. As $\sum_{D_i>0}D_i\le D$, this gives $O(GT^5)$ per slice. There are at most $2\lfloor B\rfloor+1$ slices, and the exceptional contribution is absorbed by the stated bound.
+\end{proof}
+
+\section{Simultaneous congruences and binomial collisions}\label{arithmetic}
+
+\subsection{A common integral lift}
+Suppose many short integer vectors are reductions of the same much larger integer vector, with a different modulus for each short vector. A single determinant then gives a rank bound whose dependence on the number of coordinates is especially simple.
+
+\begin{prop}\label{cong}
+Let $S\subset[-B,B]^q\cap\Z^q$ have $n\ge1$ elements and let $Y\in\Z^q$ satisfy $\|Y\|_\infty\le\exp W$, $W\ge1$. Suppose there are pairwise coprime positive integers $Q_z$ indexed by $z\in S$ with
+\[
+ Y\equiv z\pmod{Q_z},\qquad \log Q_z\ge U .
+\]
+For $h\ge1$ an integer with $U\ge2(h\log B+\log(n+1))$ we have
+\begin{equation}\label{congrank}
+ H_S(h)\le 1+\frac{2(hW+\log(n+1))}{U}=:J_0.
+\end{equation}
+If $J_0<\binom{h+M}{M}$, both covers in Theorem~\ref{main} hold with $J_0$ in place of $J$.
+\end{prop}
+\begin{proof}
+Put $s=H_S(h)$. Extend the column of ones to a column basis of the evaluation matrix and choose $s$ rows giving an invertible submatrix. The evaluation row of $Y$ on these columns has a constant entry one. In its expansion in the chosen row basis at least one coefficient is nonzero. Replace the corresponding row by the row of $Y$. The resulting determinant is still nonzero.
+
+Subtract the new row from each of the other $s-1$ rows. The determinant is divisible by the product of their moduli. For the upper bound use the expansion before subtraction, in which only one row is evaluated at $Y$. This gives
+\[
+ (s-1)U\le hW+(s-1)h\log B+\log(s!)
+         \le hW+(s-1)h\log B+s\log(n+1).
+\]
+Move $(s-1)(h\log B+\log(n+1))$ to the left to obtain \eqref{congrank}. The last assertion follows from Theorem~\ref{main}.
+\end{proof}
+
+\begin{cor}[Concentration in an affine subspace]\label{flat}
+Under the last hypothesis of Proposition~\ref{cong}, let $\epsilon>0$ and take $D_*=d_0$ from \eqref{explicit}. There exists a constant $C=C(M,\epsilon)$ such that if $n\ge2CB^\epsilon J_0$, then some affine subspace of dimension at most $D_*+M-2$ contains at least
+\[
+ \frac{nh}{2CB^\epsilon J_0}
+\]
+points of $S$.
+\end{cor}
+\begin{proof}
+Use \eqref{mainconstant}, with $C$ chosen to dominate its implicit constant. The zero-dimensional members cover at most $CB^\epsilon J_0$ points. There are at most $CB^\epsilon J_0/h$ positive-dimensional members. At least one contains the indicated number of points, and its span has the required dimension by Lemma~\ref{basic}.
+\end{proof}
+
+\subsection{Position vectors for repeated binomial coefficients}
+Let $t>1$ be an integer and suppose
+\[
+ \binom{n_i}{k_i}=t,\qquad 1\le k_i\le n_i/2,\qquad 1\le i\le q .
+\]
+For each exact prime power $p^a\Vert t$ choose $z_i(p)$ maximizing $v_p(n_i-j)$ over $0\le j<k_i$. If $j\ne z_i(p)$, the ultrametric inequality and maximality give
+\[
+ v_p(n_i-j)\le v_p(j-z_i(p)).
+\]
+The sum on the right over these $j$ is $v_p(z_i(p)!(k_i-1-z_i(p))!)\le v_p(k_i!)$. The factorial formula for the binomial coefficient therefore gives $p^a\mid n_i-z_i(p)$ simultaneously for all $i$.
+
+Group the primes according to their common position vector $z(p)=(z_i(p))_{i=1}^q$ and set
+\[
+ Q_z=\prod_{\substack{p^a\Vert t\\z(p)=z}}p^a .
+\]
+These moduli are pairwise coprime, their product is $t$, and the vector $Y=(n_i)_{i=1}^q$ reduces to $z$ modulo $Q_z$. For any $U>0$ form $S_U=\{z:\log Q_z\ge U\}$. Thus $|S_U|\le\log(t)/U$. With $B=\max(2,\max_i k_i)$ and $W=\max(1,\max_i\log n_i)$, Proposition~\ref{cong} and Corollary~\ref{flat} apply to each nonempty $S_U$ satisfying their numerical hypotheses. The conclusion concerns the geometry of the position vectors, including when several prime powers give the same vector.
+
+For context, write $N(t)$ for the number of ordered pairs $(n,k)$ with $1\le k<n$ and $\binom nk=t$. The public Lean development \cite{Sing} proves $\sup_{t>1}N(t)<\infty$, and separately proves $N(t)\le8$ for all sufficiently large $t$ and $N(3003)=8$. It gives no numerical threshold for the eventual assertion. The argument above uses only the factorial identity and the common integral lift.
+
+\subsection{Questions}
+The scale in \eqref{necessary} leaves open whether the logarithmic loss in the total weight in \eqref{mainpoly} can be removed while retaining the individual degree constraint. A separate issue is the trade-off in \eqref{mainconstant} between the allowed degree and the exponent of $B$. For curves, Proposition~\ref{sharp} tests the factor $D^2/R$. It does not determine the optimal logarithmic exponent in Theorem~\ref{curve}, or how far the condition on $R$ can be relaxed.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BCK}
+G. Binyamini, R. Cluckers and F. Kato,
+\emph{Sharp bounds for the number of rational points on algebraic curves and dimension growth, over all global fields},
+\doi{10.1112/plms.70016}{Proc. Lond. Math. Soc. (3) \textbf{130} (2025), no.~1, e70016}.
+\arx{2401.03982v2}.
+
+\bibitem{BCN}
+G. Binyamini, R. Cluckers and D. Novikov,
+\emph{Bounds for rational points on algebraic curves, optimal in the degree, and dimension growth},
+\doi{10.1093/imrn/rnae034}{Int. Math. Res. Not. IMRN (2024), no.~11, 9256--9265}.
+\arx{2302.04209v2}.
+
+\bibitem{CCDN}
+W. Castryck, R. Cluckers, P. Dittmann and K. H. Nguyen,
+\emph{The dimension growth conjecture, polynomial in the degree and without logarithmic factors},
+Algebra Number Theory \textbf{14} (2020), no.~8, 2261--2294.
+\arx{1904.13109v1}.
+
+\bibitem{CP}
+M. Chardin and P. Philippon,
+\emph{R\'egularit\'e et interpolation},
+J. Algebraic Geom. \textbf{8} (1999), 471--481.
+
+\bibitem{Deh}
+L. Dehennin,
+\emph{Improved, sublinear projective Schwartz--Zippel and (sub)quadratic dimension growth bounds in arbitrary codimension},
+\arx{2602.23942v2} (2026).
+
+\bibitem{Harris}
+J. Harris,
+\emph{Galois groups of enumerative problems},
+\doi{10.1215/S0012-7094-79-04635-0}{Duke Math. J. \textbf{46} (1979), no.~4, 685--724}.
+
+\bibitem{Laz}
+R. Lazarsfeld, \emph{A short course on multiplier ideals},
+PCMI lecture notes, \arx{0901.0651v1} (2009).
+
+\bibitem{Liu}
+C. Liu, \emph{On the global determinant method},
+\doi{10.24033/bsmf.2859}{Bull. Soc. Math. France (2023)}.
+\arx{2101.07453v2}.
+
+\bibitem{MPS}
+J. M. Menconi, M. Paredes and R. Sasyk,
+\emph{The inverse sieve problem for algebraic varieties over global fields},
+\doi{10.4171/rmi/1261}{Rev. Mat. Iberoam. \textbf{37} (2021), no.~6, 2245--2284}.
+\arx{1907.02049v3}.
+
+\bibitem{NW}
+Z. Nie and A. Y. Wang,
+\emph{Hilbert functions and the finite degree Zariski closure in finite field combinatorial geometry},
+\doi{10.1016/j.jcta.2015.03.011}{J. Combin. Theory Ser. A \textbf{134} (2015), 196--220}.
+\arx{1402.3018v2}.
+
+\bibitem{Sing}
+\begingroup\raggedright
+\emph{Singmaster's Conjecture and an Eventual Bound of Eight},
+Lean 4 proof development,
+\href{https://github.com/famininoo/singmaster-lean/tree/d645e6b0d695ce6121d4e5594a84c00d60c6ecdd}{\texttt{famininoo/singmaster-lean}, commit \texttt{d645e6b0}}.
+Theorems
+\href{https://github.com/famininoo/singmaster-lean/blob/d645e6b0d695ce6121d4e5594a84c00d60c6ecdd/uniform/Singmaster/Main.lean#L34-L37}{\texttt{singmaster\_explicit}}
+and
+\href{https://github.com/famininoo/singmaster-lean/blob/d645e6b0d695ce6121d4e5594a84c00d60c6ecdd/eventual-eight/Singmaster/Eight.lean#L24-L32}{\texttt{eventual\_eight\_and\_3003}}.\par\endgroup
+
+\bibitem{WI}
+M. N. Walsh, \emph{The inverse sieve problem in high dimensions},
+\doi{10.1215/00127094-1645788}{Duke Math. J. \textbf{161} (2012), no.~10, 2001--2022}.
+\arx{1105.1551v2}.
+
+\bibitem{WA}
+M. N. Walsh, \emph{The algebraicity of ill-distributed sets},
+\doi{10.1007/s00039-014-0286-3}{Geom. Funct. Anal. \textbf{24} (2014), no.~3, 959--967}.
+\arx{1307.0259v2}.
+
+\bibitem{W}
+M. N. Walsh, \emph{The polynomial method over varieties},
+\doi{10.1007/s00222-020-00975-6}{Invent. Math. \textbf{222} (2020), no.~2, 469--512}.
+\arx{1811.07865v2}.
+\end{thebibliography}
+\end{document}
