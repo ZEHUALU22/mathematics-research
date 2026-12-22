@@ -1,0 +1,10 @@
+OK: BlockATG.not_erdos_686 type matches separately elaborated Main686.
+OK: compared types, universes, available bodies and declaration kinds for 2862 constants reachable from the target and three standard axioms.
+OK: BlockATG.not_erdos_686_square type matches separately elaborated Square686.
+OK: compared types, universes, available bodies and declaration kinds for 2863 constants reachable from the target and three standard axioms.
+OK: BlockATG.forbidden_progression type matches separately elaborated Progression686.
+OK: compared types, universes, available bodies and declaration kinds for 2871 constants reachable from the target and three standard axioms.
+OK: BlockATG.many_prime_factors type matches separately elaborated ManyFactors.
+OK: compared types, universes, available bodies and declaration kinds for 4026 constants reachable from the target and three standard axioms.
+OK: BlockATG.common_divisor type matches separately elaborated DivisorBound.
+OK: compared types, universes, available bodies and declaration kinds for 423 constants reachable from the target and three standard axioms.

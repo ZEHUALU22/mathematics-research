@@ -1,0 +1,4 @@
+'BlockATG.large_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockATG.forbidden_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockATG.not_erdos_686' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockATG.not_erdos_686_square' depends on axioms: [propext, Classical.choice, Quot.sound]

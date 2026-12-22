@@ -1,0 +1,42 @@
+{
+  "lean": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "module": "BlockATG.All",
+  "input_digest": "5414ced06336306f5ff7701d48b75bdf5e5600e7465de67fda547848ca69ac74",
+  "modules": 754,
+  "by_namespace": {
+    "BlockATG": 332,
+    "OAI": 369,
+    "BlockPrime": 40,
+    "PrimeNumberTheoremAnd": 13
+  },
+  "pins": {
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  "manifest_sha256": "19e7215551b6165dcde279325c9b62204bc2f5ed8ec8d678d65580a02b27f90f",
+  "start_utc": "2026-12-22T06:30:13.004148+00:00",
+  "Compare.lean": "9c07134e9aa2c72ddaea8ab408c3d3067b5ae3f0e580a79c8e909729ed4bbf27",
+  "Targets.lean": "4d6e121b2faec498f52b3cc9da2b25e69476ad4bad58bff4976c1fdc00845116",
+  "source_questions": {
+    "source": "https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/686.lean",
+    "sha256_lf": "edca997d47e3773a0b623d923582e2fb10ca61ecb42b7d330c7ae1650d72d9f6",
+    "erdos_686": {
+      "negation": "Main686",
+      "source_body": "∀ N ≥ (2 : ℕ), ∃ᵉ (k ≥ 2) (n : ℕ) (m ≥ n + k),\n      (N : ℚ) = (∏ i ∈ Finset.Icc 1 k, (m + i)) / (∏ i ∈ Finset.Icc 1 k, (n + i))"
+    },
+    "erdos_686.variants.square": {
+      "negation": "Square686",
+      "source_body": "∀ N ≥ (2 : ℕ),  (IsSquare N) → ∃ᵉ (k ≥ 2) (n : ℕ) (m ≥ n + k),\n      (N : ℚ) = (∏ i ∈ Finset.Icc 1 k, (m + i)) / (∏ i ∈ Finset.Icc 1 k, (n + i))"
+    }
+  },
+  "ok": true,
+  "transcript": "OK: BlockATG.not_erdos_686 type matches separately elaborated Main686.\nOK: compared types, universes, available bodies and declaration kinds for 2862 constants reachable from the target and three standard axioms.\nOK: BlockATG.not_erdos_686_square type matches separately elaborated Square686.\nOK: compared types, universes, available bodies and declaration kinds for 2863 constants reachable from the target and three standard axioms.\nOK: BlockATG.forbidden_progression type matches separately elaborated Progression686.\nOK: compared types, universes, available bodies and declaration kinds for 2871 constants reachable from the target and three standard axioms.\nOK: BlockATG.many_prime_factors type matches separately elaborated ManyFactors.\nOK: compared types, universes, available bodies and declaration kinds for 4026 constants reachable from the target and three standard axioms.\nOK: BlockATG.common_divisor type matches separately elaborated DivisorBound.\nOK: compared types, universes, available bodies and declaration kinds for 423 constants reachable from the target and three standard axioms.\n",
+  "finish_utc": "2026-12-22T06:31:39.554407+00:00"
+}

@@ -25,6 +25,12 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [Prime divisors of quotients of consecutive products and a problem of Erdős](number-theory/erdos-686/Erdos686/)
+
+2026-12-22 · 30 pages · [PDF](number-theory/erdos-686/Erdos686/Erdos686.pdf) · [Lean 4](number-theory/erdos-686/Erdos686/BlockATG/) · [Original ZIP](number-theory/erdos-686/Erdos686-paper-and-Lean-revised.zip) · [DOI 10.5281/zenodo.25519038](https://doi.org/10.5281/zenodo.25519038)
+
+The preprint gives negative answers to Erdős problem 686 and its square variant. The [reading guide](number-theory/erdos-686/Erdos686/#formal-scope) identifies the results covered by Lean.
+
 ### [Hilbert Functions and Low-Degree Coverings of Finite Sets of Integral Points](number-theory/hilbert-coverings.pdf)
 
 How much does the rank of a polynomial evaluation matrix tell us about a finite set of integral points? The paper uses this rank to bound the degrees and dimensions of varieties covering the set, combining generic projections with interpolation in finite local algebras.
@@ -54,4 +60,4 @@ A nine-vertex integer certificate gives an upper bound of 0.557073 on the tetrah
 
 ## Rights
 
-© 2026 ZeHua Lu. All rights reserved. Please cite the version DOI where available.
+© 2026 ZeHua Lu. All rights reserved for original material. Third-party materials retain their respective licenses. Please cite the version DOI where available.

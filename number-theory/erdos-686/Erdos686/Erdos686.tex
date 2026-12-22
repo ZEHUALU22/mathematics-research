@@ -1,0 +1,2384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=30mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,61,83}
+\definecolor{accent}{RGB}{6,87,112}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Prime divisors of quotients of consecutive products and a problem of Erdős},
+ pdfsubject={Erdős problem 686 and a common divisor estimate for falling factorials},
+ pdfkeywords={consecutive products, prime divisors, prime powers, binomial coefficients, arithmetic tensor geometry, Lean}}
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{ink}%
+        {\scshape Quotients of consecutive products}\hfil Erd\H os problem 686}%
+        \vskip3pt\color{ink}\hrule height0.35pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil{\small\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{refinement}{Lemma}[theorem]
+\renewcommand{\therefinement}{\thetheorem\alph{refinement}}
+\newtheorem{bridge}{Proposition}[theorem]
+\renewcommand{\thebridge}{\thetheorem\alph{bridge}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\fracpart}[1]{\left\{ #1 \right\}}
+\newcommand{\vp}{v_p}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\manuscriptauthor}{} % Insert the reviewed author line here.
+\newcommand{\manuscriptdate}{22 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{15.6}{19}\selectfont\bfseries\color{ink}
+   Prime divisors of quotients of consecutive products\\[2pt]
+   and a problem of Erd\H os\par}
+  \ifx\manuscriptauthor\empty\else\medskip{\large\manuscriptauthor\par}\fi
+  \medskip
+  {\small\manuscriptdate\par}
+\end{center}
+\begin{abstract}
+In 1979 Erd\H os asked whether every integer greater than one is a
+quotient of the products of two disjoint intervals of consecutive
+positive integers of equal length $k\ge2$. We answer this question
+in the negative. There is an absolute positive integer $M$ such that
+no $p^{2Mr}$, with $p$ prime and $r$ a positive integer, admits such
+a representation.
+
+For integral quotients of length $k$, let $W(k)$ denote the minimum
+number of distinct prime divisors and $L(k)$ the minimum logarithm.
+We prove
+\[
+  W(k)\sim(\log 4)\frac{k}{\log k},\qquad L(k)\sim k\log 4.
+\]
+The central binomial coefficient attains both leading terms. For
+any sequence attaining either one, the right endpoints of the lower
+and upper intervals are asymptotic to $k$ and $2k$, respectively.
+
+An adaptation of the arithmetic tensor method for Singmaster's
+conjecture bounds common divisors of falling factorials. We then use
+exponential sums over primes to locate the lower interval. The
+accompanying Lean~4 development proves the common-divisor estimate,
+the qualitative assertion $W(k)\to\infty$ and the negative answers to
+the original question and its square variant.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11D41, 11B65. Secondary 11A41, 11N25, 03B35.\par}
+\noindent{\small\textit{Keywords.} Consecutive products, binomial coefficients,
+prime powers, arithmetic tensor geometry, formal verification.\par}
+
+\section{The question and the results}\label{sec:intro}
+
+For integers $k\ge2$, $n\ge0$ and $m\ge n+k$, put
+\begin{equation}\label{eq:quotient}
+ Q_k(m,n)=\frac{(m+1)(m+2)\cdots(m+k)}
+                  {(n+1)(n+2)\cdots(n+k)}.
+\end{equation}
+The quotient is taken in $\mathbb Q$. We call an integer $N$ \emph{represented}
+if $N=Q_k(m,n)$ for some such triple. Both $n=0$ and $m=n+k$ are
+allowed. In 1979 Erd\H os \cite[p.~78]{erdos} asked whether every integer
+$N\ge2$ is represented. The question is recorded as Problem~686
+\cite{problem,formal}.
+
+\begin{theorem}[Omitted prime powers]\label{thm:omitted}
+There exists a positive integer $M$ such that, for every prime $p$ and
+every integer $r\ge1$, the integer $p^{2Mr}$ is not represented.
+\end{theorem}
+
+In particular, infinitely many squares are omitted, even among the
+powers of any one prime. The proof gives no numerical value of $M$.
+It leaves the individual cases $4$ and $25$ undecided. One cannot simply
+exclude all squares of prime powers, since
+\[
+ 9=\frac{26\cdot27\cdot28}{12\cdot13\cdot14},
+ \qquad
+ 16=\frac{14\cdot15\cdot16}{5\cdot6\cdot7}.
+\]
+
+For a positive integer $N$, let $\omega(N)$ count its distinct prime
+divisors. To measure the restrictions imposed by a given length, set
+\[
+ \mathcal Q_k=\{Q_k(m,n)\in\Z:m,n\in\Z,\ n\ge0,\ m\ge n+k\},
+ \qquad k\ge2.
+\]
+Since $Q_k(k,0)=\binom{2k}{k}$, this set is nonempty. Define
+\[
+ W(k)=\min_{N\in\mathcal Q_k}\omega(N),\qquad
+ L(k)=\min_{N\in\mathcal Q_k}\log N.
+\]
+All logarithms are natural unless a base is indicated.
+
+\begin{theorem}[Leading constants and endpoints]\label{thm:sharp}
+As $k\to\infty$,
+\[
+ \boxed{\displaystyle W(k)\sim(\log 4)\frac{k}{\log k},
+                  \qquad L(k)\sim k\log 4.}
+\]
+For any sequence of integral quotients $N=Q_k(m,n)$ with $k\to\infty$,
+if either $\omega(N)\log k/k\to\log 4$ or $\log N/k\to\log 4$, then
+\[
+       \frac{n+k}{k}\longrightarrow1,\qquad
+       \frac{m+k}{k}\longrightarrow2.
+\]
+Conversely, these endpoint limits imply both asymptotics.
+\end{theorem}
+
+Thus the intervals $[1,k]$ and $[k+1,2k]$ are asymptotically optimal
+for both objectives. The theorem allows the two minima to occur at
+different pairs. Even for the logarithm the central binomial coefficient
+need not minimize the quotient at every length. For instance,
+$Q_2(4,1)=5<\binom42=6$.
+
+\begin{corollary}[Prime divisors of long quotients]\label{thm:many}
+For each integer $R\ge0$ there is a $K_R$ such that $\omega(N)>R$
+for every $k\ge K_R$ and every $N\in\mathcal Q_k$.
+\end{corollary}
+
+Taking $R=1$ bounds the lengths of all prime-power representations
+at once. At length $k$, a represented $p^t$ must satisfy $k\nmid t$.
+Choosing an exponent divisible by every remaining length will give
+Theorem~\ref{thm:omitted}.
+
+\subsection{The height problem}
+
+For integers $1\le s\le x$ let
+\[
+ I(x,s)=\{x-s+1,\ldots,x\},\qquad
+ F_s(x)=\prod_{i=0}^{s-1}(x-i)=s!\binom xs.
+\]
+Thus $I(x,s)$ is specified by its right endpoint. With $a=n+k$ and $b=m+k$, the representation
+of $N$ is equivalent to
+\begin{equation}\label{eq:equal}
+ k\le a,\qquad a+k\le b,\qquad
+ F_k(b)=N F_k(a),\qquad\text{or equivalently}\quad
+ \binom bk=N\binom ak
+\end{equation}
+under the same inequalities. A bound on $\omega(N)$ offers little direct
+information about the size of $a$ and $b$. Our main tool for recovering
+this information is an estimate which also applies to unequal lengths.
+
+\begin{theorem}[Common divisors]\label{thm:gcd}
+There is an absolute integer $C\ge1$ with the following property.
+Let $C\le k\le K$, $k\le a$, $K\le b$, and suppose that $I(a,k)$
+and $I(b,K)$ are disjoint. Write $F=F_k(a)$ and $G=F_K(b)$.
+For every positive common divisor $H$ of $F$ and $G$ one has
+\begin{equation}\label{eq:gcd}
+ \log H\le C\left(K\log(2K)+\log\frac FH+\log\frac GH\right).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:integer}
+ H^{2C+1}\le\big((2K)^K FG\big)^C.
+\end{equation}
+\end{theorem}
+
+The lengths are ordered, while either interval may lie to the right.
+Disjointness matters. Taking equal intervals and $H=F=G$ would let
+the left side of \eqref{eq:gcd} tend to infinity at fixed length.
+In the application $H=F_k(a)$, the cofactors are $1$ and $N$. The
+estimate puts $b$ in a fixed polynomial range in $k$ whenever
+$\omega(N)=O(k/\log k)$ or $\log N=O(k)$. Within that range the
+divisibility $F_k(a)\mid F_k(b)$ alone forces $a=k+o(k)$.
+The separation $b\ge a+k$ then accounts for the constant $\log 4$.
+
+\subsection{Antecedents and proof strategy}
+
+The discussion of Problem~686 \cite{forum} already contains a way of
+excluding any prescribed finite list of lengths. Vjeko Kova\v c suggested
+using factorial exponents, \texttt{vilc} observed the obstruction for
+$k$th powers of prime powers at length $k$, and Nat Sothanaphan
+described the resulting finite exclusion. The key additional requirement
+is to bound the lengths \emph{before} fixing the prime and exponent.
+Henriksson \cite[Lemma~2 and Theorem~3]{henriksson} used a centered
+product and obtained an omission result for all integer bases
+conditional on a two-interval square exclusion and the integer $abc$
+conjecture. We use the centered product in a short argument for prime
+powers. Our results are unconditional.
+For related bounds at fixed $N$ and exclusions at specific lengths see
+Yu~\cite{yu} and Nguyen~\cite{nguyen}.
+
+The proof draws on two parts of the work on Singmaster's conjecture.
+The exterior argument of the Singmaster Lean project \cite{sing}
+uses the arithmetic tensor geometry of OpenAI \cite{oai}. The
+interior argument of Matom\"aki, Radziwi\l\l, Shao, Tao and
+Ter\"av\"ainen \cite{mrstt} supplies both the exponential sum
+estimate in our main proof and the covariance method in a second
+proof of Corollary~\ref{thm:many}.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.19\linewidth}p{.355\linewidth}p{.39\linewidth}@{}}
+\toprule
+Feature & Singmaster arguments & Present application\\
+\midrule
+Object & Repetitions in Pascal's triangle & Common divisors of falling factorials\\
+Row identities & $F_{s_i}(x_i)=H s_i!$ & $F_{s_i}(x_i)=H R_i$\\
+Columns & $s_1<s_2$ in the exterior step & $s_1\le s_2$, including equality\\
+Height & Known factorial cofactors & Both $\log R_1$ and $\log R_2$ enter\\
+Valuations & Agreement at every prime for equal values & Agreement outside excluded dyadic intervals in the second proof\\
+Conclusion & Multiplicity bounds & A height bound, leading constants and endpoint limits\\
+\bottomrule
+\end{tabular}
+\caption{The exterior and interior arguments of \cite{sing,mrstt} and their use here.}
+\label{tab:context}
+\end{table}
+
+\paragraph{Plan of proof.}
+Section~\ref{sec:quant} deduces Theorem~\ref{thm:sharp} from
+Theorem~\ref{thm:gcd}. A Fourier argument treats large endpoints,
+and simultaneous approximation rules out a finite limit $a/k>1$.
+Section~\ref{sec:finite} uses Corollary~\ref{thm:many} to prove
+Theorem~\ref{thm:omitted}. Sections~\ref{sec:sep} and~\ref{sec:tensor}
+establish the common-divisor estimate. Section~\ref{sec:check}
+describes the formal results and the recorded checks. Appendix~\ref{sec:distance}
+gives the route from the same height bound to Corollary~\ref{thm:many}
+used in the formal proof.
+
+% end introduction
+
+\section{Leading constants and endpoint rigidity}\label{sec:quant}
+
+We first bound $b$ in terms of the length when either objective
+is small. We then locate $a$ using divisibility and compare the
+two objectives once both endpoints are $O(k)$. The passage from
+$a$ back to $b$ uses the elementary inequality
+\begin{equation}\label{eq:compare}
+  N=\prod_{i=0}^{k-1}\frac{b-i}{a-i}\ \ge\ (b/a)^k .
+\end{equation}
+Indeed $(b-i)/(a-i)\ge b/a$ for $0\le i<k$.
+
+\subsection{Polynomial height from few prime factors}
+
+We first record the precise divisibility information needed from a
+binomial coefficient. For a positive integer $z$, $\vp(z)$ denotes
+the exponent of $p$ in $z$.
+
+\begin{lemma}[Locating a prime power]\label{lem:locate}
+Let $1\le s\le x$. If $p$ is prime, $e\ge1$ and
+$p^e\mid\binom xs$, then $x\bmod p^e<s$. In particular, $p^e$ divides
+one of the integers in $I(x,s)$ and $p^e\le x$.
+\end{lemma}
+
+\begin{proof}
+Legendre's formula, applied to the three factorials, gives
+\[
+ \vp\binom xs
+  =\sum_{j\ge1}
+  \left(\floor{\frac{x}{p^j}}-\floor{\frac{s}{p^j}}
+                            -\floor{\frac{x-s}{p^j}}\right)
+  =\sum_{j\ge1}1_{\,x\bmod p^j<s\bmod p^j}.
+\]
+At least $e$ distinct indices contribute. One of them has $j\ge e$,
+and hence $x\bmod p^e\le x\bmod p^j<s$. Subtracting the first
+remainder from $x$ gives a positive multiple in the interval.
+\end{proof}
+
+For a representation \eqref{eq:equal}, apply Lemma~\ref{lem:locate}
+to the \emph{full} power $p^{\vp(N)}$ for every $p\mid N$. Multiplying
+the resulting bounds gives
+\begin{equation}\label{eq:primepower}
+ N\le b^{\omega(N)}.
+\end{equation}
+The bound would be insufficient if it only controlled the product
+of the distinct primes.
+
+\begin{lemma}[Polynomial height]\label{lem:polynomial}
+Let $C$ be as in Theorem~\ref{thm:gcd}. For any representation
+\eqref{eq:equal} with $k\ge C$ one has
+\begin{equation}\label{eq:height}
+ k\log b\le(C+1)\{k\log(2k)+\omega(N)\log b\}.
+\end{equation}
+In particular, if $2(C+1)\omega(N)\le k$, then
+\begin{equation}\label{eq:poly}
+ b\le(2k)^{2C+2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:gcd} with $K=k$ and $H=F_k(a)$. It gives
+$\log F_k(a)\le C(k\log(2k)+\log N)$. Since $b\ge2k$, we have
+$(b/2)^k\le F_k(b)=N F_k(a)$. Taking logarithms and using
+\eqref{eq:primepower} gives \eqref{eq:height}. Under the additional
+hypothesis the last term in \eqref{eq:height} is at most
+$\tfrac12k\log b$, which proves \eqref{eq:poly}.
+\end{proof}
+
+\subsection{A restriction on the lower endpoint}
+
+For primes $p>k$ a product $F_k(x)$ is divisible by $p$ precisely when
+$x\bmod p<k$. Thus integrality implies
+\begin{equation}\label{eq:hit}
+ 1_{\{a/p\}<k/p}\le 1_{\{b/p\}<k/p}\qquad(p>k),
+\end{equation}
+where $\{\,\cdot\,\}$ denotes fractional part. We use the following
+consequence of the prime exponential sum estimate in \cite{mrstt}.
+
+\begin{lemma}[Reciprocal phases over primes]\label{lem:phase}
+Fix $0<c_1<c_2$ and $D>0$. Suppose $z_k$ are real numbers with
+$|z_k|\le k^D$ and $|z_k|/k\to\infty$. Then, for $e(u)=\exp(2\pi i u)$,
+\[
+           \sum_{c_1k<p\le c_2k} e(z_k/p)=o(k/\log k).
+\]
+\end{lemma}
+
+\begin{proof}
+Split the interval into a bounded number of pieces contained in
+$[P,2P]$ with $P\asymp k$. Use \cite[Proposition~1.12(i)]{mrstt}
+with $N=z_k$, $M=0$, $j=1$, $\epsilon=1/4$ and $A=3$ in the
+notation of that proposition. Its size condition holds since
+$k^D\le\exp((\log P)^{5/4})$ eventually. The sum on each piece equals
+the integral of $e(z_k/x)/\log x$ there up to $O(k/\log^3 k)$.
+After the substitution $x=ky$, the derivative of the phase is
+monotone with magnitude $\asymp |z_k|/k$. Integration by parts bounds
+the integral by $O(k^2/(|z_k|\log k))$, as required.
+\end{proof}
+
+For a bounded interval $I$ of positive length in $(1,\infty)$, average
+uniformly over primes with $p/k\in I$. Under the hypotheses of
+Lemma~\ref{lem:phase}, the pair $(p/k,\{z_k/p\})$ tends in distribution
+to normalized Lebesgue measure on $I\times\mathbb T$, where
+$\mathbb T=\R/\Z$. Indeed, the prime number theorem gives the first
+marginal. Apply the lemma to each fixed nonzero integer multiple of
+$z_k$ on each fixed subinterval of $I$, increasing $D$ if needed.
+Step function approximation gives cancellation with every continuous
+weight on $\overline I$, and the assertion follows by Weyl's criterion.
+
+\begin{refinement}[Lower endpoint at polynomial height]\label{lem:endpoint}
+Fix $D>0$. Along every sequence satisfying \eqref{eq:equal} with
+$k\to\infty$, $N\in\Z$ and $b\le k^D$, one has $a/k\to1$.
+\end{refinement}
+
+\begin{proof}
+Otherwise we can pass to a subsequence on which $a/k$ tends to
+infinity or to a finite $A>1$.
+
+\emph{Divergent lower endpoint.}
+Suppose $a/k\to\infty$ and put $g=b-a\ge k$. If $g/k$ stays bounded
+along a subsequence, choose a constant $C_1$ with $g+k<C_1 k$ there.
+Uniformity for $a$ gives a prime $C_1 k<p<2C_1 k$ with
+$0<\{a/p\}<1/(2C_1)$. Then $r=a\bmod p$ satisfies
+$r<k\le r+g<p$, contrary to \eqref{eq:hit}.
+
+We may therefore assume $g/k\to\infty$. For $3k<p<4k$ put
+\[
+   x=p/k,\qquad u=\{a/p\},\qquad v=\{b/p\},\qquad
+   H(x,y)=1_{[0,1/x)}(y),\quad y\in[0,1).
+\]
+By compactness the empirical probability measures of $(x,u,v)$
+have a weak subsequential limit $\nu$ on $[3,4]\times\mathbb T^2$.
+Both $(x,u)$ and $(x,v)$ have uniform product measure under $\nu$.
+The discontinuities of the two indicators are therefore null sets.
+By \eqref{eq:hit} their difference $H(x,v)-H(x,u)$ is nonnegative
+almost surely and has integral zero. Consequently
+\begin{equation}\label{eq:hit-equal}
+                 H(x,v)=H(x,u)\quad \nu\text{-almost surely}.
+\end{equation}
+
+We need only the frequencies $(-1,m)$ for $m\in\Z$. Indeed
+$|mb-a|\ge\min(a,g)$, by considering $m\le0$ and $m\ge1$.
+Lemma~\ref{lem:phase} with the continuous weights above gives
+\[
+          \int h(x)e(mv-u)\,d\nu=0
+          \qquad(h\in C[3,4],\ m\in\Z).
+\]
+Finite sums of $h(x)e(mv)$ approximate $H(x,v)$ in $L^1(dx\,dv)$
+by density of continuous functions and trigonometric polynomials.
+The error in the weighted integral is bounded by this same norm
+because the $(x,v)$ marginal is uniform and $|e(-u)|=1$.
+Thus $\int H(x,v)e(-u)\,d\nu=0$. But by \eqref{eq:hit-equal}
+its real part is
+\[
+       \int_3^4\int_0^{1/x}\cos(2\pi u)\,du\,dx
+       =\int_3^4\frac{\sin(2\pi/x)}{2\pi}\,dx>0 .
+\]
+This contradiction does not require joint equidistribution of $u,v$.
+
+\emph{Finite lower endpoint.}
+Suppose $a/k\to A>1$. If $b/k\to\infty$ along a subsequence,
+take $I$ with closure inside $(\max(1,A-1),A)$. Eventually every
+prime with $p/k\in I$ lies in $I(a,k)$. Uniformity for $b$ gives
+such a prime with $\{b/p\}>k/p$, contradicting \eqref{eq:hit}.
+
+We are left with a subsequence on which $b/k\to B\ge A+1$. Put
+\[
+ \Delta(t)=\floor{Bt}-\floor{(B-1)t}-\floor{At}+\floor{(A-1)t}.
+\]
+For every $t>0$ at which all four arguments are nonintegral,
+$\Delta(t)\ge0$. To see this, choose primes $p$ with $k/p\to t$
+by the prime number theorem. These primes may be at most $k$.
+Since $p^2>b$ eventually, Legendre's formula gives
+\[
+  0\le v_p(N)=\floor{b/p}-\floor{(b-k)/p}
+                         -\floor{a/p}+\floor{(a-k)/p}.
+\]
+All four floors stabilize at the values defining $\Delta(t)$.
+
+Choose $1/B<t_0<\min(1/(B-1),1/A)$. The four floors at $t_0$ are
+$1,0,0,0$, with no integral argument. By simultaneous Dirichlet
+approximation choose an integer $q>t_0$ and integers $r,s$ with
+$|qA-r|$ and $|qB-s|$ smaller than the least distance of the four
+arguments to $\Z$. Since $q$ is integral, the same errors apply
+to $q(A-1)$ and $q(B-1)$. At $q-t_0$ the four floors are therefore
+\[
+                  s-2,\quad s-q-1,\quad r-1,\quad r-q-1.
+\]
+Again all arguments are nonintegral, yet $\Delta(q-t_0)=-1$.
+This eliminates the last possible subsequence.
+\end{proof}
+
+\subsection{Comparison of the two minima}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+First, uniformly for $b\le C_2 k$ with $C_2$ fixed, we have
+\begin{equation}\label{eq:compare-objectives}
+                   \omega(N)\log k=\log N+o(k).
+\end{equation}
+Indeed each prime $p\le k/\log^2 k$ contributes at most $\log b$
+to either side by Lemma~\ref{lem:locate}, for a total $O(k/\log k)$.
+Every larger prime divisor has $p^2>b$ eventually and hence valuation
+one. Its logarithm is $\log k+O(\log\log k)$, and there are
+$O(k/\log k)$ such primes. This proves \eqref{eq:compare-objectives}.
+With $a=k$ and $b=2k$, Stirling's formula gives
+$\log\binom{2k}{k}=k\log4+o(k)$, proving both upper bounds.
+
+Now consider any sequence for which either $\omega(N)=O(k/\log k)$
+or $\log N=O(k)$. In the first case Lemma~\ref{lem:polynomial} and
+\eqref{eq:primepower} give $\log N=O(k)$ as well. In both cases
+the proof of Lemma~\ref{lem:polynomial} gives
+\[
+ k\log(b/2)\le Ck\log(2k)+(C+1)\log N.
+\]
+Thus $b\le k^D$ eventually for some fixed $D$. Lemma~\ref{lem:endpoint}
+gives $a/k\to1$, and \eqref{eq:compare} gives $b/a\le N^{1/k}=O(1)$.
+We can now apply \eqref{eq:compare-objectives}.
+
+Pass to any subsequence with $b/k\to B$, necessarily with $B\ge2$.
+For $x\ge1$ set $\Psi(x)=x\log x-(x-1)\log(x-1)$, with $0\log0=0$.
+Stirling's formula gives $\log\binom ak=k\Psi(a/k)+O(\log k)=o(k)$
+and the analogous expansion for $\binom bk$. Hence
+\begin{equation}\label{eq:profile}
+  \lim\frac{\omega(N)\log k}{k}
+  =\lim\frac{\log N}{k}
+  =\Psi(B)\ge\Psi(2)=\log4 .
+\end{equation}
+Indeed $\Psi'(x)=\log(x/(x-1))>0$ for $x>1$.
+
+Choose a minimizer for $W(k)$ and, separately, a minimizer for $L(k)$
+at each length. The upper bounds place each sequence in the range
+just treated, so \eqref{eq:profile} gives both lower limits.
+For any sequence attaining either leading constant, strict increase
+forces every limit point of the bounded sequence $b/k$ to equal $2$.
+Conversely, if $a/k\to1$ and $b/k\to2$, the same Stirling expansions
+and \eqref{eq:compare-objectives} give both limits directly.
+\end{proof}
+
+\begin{remark}
+The weaker bounds $W(k)\gg k/\log k$ and $L(k)\gg k$ also follow
+from the theorem on primes of valuation one in disjoint intervals of Koch
+\cite[Theorem~1]{koch}. If $2(C+1)\omega(N)>k$ there is nothing to
+prove. In the other case \eqref{eq:poly} puts the largest endpoint
+below $\exp(c_*(\log k)^{3/2}/\sqrt{\log\log k})$ for every fixed
+$c_*>0$ once $k$ is large. Koch's result then gives $\gg k/\log k$
+primes of valuation one in $F_k(a)F_k(b)=NF_k(a)^2$, each of which
+divides $N$. The logarithmic bound follows from
+$N\ge(\omega(N)+1)!$.
+\end{remark}
+
+\section{A single progression of forbidden exponents}\label{sec:finite}
+
+Corollary~\ref{thm:many} reduces the problem to finitely many
+lengths. A single inequality deals with all of them, including $k=2$.
+See \cite{forum,henriksson} for the antecedents discussed in
+Section~\ref{sec:intro}.
+
+\begin{lemma}\label{lem:finite}
+If $p$ is prime, $t\ge1$ and $p^t$ is represented with length $k$,
+then $k\nmid t$.
+\end{lemma}
+
+\begin{proof}
+Assume $k\mid t$ and put $P=p^{t/k}\ge2$. We have $P^k\le b$ by
+Lemma~\ref{lem:locate}. Write
+\[
+ X=2a+1-k,\qquad Y=2b+1-k,\qquad
+ d_i=k-1-2i\quad(0\le i<k).
+\]
+The factors $X+d_i$ and $X-d_i$ equal twice two members of the
+first interval in reverse order. Thus
+\[
+ 4^k F_k(a)^2=\prod_{i=0}^{k-1}(X^2-d_i^2),
+ \qquad
+ 4^k F_k(b)^2=\prod_{i=0}^{k-1}(Y^2-d_i^2).
+\]
+Squaring \eqref{eq:equal} and canceling gives
+\begin{equation}\label{eq:paired}
+ \prod_{i=0}^{k-1}(Y^2-d_i^2)=
+ \prod_{i=0}^{k-1}P^2(X^2-d_i^2).
+\end{equation}
+All factors are positive. If $Y\ge PX$, each factor on the left
+is at least its partner on the right, strictly so for $i=0$.
+If $Y^2<P^2(X^2-(k-1)^2)$, each factor on the left is strictly
+smaller than its partner. Both possibilities contradict
+\eqref{eq:paired}. It follows that
+\[
+ Y<PX,\qquad (PX)^2-Y^2\le P^2(k-1)^2.
+\]
+Since $PX$ and $Y$ are integers, $PX\ge Y+1$. Using $b\ge2k$ we
+obtain
+\begin{equation}\label{eq:gap}
+ 3b\le 2Y<(PX)^2-Y^2\le P^2(k-1)^2.
+\end{equation}
+For $k\ge2$ we have $(k-1)^2\le3\cdot2^{k-2}$. Check $k=2,3,4$
+directly and use $k^2\le2(k-1)^2$ thereafter. Consequently the right
+side of \eqref{eq:gap} is at most $3P^k\le3b$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:omitted}]
+Take the threshold $K_1$ from Corollary~\ref{thm:many} with $R=1$,
+increasing it to at least $2$ if necessary. Put $M=K_1!$.
+Every representation of a prime power must have $2\le k<K_1$.
+But each such $k$ divides $2Mr$ for every $r\ge1$. Lemma~\ref{lem:finite}
+rules out every remaining length at once. Finally $p^{2Mr}=(p^{Mr})^2$
+is a square greater than one, as required for the square variant.
+\end{proof}
+
+\begin{remark}
+The same proof omits $p^t$ whenever $t>0$ is a multiple of every
+integer $2\le k<K_1$. The factor $2$ in the displayed progression
+makes the square conclusion explicit even without a lower bound on
+the chosen threshold.
+\end{remark}
+
+\subsection{A supplementary count for fixed denominator and length}\label{sec:count}
+
+For the supplementary question of Erd\H os, the residue-class
+description of Henriksson \cite[Section~3]{henriksson} gives a simple
+count with bounded error. Fix $n,k$, put $A=F_k(n+k)$ and define
+\[
+ \mathcal J=\{0\le r<A:A\mid F_k(r+k),\ r\in\Z\}.
+\]
+This set contains $n\bmod A$. A quotient with $m\ge n+k$ is integral
+exactly when $m\bmod A\in\mathcal J$. Moreover it increases strictly
+with $m$. The inequalities
+$(m+1)^k\le F_k(m+k)\le(m+k)^k$ locate the upper cutoff for $m$
+within $O_k(1)$ of $(AX)^{1/k}$. Counting the indicated classes shows
+that the number of distinct integral values at most $X$ is
+\[
+              |\mathcal J|\, A^{1/k-1}X^{1/k}+O_{n,k}(1).
+\]
+
+\section{Removing short integer relations}\label{sec:sep}
+
+We prove Theorem~\ref{thm:gcd} from the two-row estimate below by
+an elementary reduction.
+It explains why the separated case suffices even if $a$ and $b$ are
+nearly proportional.
+
+\subsection{The separated case}
+
+Consider two rows $(x_1,s_1)=(a,k)$ and $(x_2,s_2)=(b,K)$.
+Suppose that for one integer $H\ge2$ there are positive integers
+$R_i$ with
+\begin{equation}\label{eq:rows}
+       F_{s_i}(x_i)=H R_i\qquad(i=1,2).
+\end{equation}
+In Sections~\ref{sec:sep} and~\ref{sec:tensor}, $L$ without an
+argument denotes the logarithm of $H$. Set
+\begin{align}
+ L&=\log H,\qquad B=K\log(2K),\notag\\
+ A&=\max\left\{B,\ \max_{i=1,2}\log(1+R_i),\
+            \max_{i=1,2}\{s_i\log(2+x_i)-L\}\right\}.
+ \label{eq:charge}
+\end{align}
+The last term controls the size of the translated products that occur
+in the proof.
+
+\begin{theorem}[Two-row tensor estimate]\label{lem:outer}
+There is an absolute integer $h\ge1$ with the following property.
+Suppose the positive integers in \eqref{eq:rows} satisfy
+\begin{equation}\label{eq:big}
+  2s_i\le x_i\ (i=1,2),\qquad h+2\le k\le K,\qquad H\ge h+2.
+\end{equation}
+Suppose also that
+\begin{equation}\label{eq:short}
+ |ca+db|>hK\qquad\bigl((c,d)\in\Z^2,\quad 0<|c|+|d|\le h\bigr).
+\end{equation}
+Then $L<(h+1)A$. In particular,
+\[
+ \log H < (h+1)\bigl(K\log(2K)+\max\{\log R_1,\log R_2\}\bigr).
+\]
+\end{theorem}
+
+For the last assertion, each of the $s_i$ factors in the $i$th row
+is at least $(2+x_i)/2$. Writing $B_i=\log R_i$ gives
+\begin{equation}\label{eq:rowcost}
+ B_i\le s_i\log(2+x_i)-L\le B_i+s_i\log 2,\qquad
+ \log(1+R_i)\le B_i+\log 2.
+\end{equation}
+Thus $\max(B,B_1,B_2)\le A\le B+\max(B_1,B_2)$.
+The main assertion restates the exclusion
+\code{BlockATG.no_pair} in Section~\ref{sec:tensor}. Increasing its
+cutoff to at least one only strengthens the assumptions on a
+counterexample. Neither disjointness nor coprimality of $R_1,R_2$
+is required here. Disjointness will enter when we treat the
+complement of \eqref{eq:short}.
+
+\subsection{A bound in a short direction}
+
+\begin{lemma}\label{lem:direction}
+Let the two intervals be disjoint with $1\le k\le K$. Let $T$ be a
+positive common divisor of $\binom ak$ and $\binom bK$. If $c,d$
+are positive integers with $c+d\le h$ and $|ca-db|\le hK$, put
+$u=h+c+d$. Then
+\begin{equation}\label{eq:direction}
+ T\le b^{\floor{K/2}+1}\,(uK)! .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each prime $p\mid T$, let $q=p^{\vp(T)}$. By
+Lemma~\ref{lem:locate} choose integers $0\le i<k$ and $0\le j<K$
+such that $q\mid a-i$ and $q\mid b-j$. For $q>uK$ we have
+\[
+ |c(a-i)-d(b-j)|\le hK+c(k-1)+d(K-1)<q.
+\]
+As $q$ divides the difference, the chosen positions satisfy
+\begin{equation}\label{eq:matching}
+             c(a-i)=d(b-j).
+\end{equation}
+
+There are at most $\floor{K/2}+1$ distinct indices $j$ occurring
+in \eqref{eq:matching}. Indeed, if $c=d$, there is no such match by
+disjointness. Otherwise divide $c,d$ by their greatest common divisor.
+The reduced coefficients are coprime and at least one exceeds one.
+If the reduced $c$ exceeds one then every matched $b-j$ is a multiple
+of this integer. If the reduced $d$ exceeds one then every matched
+$a-i$ is a multiple of it. In either case there are at most
+$\floor{K/2}+1$ choices in that interval, and the matching is
+one-to-one.
+
+Group the prime powers $q>uK$ by their chosen $j$. The powers in one
+group are pairwise coprime, so their product divides $b-j$.
+The remaining powers $q\le uK$ are also pairwise coprime and each
+divides $(uK)!$. Multiplying these bounds proves \eqref{eq:direction}.
+\end{proof}
+
+The use of a full power in each group avoids a loss proportional to
+the number of prime factors of $T$. There is no bound on that number
+in Theorem~\ref{thm:gcd}.
+
+\subsection{The passage to arbitrary common divisors}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gcd} from Theorem~\ref{lem:outer}]
+Fix $h$ as in Theorem~\ref{lem:outer} and suppose first that $k\ge6(h+1)$.
+Put
+\[
+ D(Y)=B+\log(F/Y)+\log(G/Y),\qquad
+ T=\gcd\left(\binom ak,\binom bK\right).
+\]
+Since $k!\mid K!$, any common divisor $H$ of $F$ and $G$ divides
+$K!T$. Thus
+\begin{equation}\label{eq:gcdreduction}
+ \log H\le B+\log T,\qquad
+ D(T)=D(H)+2\log(H/T)\le3D(H).
+\end{equation}
+For the last inequality we used $D(H)\ge B$. We claim that
+\begin{equation}\label{eq:claimT}
+           \log T\le100(h+1)D(T).
+\end{equation}
+
+Suppose instead that $\log T>100(h+1)D(T)$. In particular
+$\log T>2B$, while $T\le a^k$ and $T\le b^K$. It follows that
+$a,b>(2K)^2$ and $T> K$. We now use \eqref{eq:rows} with common
+integer $T$ and $R_i=F_{s_i}(x_i)/T$. Condition \eqref{eq:big}
+holds. By \eqref{eq:rowcost} we have $A\le D(T)$, so
+\begin{equation}\label{eq:light}
+ A\le L/(h+1),\qquad L=\log T.
+\end{equation}
+
+If \eqref{eq:short} fails, the two coefficients must be nonzero
+and of opposite signs since $a,b>(2K)^2>hK$. We may write the
+relation as $|ca-db|\le hK$ with $c,d>0$ and $c+d\le h$.
+Apply Lemma~\ref{lem:direction}. Since $u\le2h\le K$ and $K\ge6$,
+we have
+\[
+ \log((uK)!)\le uK\log(uK)\le4hB,\qquad
+ \floor{K/2}+1\le\tfrac23 K.
+\]
+Consequently
+\[
+ \log T\le\tfrac23 K\log b+4hB
+   \le \tfrac23\big(\log T+D(T)\big)+4hB.
+\]
+Here $K\log b\le\log G+K\log2$ and $F/T\ge1$.
+This yields $\log T\le(2+12h)D(T)$, a contradiction.
+Thus \eqref{eq:short} holds as well, contradicting
+Theorem~\ref{lem:outer}. This proves \eqref{eq:claimT}.
+
+Combining \eqref{eq:gcdreduction} and \eqref{eq:claimT} proves
+\eqref{eq:gcd} with $C=300(h+1)+1$, which is at least $6(h+1)$.
+Moving $2C\log H$ to the left and exponentiating gives
+\eqref{eq:integer}.
+\end{proof}
+
+% end separation
+
+\section{The tensor argument for separated pairs}\label{sec:tensor}
+
+The proof of Theorem~\ref{lem:outer} has two parts. A local test
+recovers the Taylor coefficients at the translated integer points
+and kills differences at auxiliary points. Four rank bounds then
+force two incompatible estimates for one marked tensor.
+Proposition~\ref{prop:bridge} below assembles the arithmetic data
+and the comparison at a single prime. Its proof uses the weighted
+Witt interpolation, integral transport and tensor valuation theorems
+of the supplement. We give the parameter choices, matrix assembly
+and estimates needed to apply those results here. Module paths in
+this section are relative to \code{src/BlockATG/}.
+
+Suppose the theorem fails. For each $h$ choose rows satisfying
+\eqref{eq:big}, \eqref{eq:short} and $A\le L/(h+1)$. As
+$h\to\infty$, we have
+\begin{equation}\label{eq:seq}
+ k\longrightarrow\infty,\qquad L\longrightarrow\infty,\qquad
+ A/L\longrightarrow0,\qquad
+ |ca+db|/K\longrightarrow\infty
+\end{equation}
+for each fixed nonzero integer pair $(c,d)$. The original application
+in \cite{sing} has $R_i=s_i!$ and strictly increasing column indices.
+Here the two multipliers can differ arbitrarily subject to
+\eqref{eq:charge} and \eqref{eq:light}. A bound for multiplicities in
+Pascal's triangle alone gives no bound for this situation.
+
+\subsection{Translations with a common integer}\label{sec:translations}
+
+Fix $0<\eta\le1/4$ and put $U_i=\floor{\eta s_i}$. Eventually
+$U_i\ge1$, $3U_i\le s_i+U_i\le x_i$, and $s_1+U_1\le s_2+U_2$ by
+monotonicity. For one row write $(x,s,U,R)$ without subscripts,
+with $F_0(x)=1$. For $0\le u\le U$ one has
+\begin{align}
+ Y(u)&=R\,F_u(x+u)F_{U-u}(x-s),\notag\\
+ F_{s+U}(x+u)&=H Y(u). \label{eq:shift}
+\end{align}
+Indeed the middle $s$ factors in the decomposition after the first
+$u$ factors form $F_s(x)$. For $u<U$ adjacent translates satisfy
+\[
+  (x-s-U+u+1)Y(u+1)=(x+u+1)Y(u).
+\]
+No division is required in this recurrence. The identities hold under
+any map from the integers to a commutative ring.
+
+Write $H=\sum_{j=0}^{f-1}\theta^j d_j$ and use the \emph{same} base
+and digits in both rows. For the polynomial
+$\mathcal D(Z,\boldsymbol D)=\sum_{j<f}Z^jD_j$, the point with
+coordinates
+\[
+  X_i=x_i+u_i,\quad Y_i=Y_i(u_i),\quad
+  Z=\theta,\quad D_j=d_j
+\]
+satisfies both equations
+\begin{equation}\label{eq:twoequations}
+       F_{s_i+U_i}(X_i)=Y_i\mathcal D(Z,\boldsymbol D),\qquad i=1,2.
+\end{equation}
+The common digit variables are needed when the point is reduced and
+when derivatives of the two equations are compared. This is the role
+of \code{TrueGrid}, \code{ProbeSite} and \code{ProbeTruth}.
+
+We check the corresponding height estimates. Put
+$W_i=8+x_i+3U_i$ and $c_*=(U_1-1)!(U_2-1)!$. For any fixed auxiliary
+integer $0\le \sigma\le K$ define
+\[
+  C_i=(2+8U_i+\sigma)c_*(1+R_i)W_i^{3U_i}.
+\]
+For sufficiently large $k$ the bounds used in \code{Roots/Scalars} are
+\begin{equation}\label{eq:costs}
+  \log(2+Y_i(u_i))\le\eta L+4A,\qquad
+  \log C_i\le3\eta L+11A .
+\end{equation}
+In fact $W_i\le4(2+x_i)$, so
+\[
+ U_i\log W_i\le U_i\log4+\eta(L+A)\le\eta L+2A.
+\]
+Since $1\le Y_i(u_i)\le R_i W_i^{U_i}$, this proves the first estimate.
+Also $\log c_*\le2A$ and $\log(2+8U_i+\sigma)\le2A$. Combining these
+with $\log(1+R_i)\le A$ proves the second estimate.
+
+To see the cost of the two rows separately, keep $B_i$ in the
+preceding calculation. We have $U_i\log W_i\le
+\eta(L+B_i+s_i\log 8)$ by \eqref{eq:rowcost}. Hence
+\begin{align*}
+ \log(2+Y_i(u_i))&\le\eta L+(1+\eta)B_i+\eta s_i\log8+\log3,\\
+ \log C_i&\le3\eta L+(1+3\eta)B_i+3\eta s_i\log8+4B+\log2 .
+\end{align*}
+Here $\log c_*\le2B$ and $\log(2+8U_i+\sigma)\le2B$.
+For a product of powers $Y_1^{d_1}Y_2^{d_2}$ the cofactor term is
+therefore at most $(1+\eta)(d_1B_1+d_2B_2)$. In particular even
+if one cofactor is $1$, the other still enters with its own
+degree. For fixed $\eta$ all terms involving $B,B_1,B_2$ are
+$o(L)$ per unit degree by \eqref{eq:seq}.
+
+\subsection{Elimination on a rectangular grid}
+
+A polynomial chosen after reduction modulo $p$ can have a common
+factor with many of its translates. We need one multiplier that
+works for every such polynomial, with enough control of its degree
+to use it in interpolation.
+
+\begin{lemma}[Uniform elimination]\label{lem:grid}
+Assume \eqref{eq:short}. Let $q,D$ be fixed
+positive integers. Take $2q<\mu\le\nu\le DK$ and $h$ sufficiently
+large in terms of $q,D$. There is one polynomial $V\in\Z[X,Y]$ of
+bidegree at most $c_q(\mu,\nu)$, where
+\[
+             c_q=2q^2+1+(2q+1)^2q^2.
+\]
+The notation $r(\mu,\nu)$ bounds the degrees separately by $r\mu$
+and $r\nu$. The polynomial $V$ is nonzero at every $(a+u,b+v)$
+with integers $0\le u,v\le DK$. This remains true over every field of prime
+characteristic $p$ satisfying
+\begin{equation}\label{eq:char}
+           p>10\nu^2,\qquad p>q(a+b+4DK).
+\end{equation}
+Over such a field take any nonzero polynomial $P$ of bidegree at
+most $q(\mu,\nu)$ and any integer $J\ge0$. There is an identity
+\begin{align}
+ V={}&\sum_{\substack{0\le i<3\mu\\0\le j<3\nu}}
+           U_{ij}(X,Y)P(X+i,Y+j) \notag\\
+      &+\sum_{r=0}^{J} F_\mu(X)^r F_\nu(Y)^{J-r}Z_r(X,Y).
+      \label{eq:certificate}
+\end{align}
+The bidegrees of $U_{ij}$ and $Z_r$ are at most $J(\mu,\nu)$ and
+$(c_q+q+J)(\mu,\nu)$, respectively. Thus $V$ is chosen before the
+field, the polynomial $P$, the order $J$ and the point of evaluation.
+\end{lemma}
+
+\begin{proof}
+For integers $c,d$ put
+\[
+ \mathcal V_{cd}=\{ci+dj:0\le i<\mu,\ 0\le j<\nu,\ i,j\in\Z\}.
+\]
+Take all $(c,d)\ne(0,0)$ with $|c|,|d|\le q$ for which
+$|\mathcal V_{cd}|\le q\mu$ if $c\ne0$ and
+$|\mathcal V_{cd}|\le q\nu$ if $d\ne0$. Then
+\[
+ V=F_\mu(X)^{2q^2+1}
+       \prod_{(c,d)}\prod_{z\in\mathcal V_{cd}}(cX+dY-z)^q .
+\]
+The cardinality restrictions give the asserted bidegree.
+For $h$ large, \eqref{eq:short} excludes the vanishing of any line
+factor at a translate, since $|cu+dv-z|\le4qDK$. It also gives
+$a>hK$ by taking $(c,d)=(1,0)$. The second condition in
+\eqref{eq:char} keeps the nonzero integer factors nonzero modulo $p$.
+For $J>2c_q$ every monomial $X^iY^j$ in $V$ satisfies
+$i/\mu+j/\nu\le J-3/4$.
+
+\emph{Common factors.}
+Work first over an algebraic closure of the coefficient field.
+Let $\Gamma=\{0,\ldots,\mu-1\}\times\{0,\ldots,\nu-1\}$ and write
+$\tau_z P(X,Y)=P(X+z_1,Y+z_2)$. Suppose $R$ is irreducible,
+$R(r)=0$ at $r\in\Gamma$ and $R^e$ divides every $\tau_z B_0$,
+$z\in\Gamma$, for some nonzero $B_0$ of bidegree at most
+$q(\mu,\nu)$. We claim that $R^e$ divides the line product in $V$.
+
+All $\tau_{-z}R$ divide $B_0$. Since
+$\deg B_0\le q(\mu+\nu)<\mu\nu$, two must be associates.
+Translation preserves the highest homogeneous part, so the scalar
+is one. Thus $R$ has a nonzero period $v$ given by a difference of
+grid points. For any point $w$, the polynomial $R(w+Tv)-R(w)$
+has degree less than $p$ in $T$ and vanishes on $\F_p$.
+It is identically zero. In particular $R$ vanishes on the line
+through $r$ parallel to $v$, so irreducibility makes $R$ a scalar
+multiple of $c(X-r_1)+d(Y-r_2)$ for a primitive integer normal
+$(c,d)$ with $|c|,|d|\le\nu$.
+
+The values in $\mathcal V_{cd}$ are distinct modulo $p$ whenever
+distinct over $\Z$, since their differences have modulus at most
+$2\nu^2$. The resulting parallel lines divide $B_0$ with
+multiplicity at least $e$. Comparing degrees in each variable gives
+\[
+ e|\mathcal V_{cd}|\le q\mu\quad(c\ne0),\qquad
+ e|\mathcal V_{cd}|\le q\nu\quad(d\ne0).
+\]
+Varying just one coordinate gives $e\le q$. If $cd\ne0$, restricting
+$j$ to $0\le j<\min(\nu,|c|)$ makes the values $ci+dj$ all distinct
+by coprimality. Interchanging coordinates gives a second bound, so
+\[
+ \max\{\mu\min(\nu,|c|),\,\nu\min(\mu,|d|)\}
+ \le|\mathcal V_{cd}|\le q\mu.
+\]
+Hence $|c|,|d|\le q$. If $cd=0$ this follows from primitivity.
+The normal is therefore among those used in $V$, proving the claim.
+
+\emph{Residual multiplicities.}
+Write $\tau_{(\mu,\nu)+z}P=D_0 G_z$ for $z\in\Gamma$, where
+$D_0$ is the gcd of these translates. The ideal $I=(G_z:z\in\Gamma)$
+has colength at most $2q^2\mu\nu$. Indeed, choose one nonconstant
+$G_z$ and a linear combination of the family avoiding each of
+its finitely many irreducible factors. This is possible over an
+infinite field since the family has gcd one. If any $G_z$ is
+constant the claim is immediate. Otherwise the two curves have
+bidegrees at most $(q\mu,q\nu)$ and no common component. Their
+closures in $\mathbb P^1\times\mathbb P^1$ have intersection number
+at most $2q^2\mu\nu$ by the intersection formula
+$(a,b)\cdot(c,d)=ad+bc$. The affine quotient by $I$ is a quotient
+of their affine intersection algebra.
+
+Summing local lengths over $\Gamma$ now gives a point $z_0$
+where the local quotient by $I$ has length at most $2q^2$.
+Its maximal ideal filtration decreases strictly until zero by
+Nakayama's lemma. Thus $\mathfrak m_{z_0}^{2q^2+1}\subset I$
+locally, with the same inclusion if the quotient is zero.
+For any $r\in\Gamma$ apply $\tau_{z_0-r}$. In the local ring at
+$r$, the line product absorbs $\tau_{z_0-r}D_0$ by the claim
+applied to $B_0=\tau_{(\mu,\nu)+z_0-r}P$. Factors that do not
+vanish at $r$ are units. Also $F_\mu(X)^{2q^2+1}$ belongs to
+the translated residual ideal. Multiplication gives
+\[
+ V\in (\tau_{(i,j)}P:0\le i<3\mu,\ 0\le j<3\nu)
+ \quad\text{locally at every }r\in\Gamma,
+\]
+since $(\mu,\nu)+z+z_0-r$ lies in the displayed rectangle.
+
+\emph{Patching and degrees.}
+Set $f_1=F_\mu(X)$, $f_2=F_\nu(Y)$. The two polynomials split
+with simple roots, so $(f_1,f_2)^J=\bigcap_{r\in\Gamma}
+\mathfrak m_r^J$ by comaximality. For $J\ge1$, local denominators
+are invertible modulo $\mathfrak m_r^J$. The Chinese remainder
+theorem patches the local coefficients modulo $(f_1,f_2)^J$.
+To see the degree bounds, expand in the basis
+\[
+ X^iY^j f_1^a f_2^b,\qquad 0\le i<\mu,\quad 0\le j<\nu,\quad a,b\ge0.
+\]
+This is a triangular change of basis by monicity in separate
+variables. The ideal power is spanned by terms with $a+b\ge J$.
+Retaining only $a+b<J$ in each coefficient gives the required
+$U_{ij}$. In the remainder each basis term is divisible by
+$f_1^r f_2^{J-r}$ for some $r\le a$, $J-r\le b$. Removing these
+factors cannot increase either degree, giving the stated bounds for
+$Z_r$. This also covers $J=0$ with all $U_{ij}=0$.
+Finally the bounded coefficient equations are linear over the
+original field. Row reduction shows that solvability over its
+algebraic closure implies solvability over the field itself.
+\end{proof}
+
+The formal counterparts of Lemma~\ref{lem:grid} are \code{Common}, \code{GridProof}
+and \code{GridFinite}. The choice of $z_0$ explains the exponent
+$2q^2+1$. It is enough to control one residual local algebra,
+since the larger rectangle of shifts lets us move it to any node.
+
+\subsection{The two Taylor systems and their centers}\label{sec:twojets}
+
+We use $\tau=\lceil L\rceil$ for the truncation parameter, reserving
+$T$ for a site of the tensor. The fixed constants in this subsection
+are chosen before the rows. Take Witt length $\sigma\ge2$ and a
+positive integer $q$ such that
+\[
+ 120\cdot10^{10}\le(\log\sigma/100)^2,\qquad
+ \sigma(4\sigma+1)\le 200q .
+\]
+Write $A_0$ for the elimination bound \code{wElimCost}$(\sigma,q)$
+in \code{WittCertificate} and put
+$C(A)=2A^2+1+(2A+1)^2 A^2$. Fix an integer $t_0\ge400q$ with
+$t_0>2C(A_0)$. Take
+\[
+ b_0=t_0+200q,\qquad c_0=\text{\code{wProbeCost}}(\sigma,q,t_0),
+ \qquad B_0=10(b_0+c_0+1),
+\]
+where $c_0$ is the common degree bound of \code{WittProbeSite}.
+Choose $\rho>0$ with $40\rho B_0\le1$. We will have $\eta t_0\le1/16$,
+$k\ge\max(1200,t_0+A_0)$, $\rho\tau\ge2$ and $\tau\ge f+5$.
+All fixed separation requirements in \code{ProbeSite} hold on the
+tail of \eqref{eq:seq}.
+
+\paragraph{Taylor coefficients.}
+Put $J=\floor{\rho\tau}$ and $r=\floor{J/(2(f+5))}$. In the $f+5$
+variables of \eqref{eq:twoequations}, define the column vector
+\[
+ \mathcal P_{\mathcal T,g}(z,\beta)=
+ \big([\xi^\beta]\,g(z+\xi)(z+\xi)^\alpha\big)_{\alpha\in\mathcal T}.
+\]
+Here $\xi$ runs over the increments in all variables. Take $g_1=1$
+and $g_2=\mathcal D^{b_0(\tau-2J)}$. For an exponent vector
+$\alpha=(a_1,a_2,b_1,b_2,z,\boldsymbol d)$ in the variables
+$(X_1,X_2,Y_1,Y_2,Z,\boldsymbol D)$ define
+\[
+ h(\alpha)=\sum_{i=1}^2(a_i/s_i+2\eta b_i)
+                   +(z+|\boldsymbol d|)/f.
+\]
+Both supports impose the componentwise bounds
+\[
+ (a_1,a_2,b_1,b_2,z,|\boldsymbol d|)
+ \le 2B_0\tau(s_1,s_2,1,1,f,1).
+\]
+The additional bounds on $h(\alpha)$ are $(b_0-1/4)\tau$ in
+$\mathcal T_1$ and $2B_0\tau$ in $\mathcal T_2$
+(\code{ProbeCoords}, \code{ProbeBudget}, \code{ProbeSupport}).
+The weights $2\eta$ on $Y_i$ reflect \eqref{eq:costs}, since
+$\eta L+4A\le 2\eta L$ eventually. The variables for the digits
+are shared, so the weight of each monomial of $\mathcal D$ is at
+most one.
+
+Use the $U_1U_2$ points with $0\le u_i<U_i$ and all multi-indices
+$0\le\beta_j\le r$. Thus $|\beta|\le J/2$ and there are
+$U_1U_2(r+1)^{f+5}$ columns in each system.
+In characteristic zero the columns are independent. Indeed, for
+a chosen point take the product of the two univariate Lagrange
+cardinal polynomials in the $X_i$, raised to the power $J+1$.
+Call this polynomial $P_*$. It vanishes to order at least $J+1$
+at every other point. At the chosen point $gP_*$ is a unit in
+the Taylor ring modulo terms of degree $J+1$, since $\mathcal D=H$.
+Multiply $P_*$ by the Taylor polynomial of degree at most $J$ for
+$\xi^\beta/(gP_*)$ there, written in centered variables.
+This gives a dual row. Its weight is at most
+$(J+1)\sum U_i/s_i+J\le 3J$, and its degrees in $X_i$ are at
+most $U_i(J+1)+J$. The remaining total degree is at most $J$.
+These bounds fit both supports by the choice of $\rho$.
+
+Let $\mathcal I$ be the set of selected pairs $(u,\beta)$ and
+$\mathcal P=\mathcal T_1\sqcup\mathcal T_2$. Embed the columns in
+the common space $R^{\mathcal P}=R^{\mathcal T_1}\oplus R^{\mathcal T_2}$
+over any coefficient ring $R$ by
+\[
+ P_1(z,\beta)=(\mathcal P_{\mathcal T_1,g_1}(z,\beta),0),\qquad
+ P_2(z,\beta)=(0,\mathcal P_{\mathcal T_2,g_2}(z,\beta)).
+\]
+Thus the rows act on a direct sum even when the two supports contain
+the same monomial.
+
+\paragraph{The simultaneous Witt test.}
+Let $W=W_\sigma(\F_p)$ be the ring of length-$\sigma$ Witt vectors,
+and let $\mathcal S_p\subset W^{f+5}$ consist of all solutions of
+\eqref{eq:twoequations} in $W$, with the same $\mathcal D$ in both
+equations. This is the inverse image of \code{wCenters} under
+substitution of the digit polynomial. Write $\bar z$ for the base
+coordinates of $z$ and $z_u$ for the image of a true point.
+Let $\mathcal A_p$ be the polynomial ring over $\F_p$ in the Witt
+coordinates, with weight $p^j$ on slot $j$, $0\le j<\sigma$.
+Write $\equiv_{z,D}$ for equality after Witt translation to $z$
+through weight $D$, entry by entry.
+
+The result we use from \code{ProbeScaled.lean} is
+\code{BlockATG.Probes.Shape.prime_certificate}. For
+\[
+ p>\max\{H,10(s_2+U_2)^2,A_0(a+b+8K)\},\qquad P_0=p^{\sigma-1},
+\]
+there is a single matrix
+$\mathcal G\in\operatorname{Mat}_{\mathcal I\times\mathcal P}(\mathcal A_p)$
+of entrywise weighted degree at most $(B_0+1)\tau P_0$ such that,
+with $D_p=\rho\tau P_0/2$,
+\begin{equation}\label{eq:witt-test}
+ \begin{aligned}
+ \mathcal G P_1(\bar z_u,\beta)&\equiv_{z_u,D_p} e_{(u,\beta)}
+                      &&((u,\beta)\in\mathcal I),\\
+ \mathcal G(P_1-P_2)(\bar z,\beta)&\equiv_{z,D_p}0
+                      &&(z\in\mathcal S_p,\ |\beta|\le J).
+ \end{aligned}
+\end{equation}
+Here $e_{(u,\beta)}$ is a coordinate vector. The second test ranges
+over the full simplex of orders, including those outside the selected
+box. The two estimates come from the same construction. In
+\code{WittMatrix} the two polynomials of each row are placed on the
+two summands using the support inequalities above. The first pairing
+reads the prescribed coefficient, and the second pairs with the
+multiple by $g_2$. The local quotient construction in
+\code{WittCertificate} and \code{ProbeCertificate} uses
+Lemma~\ref{lem:grid} at $(s_1+U_1,s_2+U_2)$. The order available is
+at least $JP_0\ge D_p$, while $J\le\tau$ gives the displayed degree
+bound. Polarization in \code{ProbePolar} uses \code{Polar.polar}
+of \cite{oai}.
+
+\paragraph{Auxiliary roots.}
+Write $\pi_j$ for an auxiliary prime and $M_j=\pi_j^{\,v_0}$ with
+$v_0=2\sigma-1$. We require $\pi_j>K$ and exclude divisors of $H$,
+$c_*$, the fixed transport denominator and the derivative factors
+below. Reduce the base and
+the digits separately, using least nonnegative residues, and set
+\[
+ H_j=\sum_{i<f}(\theta\bmod M_j)^i(d_i\bmod M_j).
+\]
+Then $H_j\equiv H\pmod{M_j}$, $\gcd(H_j,M_j)=1$ and
+$0<H_j\le fM_j^f$. For a row $(x,s,U)$ let
+$P_x(X)=\prod_{0\le u<U}(X-x-u)$. Write
+$F_{3U}=P_x Q_x+R_x$ with $\deg R_x<U$. One can choose
+$\delta_x\in\{0,\ldots,U\}$ such that $Q_x(x+u)+\delta_x\ne0$ for every $u<U$,
+as there are at most $U$ forbidden shifts. Thus
+\[
+ A_x=P_x(Q_x+\delta_x),\qquad
+ \deg(A_x-F_{3U})\le U,
+\]
+and the $x+u$ are simple roots of $A_x$. The nonzero integers
+$A_x'(x+u)$ give the derivative factors just mentioned.
+
+Choose a polynomial $E_j$ of degree at most $U$ by lifting the
+coefficients of $H_j^{-1}(A_x-F_{3U})$ modulo $M_j$ and multiplying
+the lift by $H_j$. Then
+\[
+ F_{3U}+E_j\equiv A_x\pmod{M_j},\qquad
+ F_{3U}+E_j\equiv F_{3U}\pmod{H_j}.
+\]
+Write $B_j=F_{3U}+E_j$. Take a number field splitting all these
+monic polynomials for both rows and all selected moduli. At any
+prime ideal $\mathfrak p$ above $\pi_j$, let
+$e_{\rm ram}$ denote its ramification index and put
+$h_j=v_0e_{\rm ram}$. For each
+$x_0=x+u$, $0\le u<U$, the first congruence gives
+$B_j(x_0)\in\mathfrak p^{h_j}$ and
+$B'_j(x_0)\notin\mathfrak p$. In the factorization into monic
+linear factors exactly one root $\alpha$ reduces to $x_0$. All
+other factors at $x_0$ are units locally, whence
+$\alpha\equiv x_0\bmod\mathfrak p^{h_j}$. The root may depend
+on the place.
+
+We restrict the auxiliary labels as follows. Write
+$V_x=Q_x+\delta_x$, so that $A_x=P_x V_x$, and let $V_{x,j}$
+be the coefficientwise least residue lift of $V_x$ modulo $M_j$.
+Retain only roots $\alpha$ of $B_j$ for which
+$(V_{x,j}B_j)'(\alpha)\ne0$. Every matched root is retained.
+Indeed $A'_x(x_0)=P'_x(x_0)V_x(x_0)$ is a unit at $\mathfrak p$,
+so both $V_{x,j}(\alpha)$ and $B'_j(\alpha)$ are units there.
+An auxiliary label consists of $j$ and a retained root for each row.
+This avoids any simplicity assumption on the remaining roots.
+
+Since $3U\le s+U$, the second congruence shows that
+$Y'_i=F_{s+U}(\alpha)/H_j$ is integral. Moreover
+\[
+ H_jY'_i\equiv F_{s+U}(x_0)=H Y_i(u)
+          \equiv H_jY_i(u)\pmod{\mathfrak p^{h_j}} .
+\]
+The factor $H_j$ is a unit here. Thus matching holds in both
+coordinates to the full precision, and the reduced digits match
+by construction. This is the local cancellation in \code{Roots/Match}
+and \code{Roots/Plan}.
+
+\paragraph{From the two sets of points to integer coefficients.}
+For a row of signs $\varepsilon$ the first interpolation step
+replaces the value
+$c_*(\varepsilon_{X_i}(x_i+u)+\varepsilon_{Y_i}Y_i(u))$
+by an integer polynomial in $X_i$ of degree less than $U_i$.
+Indeed the Lagrange denominator at $x_i+u$ is
+$(-1)^{U_i-1-u}u!(U_i-1-u)!$, which divides $c_*$. Each numerator
+is a product of $U_i-1$ linear factors with coefficient norm
+(sum of absolute coefficients) at most $W_i$ each.
+The resulting norm is bounded by
+\[
+ c_* U_i W_i^{U_i-1}(W_i+R_i W_i^{U_i})\le C_i.
+\]
+Adding the constant digit contribution
+$c_*(\varepsilon_Z\theta+\sum_j\varepsilon_{D_j}d_j)$ gives
+the full signed linear form at the true points. This explains
+the common denominator and the separate factors $1+R_i$ in the
+matrix construction (\code{Roots/Channel}).
+
+The congruence of the points has precision $v_0$ in powers of
+$\pi_j$. The matrix precision $h_*$ needed below can be
+much greater. One ingredient of the integral construction is the
+following interpolation in a ring with nilpotents. Work modulo
+$\pi_j^{h_*}$ and let $P_u$ be the Lagrange selector of a
+node $x+u$ (all node differences are units). Replace it by
+\[
+       1-(1-P_u^{h_*})^{h_*}.
+\]
+At any matched root the difference from the corresponding node
+has $h_*$th power zero in the local quotient. Thus the new
+selector is exactly zero or one there. Likewise, if $D$ is a
+denominator and $d=D(x+u)$ is a unit, the polynomial
+\[
+             d^{-1}\sum_{h=0}^{h_*-1}(1-D/d)^h
+\]
+inverts $D$ throughout that neighborhood. Patch the local expressions
+with the new selectors and take the remainder modulo the monic $B_j$.
+This preserves every value at its roots and gives degree $<3U$
+whatever the precision. Lifting coefficients by least residues
+bounds each by $\pi_j^{h_*}$. This is the correction in
+\code{Roots/Precision}. It uses one polynomial for all places over
+$\pi_j$. We give the further matrix construction and its two distinct
+height bounds in Proposition~\ref{prop:bridge}.
+
+To see how matching controls the derivatives, suppose a center $x$ matches
+$z$ modulo $\mathfrak p^a$ and a row $W$ matches $cU$ modulo
+$\mathfrak p^b$ for an integral scalar $c$. For an integral
+polynomial vector $P$, write $P^{[\beta]}$ for its Taylor
+coefficient of index $\beta$. Then
+\begin{equation}\label{eq:match-jet}
+ W P^{[\beta]}(x)\equiv cU
+ \sum_{\substack{\gamma\ge\beta\\|\gamma|\le J}}
+ \binom{\gamma}{\beta}(x-z)^{\gamma-\beta}P^{[\gamma]}(z)
+ \pmod{\mathfrak p^b}
+\end{equation}
+provided $a(J+1-|\beta|)\ge b$. This follows by expanding
+$P(z+(x-z)+\xi)$ and dropping terms with $|\gamma|>J$.
+On the true grid, every Taylor coefficient of order at most $J$
+of the second system is divisible by $H^{b_0(\tau-2J)-J}$.
+At most $J$ copies of $\mathcal D$ can contribute a nonconstant
+term. Since $b_0\ge1$, a common divisor we may use is
+\begin{equation}\label{eq:mask-divisor}
+                  N_* = H^{b_0(\tau-3J)} .
+\end{equation}
+The divisibility persists after multiplication by integral polynomials
+and matrices. This is where the exact identities \eqref{eq:shift}
+enter the marked tensor estimate.
+
+\subsection{Four ranks for one tensor}\label{sec:cuts}
+
+We now use local notation. In particular $b$ is a logarithmic
+dimension, $T$ is a site and $G$ is a distance. A cut places a set of tensor factors on one side and the
+remaining factors on the other. A rank bound means that the tensor
+is a pullback, by maps using variables on the corresponding sides,
+of a matrix of at most that rank. The comparison uses a single
+tensor valuation as in \cite{oai}, with local estimates compatible
+with the product formula. The instance in \code{Price/Geom} follows
+from \code{HeightPrice.exists_price}.
+
+Place the factors at six sites with coordinates
+\begin{equation}\label{eq:sites}
+\begin{array}{c|cccccc}
+ &A&L&L'&M&T&T'\\ \hline
+ &(-1,0)&(0,t)&(0,0)&(\lambda,t)&(\lambda+G,0)&(\lambda+G,t).
+\end{array}
+\end{equation}
+Here $0\le\lambda\le1/2$, $G>0$ and $0<t\le1$. Put
+$s=1+\lambda+G$ and $u=\lambda+G+t$. Two error tensors occur in
+\code{Price/Close}. For \emph{each} of them the four bounds in
+Table~\ref{tab:cuts} apply to the same tensor. We write $x,y,D,b,v$
+for the logarithms of the cardinalities of the index sets denoted
+by $\alpha,\delta,D,B,V$ there. The term $d$ is the logarithm of
+the cardinality of the common set of translation and derivative
+indices.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+One side of the cut & Weight numerator & Bound $r_i$ for log rank\\
+\midrule
+$\{A\}$                 & $1$        & $b$\\
+$\{A,L,L'\}$            & $\lambda$  & $D+b+d-eX$\\
+$\{T,T'\}$              & $G$        & $y+v+n+d$\\
+$\{A,L',T\}$            & $t$        & $x+y+n+d$\\
+\bottomrule
+\end{tabular}
+\caption{The four flattenings. The denominator of each weight is $s+t$.}
+\label{tab:cuts}
+\end{table}
+
+\paragraph{The local test.}
+The integral arrays $U,Z,C_0$ in \code{Price/SheetData} have the
+following entries.
+Rows at $M$ record an auxiliary point and an order $|\gamma|\le J$,
+or a true point and a selected order $(u,\beta)\in\mathcal I$.
+At each of $L,L',T'$ choose a monomial of degree $<U_i(r+1)$
+in $X_i$ and degree at most $r$ in each remaining variable.
+Write $R$ for their product. At $T$ choose a probe coordinate
+$h\in\mathcal P$. Let $P_{i,h}$ denote the polynomial whose Taylor
+coefficient is the $h$th entry of $P_i$ in Section~\ref{sec:twojets}.
+With the two outer index constraints suppressed, the entries are
+\begin{align*}
+ U_{w,\gamma}&=M_w[\xi^\gamma]\,
+      R(z_w+\xi)(P_{1,h}-P_{2,h})(z_w+\xi),\\
+ Z_{u,\beta}&=W_u[\xi^\beta]\,R(z_u+\xi)P_{1,h}(z_u+\xi).
+\end{align*}
+Here $M_w,W_u$ are the auxiliary and true matrices. Restore the
+constraints by keeping the two outer indices only at the prescribed
+images of the column and row indices. Each array is zero on the
+other set of rows. Let $Z'$ denote the analogue of $Z$ with $P_2$.
+In $C_0$ the probe coordinate is replaced by an output $o\in\mathcal I$.
+For $o=(u',\beta')$ the true row of $C_0$ is
+\[
+ 1_{u=u'}\,1_{\beta'\le\beta}\,
+ W_u[\xi^{\beta-\beta'}]R(z_u+\xi),
+\]
+with a negative index interpreted as zero. Indeed the product rule
+sums over the three orders adding to $\beta-\beta'$. All of them lie
+in the selected box, so the first test in \eqref{eq:witt-test} applies
+to the remaining factor. The second test treats every auxiliary order.
+
+Here is the precise action on a reduced array $S$.
+Write $a_0\in\alpha$, $d_0\in\delta$ for indices at $A,T$ and
+$P$ for the input probe set. With the unaffected indices suppressed,
+the test is
+\[
+ (\Phi S)_{a_0,d_0,o,i,j}=
+   \sum_{\nu\in V,\,p'\in P} f(a_0,\nu,i)\,
+   g(d_0,j,o,\nu,p')\, S_{a_0,d_0,p'} .
+\]
+The two new indices $i,j\in B$ lie at $A,T$. Let $I_B(i,j)=1_{i=j}$.
+A bar denotes reduction at the chosen finite place. The two
+equalities supplied by \code{CutOffer} and \code{Price/Packet} are
+\begin{equation}\label{eq:tests}
+ \Phi\bar U=\widetilde E_1,\qquad
+ \Phi\bar Z=\bar C_0\otimes I_B+\widetilde E_2 .
+\end{equation}
+Here $\widetilde E_i$ restores an index to $E_i$ by multiplying by
+$1_{a_0=\psi(D_*)}$, where $D_*$ is the index at $L$ and
+$\psi$ is fixed. The bounds in Table~\ref{tab:cuts} are on $E_i$
+before this operation. In particular the first bound follows just
+by counting the $|B|$ possibilities at $A$. Restoring the index
+uses the identity on $\alpha$ between $A$ and $L$, at cost
+$\sqrt{1+t^2}\,x$.
+
+\paragraph{Why one cut saves $eX$.}
+We detail the rank count behind Table~\ref{tab:cuts}.
+The support and dimension bounds of \code{CutDims} give a
+common set of at most $\exp(n+d)$ monomials for the polynomial
+products on either side. For the third cut, expanding the product
+on the $\{T,T'\}$ side in this basis leaves one index in $\delta$
+and one in $V$. For the fourth cut the corresponding indices
+are in $\delta$ and $\alpha$ (\code{CutSides}). Counting these
+spanning rows gives $\exp(y+v+n+d)$ and $\exp(x+y+n+d)$.
+
+The second cut uses the decomposition of each channel and the
+vanishing property of the test.
+We state the inputs from \code{Transport/Leak}, \code{CutBridge}
+and \code{CutTri} explicitly. In each of the $n$ channels the
+map is a sum of the target map and two error maps. If the input
+dimension of one channel is $D_{\mathrm{in}}$, then $D_{\mathrm{in}}^n=\exp(D+b)$.
+The first error vanishes on a common subspace of codimension at
+most $D_{\mathrm{in}}\exp(-\ell_1)$ for all centers. The second has rank at
+most $D_{\mathrm{in}}\exp(-\ell_2)$ at each center separately. The test
+annihilates every term with at most $\beta n$ erroneous channels.
+The selected parameters obey
+\[
+ \beta n\ell_1/2\ge2eX,\qquad
+ \beta n\ell_2/2\ge 2eX+920X,\qquad 3n\le eX.
+\]
+In particular, the second rank estimate allows us to pay separately
+for every center and order. Their number is at most
+$\exp(n+d+920X)$ by \code{CutDims}. Indeed each auxiliary modulus
+gives at most $(3U_1)(3U_2)$ pairs of roots, and there are
+$\lceil\exp(900X)\rceil$ moduli. The Taylor orders contribute
+at most $\exp(n)(r+1)^{f+5}$.
+
+Expand the product into $3^n$ terms. In every surviving term one
+error type occurs at least $\beta n/2$ times. For the first type
+the joint row space factors through the common quotient in each
+such channel. Expanding in the monomial basis gives rank at most
+$D_{\mathrm{in}}^n\exp(n+d-\beta n\ell_1/2)$. For the second type take ranks
+separately for each center and order, giving at most
+$D_{\mathrm{in}}^n\exp(n+d+920X-\beta n\ell_2/2)$. Both arguments use
+multiplicativity of matrix rank under tensor product before local
+contraction (\code{CutPlane}). The sum has rank at most
+\[
+ 3^n\exp(D+b+n+d-2eX)\le\exp(D+b+d-eX),
+\]
+as required. The common subspace avoids a factor for the number of centers
+in the first bound.
+
+\paragraph{Averaging the cuts.}
+To verify the geometric averaging, start each site at
+$(-1,0)$. In cuts $0,1$ move the complementary side horizontally
+by $s+t$. In cut $2$ move the indicated side horizontally by $s+t$.
+In cut $3$ move the complementary side vertically by $s+t$.
+The weighted average of the four positions of each site is exactly
+\eqref{eq:sites}. In particular the two endpoints in each individual
+cut are at distance $s+t$. The convexity estimate in \code{Price/Cuts}
+therefore uses $r_0+\lambda r_1+G r_2+t r_3$ with an additive
+tolerance of one.
+
+Write
+\[
+ \mathcal R=\sqrt{1+t^2}\,x+\lambda D+\sqrt{G^2+t^2}\,y+u d.
+\]
+The coefficient of $d$ in the weighted sum of the four bounds is
+$\lambda+G+t=u$, precisely its coefficient in $\mathcal R$. This
+cancellation is necessary because $d$ may be large relative to $X$.
+The geometric scale conditions in \code{Price/Caps}, together with
+the dimension bounds in \code{Price/Close}, give
+\begin{align}
+ &x\le X,\quad 0\le y\le GX/2,\quad v\le b+n c,\quad
+ \lambda e\ge25000t(1+G/2), \label{eq:scales1}\\
+ &\big(3u+3sc+L_c+(3w+3)\log2\big)n<t^2X,\qquad
+ n\ge1,\quad c\ge0,\quad L_c\ge1, \label{eq:scales2}
+\end{align}
+where $w$ is the width of the set of six sites. After the cost of
+restoring the omitted index is included, the upper bound for either
+error is at most
+\begin{equation}\label{eq:errcost}
+ r_0+\lambda r_1+G r_2+t r_3+1+\sqrt{1+t^2}\,x
+ \ \le\ \mathcal R+sb-200tX+1=:\mathcal E .
+\end{equation}
+Indeed, after subtracting $\mathcal R+sb+1$, the term $(G-\sqrt{G^2+t^2})y$ is nonpositive. The remainder is at most
+\[
+  -\lambda eX+t(x+y)+(t+G+Gc)n
+       \le -\lambda eX+t(1+G/2)X+t^2X.
+\]
+This proves \eqref{eq:errcost} directly from
+\eqref{eq:scales1}--\eqref{eq:scales2}.
+
+\subsection{The marked tensor comparison}
+
+For the configurations at hand the width is half the perimeter of
+the convex hull. The six sites and the triangle $A,M,T$ have widths
+$w,w_\triangle$, respectively. In \code{Price/Width} one obtains
+\begin{align*}
+ w&=s+\tfrac12(t+\sqrt{1+t^2}-1)\le s+t,\\
+ w_\triangle
+ &=\tfrac12\big(\sqrt{(1+\lambda)^2+t^2}
+                      +\sqrt{G^2+t^2}+s\big)\ge s+t^2/7 .
+\end{align*}
+For the second inequality, rationalize the difference between the
+first square root and $1+\lambda$. Its denominator is at most $7/2$
+when $\lambda\le1/2$ and $t\le1$.
+
+We state the comparison separately to distinguish the tensor
+inequality from the construction of the arrays. A \emph{cost}
+below is an upper bound for the logarithmic tensor valuation after
+reduction. We use the following rules from \cite{oai}, in the form
+of \code{Price/Close}. Tensor products add costs, local linear maps
+do not increase them, and adjoining an identity matrix of order
+$D'$ between sites at distance $r'$ costs at most $r'\log D'$.
+A sum of $q'$ tensors on the six sites costs at most the largest
+cost plus $w\log q'$. For the characteristic-zero valuation, products
+add values and a sum of $q'$ blocks with distinct labels visible at
+each of $A,M,T$ has value at least the smallest block value plus
+$w_\triangle\log q'$ (\code{Price/Shared}).
+
+For $j\ge1$ define the marked array
+\[
+ \mathcal W_j(U,Z)=\sum_{i=1}^j e_i^{M}\otimes
+ U^{\otimes(i-1)}\otimes Z\otimes U^{\otimes(j-i)},
+\]
+where $e_i^M$ records the mark at $M$. Define $\mathcal F$ in the
+same way with $j=m+1$ and $C_0$ in place of $Z$, also recording
+$i$ at $A$ and $T$. At $T$ the probe index of the marked slot is
+replaced by the output index $o$. Unused input coordinates may
+be fixed to any one value in that block.
+
+\begin{lemma}[Marked tensor comparison]\label{lem:marked}
+Let $m\ge1$, $z=\log(m+1)$, and assume the preceding valuation
+rules. Suppose that $U$ has finite value $H_0$, that $C_0$ has
+value at least $\mathcal R-t^2X-un$, and that the following
+conditions hold for a common reduction and test.
+\begin{enumerate}
+\item The cost bounds for $\bar U$ and $\mathcal W_j(\bar U,\bar Z)$
+are $H_0$ and $jH_0+L_c$, respectively, for $j=m,m+1$, with $L_c\ge0$.
+\item Both restored errors in \eqref{eq:tests} have cost at most
+$\mathcal E$.
+\item If $\bar{\mathcal F}\otimes I_B$ has cost at most $q'$,
+then the value of $\mathcal F$ plus $sb$ is at most $q'+1$.
+\end{enumerate}
+Then
+\begin{align}
+ \mathcal R-t^2X-un+mH_0+w_\triangle z+sb
+     &\le \max\{U_1,U_2\}+w\log2+1, \label{eq:price}\\
+ U_1&=(m+1)H_0+L_c+sz+sv,\notag\\
+ U_2&=\mathcal E+mH_0+L_c+w(z+\log2).\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Each block of $\mathcal F$ restricts to $C_0\otimes U^{\otimes m}$
+by fixing its position labels and dropping the unused coordinate.
+The three visible copies of the mark therefore give the lower bound
+$\mathcal R-t^2X-un+mH_0+w_\triangle z$ for the value of $\mathcal F$.
+
+Apply the test at a position $i$ to $\mathcal W_{m+1}(\bar U,\bar Z)$.
+The two local maps at $A$ and $T$ choose the same position by adjoining
+$I_{\{1,\ldots,m+1\}}$ and share the summation index by adjoining
+$I_V$. Since the distance from $A$ to $T$ is $s$, the tested array
+has cost at most $(m+1)H_0+L_c+sz+sv=U_1$.
+
+When the mark at $M$ equals $i$, the second identity in
+\eqref{eq:tests} gives the corresponding block of
+$\bar{\mathcal F}\otimes I_B$ and an error
+$\widetilde E_2\otimes\bar U^{\otimes m}$.
+When the mark differs from $i$, the first identity leaves
+$\widetilde E_1\otimes\mathcal W_m(\bar U,\bar Z)$ after reindexing
+the remaining positions. For fixed $i$ these restrictions are local
+at $M$. Both errors have cost at most $\mathcal E+mH_0+L_c$.
+Grouping all off-diagonal marks for a given $i$ is crucial. There
+are only $2(m+1)$ error arrays to add, so their sum costs at most
+$U_2$. Subtracting it from the tested array costs at most
+$\max(U_1,U_2)+w\log2$. Condition~3 and the lower bound give
+\eqref{eq:price}.
+\end{proof}
+
+\subsection{From integral matrices to a common reduction}\label{sec:assembly}
+
+We now assemble the hypotheses of Lemma~\ref{lem:marked}. The
+auxiliary primes $\pi_j$ control heights in characteristic zero.
+A separate prime $p$ will be used for the tensor comparison. Write
+$h_\infty(A)$ for the logarithm of the largest of $1$ and the
+absolute values of all entries of $A$ at all infinite places.
+Here $L=\log H$ in the arithmetic estimates. The letters $u,w$
+as subscripts denote point labels, while in the geometric estimates
+$u=\lambda+G+t$ and $w$ is the width of the six sites.
+
+\begin{bridge}[Simultaneous interpolation, transport and comparison]\label{prop:bridge}
+Suppose the rows \eqref{eq:rows} satisfy \eqref{eq:big},
+\eqref{eq:short} and $L\ge(h+1)A$ for arbitrarily large $h$.
+One can fix the constants of Section~\ref{sec:twojets}, the geometry
+\eqref{eq:sites}, the digit count $f$, the proportion $\eta$, the
+number $n$ of channels and $X=nB_*$ before taking a pair of rows
+with $L$ arbitrarily large. For that pair put
+\begin{gather*}
+ \tau=\lceil L\rceil,\qquad J=\floor{\rho\tau},\qquad
+ r=\floor{J/(2(f+5))},\\
+ h_*=\floor{\exp(-10X)\tau},\qquad m_0=m+1=\lceil\exp(100X)\rceil .
+\end{gather*}
+The following data exist simultaneously.
+\begin{enumerate}
+\item The two systems have the common test \eqref{eq:witt-test}.
+One array of $n$ sign rows works in every sufficiently large
+characteristic for its polarized form. There are
+$R_*=\lceil\exp(900X)\rceil$ distinct auxiliary primes with
+\begin{equation}\label{eq:aux-range}
+ \exp(-400X)L\le\log\pi_j\le\exp(-399X)L .
+\end{equation}
+All true and auxiliary points are integral in one number field $K_*$.
+
+\item For every integer array in $\{-1,0,1\}^{n\times(f+5)}$
+there are square integral matrices
+$W_u,M_w$ over $\mathcal O_{K_*}$ at the true and auxiliary points,
+respectively, and two index maps with constant nonempty fibers.
+The matrices are fixed before reduction. Each $W_u$ has a left inverse
+over $K_*$ and
+\begin{equation}\label{eq:matrixheight}
+   h_\infty(W_u)\le\tau L/100,\qquad
+   h_\infty(M_w)\le\exp(-180X)\tau L .
+\end{equation}
+For every $j$, every $\mathfrak p\mid\pi_j$ and every $u$, there are
+a label $w$ over $j$ and a scalar $c_{\rm loc}\in\mathcal O_{K_*}$
+such that the following inclusions hold entrywise for
+$\mathfrak a=\mathfrak p^{e_{\rm ram}}$,
+\begin{equation}\label{eq:matrixmatch}
+ z_u-z_w\in\mathfrak a^{\,2\sigma-1},\qquad
+ W_u-c_{\rm loc}M_w\in\mathfrak a^{\,h_*}.
+\end{equation}
+The field, primes, precisions and bounds are uniform in the array.
+The matrices and the maps may depend on it.
+
+\item Use the sign array of part~1 in part~2 to form $U,Z,C_0$.
+For a characteristic-zero valuation as above, $U\ne0$ and, with
+$H_0=\operatorname{val}(U)$,
+\begin{equation}\label{eq:allwords}
+ \operatorname{val}(\mathcal W_j(U,Z))\le jH_0+L_c
+            \qquad (1\le j\le m_0).
+\end{equation}
+Here $\zeta=1/(100(b_0+1))$ and $L_c=1+300(w+1)/(\zeta/2)$.
+The scales satisfy \eqref{eq:scales1}--\eqref{eq:scales2}.
+For one prime $p$, one reduction with a compatible Witt lift
+and one residue-field valuation, \eqref{eq:tests} and all three
+numbered conditions in Lemma~\ref{lem:marked} hold.
+\end{enumerate}
+\end{bridge}
+
+\begin{proof}
+\emph{Fixed constants and the sign array.}
+We specify the choices in \code{Roots/PrimeSetup} and \code{Outer}.
+After fixing $\sigma,q,t_0,\rho$, choose $\gamma,a_0>0$ so that
+\[
+ 40000(B_0+1)\gamma\le1,\qquad a_0\le1/4,\qquad 8a_0\le\rho\gamma.
+\]
+For clarity we give the constants in the second cut. The number of
+coordinates in \code{GraphCell} is
+$W_0=4+\sum_{|\nu|<\sigma}(\sigma-|\nu|)$ with $\nu\in\N^4$
+including zero. Put
+\[
+ \beta=\frac{a_0}{4\sigma^2},\quad d_*=\frac1{1000\sigma W_0},
+ \quad e=\frac{\beta d_*}{4},\quad
+ c=W_0\log\frac{4\sigma^2+1}{a_0}.
+\]
+Choose $\kappa$ with $\beta\kappa\ge10000$ and an integer $j_*$ with
+$D_*=(1+1/(8\sigma))^{j_*}$ large enough that
+$D_*d_*\ge2(\kappa+1)$. Take
+\[
+ G=2D_*,\qquad \lambda=1/100,\qquad
+ t=\min\left(1,\frac{\lambda e}{25000(1+G/2)}\right).
+\]
+Now $w$ and $L_c$ are fixed. Take $B_*\ge2W_0$ sufficiently large
+for the integral transport theorem of \code{Transport/Ready}, with
+$eB_*\ge3$ and
+\[
+  t^2B_*>3u+3sc+L_c+(3w+3)\log2 .
+\]
+This proves \eqref{eq:scales2} for all $n\ge1$ by multiplication
+by $n$ (\code{Price/Pick}). With $\ell_1=d_* B_*$ and
+$\ell_2=\kappa B_*$ the second-cut inequalities follow directly
+from $\beta d_*=4e$, $e\le1$ and $\beta\kappa\ge10000$.
+
+Let $C_{\rm tr}>0$ be the transport constant for these choices.
+Fix $0<\mu\le1$ with $C_{\rm tr}\mu\le\gamma/1000$.
+The size estimates in \code{Roots/GearFits} and \code{Roots/GearReady}
+apply for sufficiently large $f$, then sufficiently small $\eta>0$
+with $\eta\le1/4$ and $\eta t_0\le1/16$, then sufficiently large $n$.
+Take $n$ in the progression
+\[
+      (2^{f+5})^2\mid n,\qquad n\ge(f+5)\log4 .
+\]
+In particular we can impose
+\begin{align*}
+  1000\exp(-20X)&\le\gamma,\qquad \exp(-10X)\le\rho/4,\\
+  m_0\exp(-150X)&\le1/100,\qquad
+  16(2w^2+1)(C_\Delta+1)<\exp(290X),
+                  \quad C_\Delta=6B_0+1 .
+\end{align*}
+The last two conditions are possible because $m_0\le2\exp(100X)$
+and $C_\Delta$ is fixed. All these choices precede the choice of $L$.
+
+For sufficiently large $L$ put $Q=\floor{\tau/(\gamma n)}$. Then
+\[
+ Q\ge W_0,\qquad 10000(B_0+1)\tau\le nQ\le\tau/\gamma,\qquad
+ 2a_0Qn\le\rho\tau/2 .
+\]
+Indeed $\tau/(\gamma n)\ge2$ makes the floor at least half its
+argument. The lower bound on $nQ$ provides the degree needed in
+\eqref{eq:witt-test}, while the last inequality fits the prescribed
+orders. The sign selection theorem \code{sign_decoder} in
+\code{GraphCalibrate} now gives an $n$ by $f+5$ array with entries
+$\pm1$, independent of $p$. Its polarized test reads the selected
+columns and annihilates the difference columns even with at most
+$\beta n$ erroneous channels, as used in Section~\ref{sec:cuts}.
+
+\emph{One set of points.}
+Write $\epsilon=\exp(-400X)$. By \eqref{eq:seq} we can take
+$A/L$ arbitrarily small compared with $\epsilon$.
+The choice in \code{Roots/Prepare} and \code{Roots/Run}
+(\code{Bulk.instantiate}) ensures simultaneously
+\[
+ \log(2+\theta),\ \log(2+d_i)\le(1/f+\epsilon)L,\qquad
+ \log(2+Y_i(u_i))\le(\eta+\epsilon)L .
+\]
+For the first bounds one may take a radix just larger than $H^{1/f}$.
+For the second use \eqref{eq:costs}. The forbidden factors for
+\eqref{eq:aux-range} are $H$, $c_*$, the fixed transport denominator
+and the two products of nonzero derivatives in Section~\ref{sec:twojets}.
+Their product has logarithm polynomial in $L$. Indeed $K=O(L)$,
+$\log(2+x_i)=O(L)$ and the polynomial divisions defining $A_x$ have
+$O(K)$ steps with coefficients of logarithmic size polynomial in $K,L$.
+The prime number theorem therefore leaves at least $R_*$ choices in
+\eqref{eq:aux-range} for large $L$, since $X$ is fixed. Choose
+one normal extension $K_*$ of $\mathbb Q$ containing $\sqrt{-1}$
+and all roots of the resulting monic polynomials. The
+root calculation gives the point congruence in \eqref{eq:matrixmatch}
+at every place over every $\pi_j$.
+
+\emph{Construction of the integral matrices.}
+Here are the matrix operations and the bounds from the transport
+theorem that we use. A matrix of cost at most $h$ in this paragraph
+has maximum absolute row sum at most $\exp h$ in every complex
+embedding. This convention makes costs subadditive under products
+and tensor products. Repeating a block on the diagonal or permuting
+indices does not raise its cost. The nonsingularity condition in
+\code{Transport/Design} is imposed over the fraction field.
+
+For a single channel the four coordinates in \code{GraphTrips} are
+the two node coordinates and two reciprocal derivative coordinates.
+For the latter we use the reciprocal of $(V_x A_x)'$ at a true
+node and of $(V_{x,j}B_j)'$ at an auxiliary root. These expressions
+are defined by the restriction on labels. The denominators are units
+at matched places and congruent there modulo $\mathfrak a^{2\sigma-1}$
+(\code{Roots/Fraction}, \code{Roots/Flat}). Given a
+true coordinate $v$ and its auxiliary version $u'$ in the quotient
+by $\mathfrak a^{h_*}$, one has $(v-u')^{h_*}=0$.
+For both directions of translation, the corrections in
+\code{Roots/Precision} give the powers $(v-u')^l$, $l<h_*$,
+as evaluations of integral polynomials at the auxiliary root.
+Here is the corresponding integral matrix on one axis. With $d$
+nodes and $\nu$ orders at each node, write
+\[
+ P_{j,h}(X)=(X-j)^h\prod_{\substack{0\le k<d\\k\ne j}}(X-k)^\nu,
+ \qquad 0\le j<d,\quad 0\le h<\nu .
+\]
+For a shift $a'/d'$ let
+$C_{i,j,h}(X)=(d')^{d\nu}P_{j,h}(X+i+a'/d')$.
+This is integral since $\deg P_{j,h}<d\nu$. With correction
+coefficients $w_l$ as above the entry in row $(i,h')$ and column
+$(j,h)$ is
+\[
+ \sum_{0\le l<h_*}w_l\binom{h'+l}{l}
+                         [X^{h'+l}]C_{i,j,h}(X) .
+\]
+Use $a'/d'=u'$ in the local quotient. Since
+$w_l=(v-u')^l$ there and $(v-u')^{h_*}=0$, Taylor translation
+turns this entry into
+$(d')^{d\nu}[X^{h'}]P_{j,h}(X+i+v)$. The true matrix uses the
+shift $v$ directly with its own clearing factor. Their ratio of
+clearing factors is a single unit, independent of the row and column
+(\code{Transport/Clear}, \code{Transport/Axis}).
+
+Take the tensor product over the four axes, repeat it on the
+diagonal, and denote the results for the two signs by $S_+,S_-$.
+The inner matrix is $D=S_- \Pi S_+$, where $\Pi$ is the same
+permutation matrix in both constructions
+(\code{Transport/Relay}). The comparison up to a unit persists
+through these operations. We use the simultaneous integral extension
+in \code{Transport/Frame} and \code{Transport/Landing}. It places
+these matrices on a common index set by repeating blocks, composing
+on the left and right with integral matrices, and appending one
+common right factor. More precisely, in the notation of those files
+the channel matrix has the form $\mathcal J(D)P_{\rm pre}$.
+The operations defining $\mathcal J$ are block repetition with
+incoming and outgoing matrices and changes of indices
+(\code{Transport/Shell}, \code{Transport/Jacket}). The theorem
+supplies the following properties together.
+\begin{itemize}
+\item The two index maps have constant nonempty fibers. The logarithms
+of their image sizes are at most $B_*$ and $D_*B_*$ per channel.
+The logarithm of the matrix dimension is $O(L)$, uniformly over
+the allowed signs. All factors are nonsingular.
+\item Whenever the two inner matrices agree up to a unit modulo an
+ideal containing $\pi_j^{h_*}$, the two extensions agree
+up to a unit there. This is the simultaneous assertion
+\code{Frame.comparison}. For the split into the two errors of
+Section~\ref{sec:cuts}, the common right factor gives the shared
+exceptional subspace. The two outer maps and the inner matrix give
+individual rank fractions at most $\exp(-\ell_2)$ times
+$1/4,1/4,1/2$, respectively.
+\item Put $\delta=\exp(-200X)$. In units of $QL$, the cost of the
+common right factor is at most $\delta$. The costs on the two
+sides of the inner matrix are each at most $C_{\rm tr}\mu$ at a
+true point and $\delta$ at an auxiliary point. The corresponding
+inner costs are at most $\gamma/1000$ and $\delta$.
+\end{itemize}
+These are the inputs of \code{Transport/Supply} from
+\code{Transport/Spec}, \code{GraphCeiling} and \code{Roots/GearReady}.
+In particular $Q\asymp L$ for fixed $n,\gamma$,
+$0<h_*\le\exp(-9X)Q$ for our large $n,L$, and
+\eqref{eq:aux-range} gives the required upper bound for the
+numbers $\log\pi_j$. The auxiliary root estimate
+in \code{Roots/Window}, in units of $L$, is at most
+\[
+ \epsilon+\frac4\eta(f+1)(2\sigma-1)\exp(-399X)
+                  \le\exp(-388X).
+\]
+This last inequality holds by the choice of $n$ after $f,\eta$.
+The small true-point costs use \eqref{eq:costs} with $\eta$
+chosen after $\mu$. The transport bounds hold for every sign row
+with entries of absolute value at most one.
+
+Take the tensor product of the $n$ channel matrices at each label.
+The two index maps act coordinatewise, so the fiber sizes remain
+constant and their logarithmic image sizes are bounded by $X,GX/2$.
+Taking tensor products of inverses gives the asserted left inverses.
+For each matched pair the product of the channel units is a single
+unit. Lift its inverse, orienting the equality as in
+\eqref{eq:matrixmatch}. This scalar works for all entries and Taylor
+orders. Finally, the two costs satisfy
+\begin{align*}
+ h_\infty(W_u)&\le nQL(\delta+2C_{\rm tr}\mu+\gamma/1000)
+                                  \le\tau L/100,\\
+ h_\infty(M_w)&\le 4nQL\delta\le\exp(-180X)\tau L .
+\end{align*}
+Here $nQ\le\tau/\gamma$ and
+$\delta\le(\gamma/1000)\exp(-180X)$. This proves
+\eqref{eq:matrixheight} with the very matrices used for the rank
+bounds. These are the estimates called \code{shipping} in
+\code{Transport/Supply}.
+
+\emph{Local comparison and nonvanishing.}
+For the chosen sign array and the matrices of part~2, the entries of
+each true difference row $Z-Z'$ are linear combinations of auxiliary
+rows of $U$ modulo $\mathfrak a^{h_*}$. Indeed, for every
+selected $\beta$,
+\begin{align}
+ \tfrac12\exp(-10X)\tau\le h_*
+   &\le (2\sigma-1)(J+1-|\beta|),\notag\\
+ h_*\log\pi_j&\ge\tfrac12\exp(-410X)\tau L=:a_* .
+ \label{eq:precision}
+\end{align}
+The first lower bound absorbs the floor for large $L$. The upper
+bound follows from $|\beta|\le J/2$, $J\ge\rho\tau/2$ and
+$\exp(-10X)\le\rho/4$. Apply \eqref{eq:match-jet} with the two
+precisions in \eqref{eq:matrixmatch}. Its coefficients are independent
+of the matrix indices. This is why all orders through $J$ were kept
+on the auxiliary side.
+
+Let $Y=\tau L$, $\Xi=(b_0+1)Y$ and put
+\[
+ \alpha_*=\exp(-150X)Y,\qquad
+ \beta_*=\frac{Y}{100}+\bigl(b_0(\tau-3J)-\tau/5\bigr)L .
+\]
+The height estimates of \code{Roots/RunMask} for the products in
+Section~\ref{sec:cuts}, including their matrix factors, give
+\begin{equation}\label{eq:maskheights}
+ h_\infty(U)\le\alpha_*,\qquad h_\infty(Z)\le\beta_*,\qquad
+ h_\infty(Z-Z')\le C_\Delta Y,\qquad N_*\mid Z'.
+\end{equation}
+In the first bound the polynomial and matrix contributions are
+at most $\exp(-160X)Y$ and $\exp(-180X)Y$. In the second the
+matrix contributes $Y/100$. The last assertion follows from
+\eqref{eq:mask-divisor}. Moreover $Z-Z'\ne0$. Choose a nonzero
+entry of a true matrix using its left inverse, set the two outer
+indices to its images, take all three monomials and the first probe
+to be constant $1$, and take order zero. The second probe vanishes
+in this coordinate by the direct sum convention. The resulting
+entry is exactly the chosen entry (\code{Price/Perfect}).
+
+For the array containing both difference blocks, the archimedean
+term in the local comparison is at most $(C_\Delta+1)Y$
+by \eqref{eq:maskheights} and \code{Price/Budget}. Its required
+strict inequality follows from
+\[
+  2m_0^2(2w^2+1)(C_\Delta+1)Y
+   <\tfrac12\exp(490X)Y\le a_*R_* .
+\]
+Here $m_0^2\le4\exp(200X)$ and we used the bound with exponent
+$290X$ imposed on $n$. The local comparison theorem
+\code{Coherent.cheap_taylor} in \code{Price/Recovery} now gives
+\begin{equation}\label{eq:localgap}
+  U\ne0,\qquad
+  m_0\bigl(\operatorname{val}(U+Z-Z')-\operatorname{val}(U)\bigr)<1 .
+\end{equation}
+The sum stacks disjoint row blocks. In particular $H_0$ is finite.
+
+\emph{The marked words in characteristic zero.}
+Let $F_*$ denote the number of entries of one array with its row
+labels. The size bounds for the matrices, monomials and labels give
+$\log F_*\le C_F L$ with $C_F$ fixed after $n$ (\code{Price/Case}).
+Indeed the matrix dimensions have logarithm $O(L)$ and the other
+index counts grow at most polynomially in $K,\tau$ for fixed $f,X$.
+We may require $L\ge3200$ and $\tau\ge1600m_0(1+C_F)$ in the original
+choice of rows. Since $\zeta\Xi=Y/100$, for $1\le j\le m_0$ we have
+\[
+  \log(jF_*^j)\le m_0(1+\log F_*)\le\zeta\Xi/16,
+                  \qquad (\zeta/2)\Xi\ge16 .
+\]
+At infinite places use the bound for $Z$ and at finite places the
+divisibility of $Z'$. With normalized place weights, the product
+formula gives a mean logarithmic bound of $\beta_*-\log N_*$.
+Including the other letters of the word costs at most $m_0\alpha_*$.
+In particular
+\begin{align*}
+ \beta_*+m_0\alpha_*&\le10\Xi,\\
+ \beta_*-\log N_*+m_0\alpha_*&\le
+ (1/100-1/5+1/100)Y\le-\zeta\Xi/2 .
+\end{align*}
+The two possible residual marked letters are $0$ and $Z-Z'$.
+For the latter, \eqref{eq:localgap} bounds the excess valuation
+over $jH_0$ by one. These are the size, mean and local hypotheses
+of \code{Coherent.word_of_divisible} in \code{Price/Word} with
+parameter $\zeta/2$. Thus \code{Coherent.taylor_words} in
+\code{Price/WholeWord} gives \eqref{eq:allwords} with the stated
+$L_c$ at every length through $m_0$.
+
+\emph{A single reduction.}
+Fix the integral array $\mathcal F$ of Lemma~\ref{lem:marked} now.
+The polarized test and the two error estimates for the matrices
+supply \eqref{eq:tests} for every sufficiently large prime admitting
+compatible maps $\mathcal O_{K_*}\to W_\sigma(\F_p)\to\F_p$
+(\code{CutOffer}). The identities at auxiliary points use their
+exact equations in the Witt ring. For a fixed integer $N_0$ the
+added index satisfies $|B|\le p^{N_0}$. The error arrays and
+$\mathcal F\otimes I_B$ each have at most a fixed number of entries
+times $|B|^2$, hence at most $p^{2N_0+1}$ entries for large $p$.
+
+Apply \code{Coherent.frequent_comparison} in \code{Price/Fix} to
+the singleton list $\{\mathcal F\}$ with tolerance one and exponent
+$2N_0+1$. It gives arbitrarily large compatible primes together with
+a residue-field valuation. Choose one beyond all the preceding
+thresholds. For this same reduction, taking a marked word commutes
+with reduction, and the upper comparison applied to $U$ and
+\eqref{eq:allwords} gives
+\[
+ \operatorname{cost}(\bar U)\le H_0,\qquad
+ \operatorname{cost}(\mathcal W_j(\bar U,\bar Z))\le jH_0+L_c
+                            \quad(j=m,m+1).
+\]
+For the two errors its convexity estimate gives \eqref{eq:errcost}.
+Its recovery estimate at the sites $A,T$ gives
+\[
+ \operatorname{val}(\mathcal F)+s\log|B|
+      \le \operatorname{cost}(\bar{\mathcal F}\otimes I_B)+1 .
+\]
+This is the simultaneous use of reduction, convexity and recovery in
+\code{Price/Packet} and \code{Price/Close}. All three estimates
+concern one valuation, with no requirement that every large prime
+split in $K_*$.
+\end{proof}
+
+\subsection{Completion of the two-row estimate}
+
+\paragraph{Application of the comparison.}
+We explain the bounds for $U$ and $C_0$ used in
+Lemma~\ref{lem:marked}. The three identity matrices along
+$A,L,M,T$ have total cost
+\[
+ F(t)=\sqrt{1+t^2}\,x+\lambda D+\sqrt{G^2+t^2}\,y .
+\]
+The coefficient matrix acts locally at $M$. The auxiliary
+polynomials have a common support of size at most $\exp(d+n)$.
+Over the number field, evaluation functionals span the dual of
+this monomial space, since a polynomial vanishing at every point
+is zero. Choose a basis of evaluations. Each Taylor functional is
+a linear combination of them, with coefficients indexed at $M$.
+At a fixed evaluation point the product of the four corner
+polynomials separates into four factors. Thus the basis index
+is a common label at $L,L',T',T$ and $M$. Their convex hull
+is a rectangle of width $u$ in the half-perimeter convention.
+The valuation upper bound for this shared label therefore gives
+$H_0\le F(t)+u(d+n)=\mathcal R+un$ (\code{Price/Case}).
+
+For the reverse bound, the construction at the true points uses
+all monomials of degrees less than $U_i(r+1)$ in $X_i$ and at
+most $r$ in every other variable. These separate the Taylor
+indices in the coordinate box of side $r+1$. Indeed the Chinese
+remainder theorem in $X_i$ separates the nodes modulo
+$(X_i-x_i-u_i)^{r+1}$. At each pair of nodes translation in
+the other variables preserves their degree bounds, giving the
+remaining selectors. The dual rows of this interpolation matrix give the restriction
+in \code{Price/Extract}. At $M$ keep orders $4q$ and at each
+corner orders $q_j$, with all $q,q_j$ componentwise at most
+$\lfloor r/4\rfloor$. The product rule forces a common point
+label and $\sum_{j=1}^4q_j=4q$. On this support the sum of local
+weights
+\[
+ \sum_{j=1}^4\|q_j\|^2-4\|q\|^2=\sum_{j=1}^4\|q_j-q\|^2
+\]
+is minimized exactly on the diagonal. Passing to this minimum
+weight part cannot increase the valuation (\code{Price/Ideal}).
+The resulting blocks have at least $\exp(d)/4^{f+5}\ge\exp(d-n)$
+distinct labels visible throughout the rectangle.
+
+For each block let $P(t)$ be the value of its coefficient tensor.
+The flat case of the matrix estimate in \cite{oai} gives
+$P(0)\ge F(0)$ since the two index maps have constant nonempty
+fibers and the square matrix has a left inverse.
+The same three identity matrices give $P(-at)\le F(-at)$ for $a>0$.
+Convexity in the site positions and rationalization give
+\[
+ (1+a)F(0)\le aP(t)+P(-at)
+ \le aP(t)+F(0)+a^2t^2\bigl(x/2+y/(2G)\bigr).
+\]
+Divide by $a$ after subtracting $F(0)$ and let $a\downarrow0$.
+Thus $P(t)\ge F(0)\ge F(t)-t^2X$ by \eqref{eq:scales1}.
+The shared-label lower bound now gives
+\[
+ \operatorname{val}(C_0)\ge F(t)-t^2X+u(d-n)
+      =\mathcal R-t^2X-un .
+\]
+These are the steps in \code{Price/Masked} and \code{Price/Perfect}.
+
+Proposition~\ref{prop:bridge} supplies all three conditions in
+Lemma~\ref{lem:marked} for these same arrays and gives $U\ne0$.
+The preceding two bounds on $H_0$ and $\operatorname{val}(C_0)$
+therefore yield \eqref{eq:price}.
+
+\paragraph{Strict separation.}
+Put $Q=t^2X$. Equation \eqref{eq:scales2} implies
+\[
+ Q>1,\qquad 3un+3snc+L_c+3w\log2<Q.
+\]
+Also $100X\le z\le100X+1$. Subtract $U_1+w\log2+1$ from the
+left side of \eqref{eq:price}. Using $v-b\le nc$ and the upper
+bound for $H_0$ gives a difference at least
+\[
+ \frac{t^2z}{7}-Q-2un-snc-L_c-w\log2-1
+ > (100/7-3)Q>0.
+\]
+For $U_2$ use $w-w_\triangle\le t$ and the value of $\mathcal E$
+in \eqref{eq:errcost}. The analogous difference is at least
+\[
+ 200tX-tz-Q-un-L_c-2w\log2-2
+ >100tX-t-2Q-2>0,
+\]
+since $Q\le tX$ and $0<t\le1<Q$. This contradicts
+\eqref{eq:price} in both cases.
+
+Thus no sequence of counterexamples as in \eqref{eq:seq} exists.
+This gives the absolute cutoff $h$ of Theorem~\ref{lem:outer}.
+
+\section{Formal proof and reproducibility}\label{sec:check}
+
+The supplement \code{BlockATG} proves Theorem~\ref{thm:omitted}
+via the valuation argument of Appendix~\ref{sec:distance}.
+It includes the two-row estimate (the exclusion \code{no_pair})
+and Theorem~\ref{thm:gcd}. The leading constants and endpoint limits in
+Theorem~\ref{thm:sharp}, Lemma~\ref{lem:endpoint} and the count in
+Section~\ref{sec:count} are proved in prose only.
+Proposition~\ref{prop:bridge} assembles several results of the
+supplement in the notation of the paper. It has no separate
+declaration among the replay targets. The formal answer to
+Problem~686 negates the quantified question explicitly and uses
+rational division of the two positive products. The declarations in
+Table~\ref{tab:proof} are in the namespace \code{BlockATG}.
+The statement \code{verified_results} in \code{src/BlockATG/All.lean}
+is the conjunction of these seven assertions. The proof of the
+prime-power case has its own specialization of the length argument,
+so the more general prime-divisor theorem can also be checked separately.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration after \code{BlockATG.}\\
+\midrule
+Negative answer to Problem~686 & \code{not_erdos_686}\\
+Negative answer to the square variant & \code{not_erdos_686_square}\\
+Theorem~\ref{thm:omitted} & \code{forbidden_progression}\\
+Corollary~\ref{thm:many} & \code{many_prime_factors}\\
+Theorem~\ref{thm:gcd}, form \eqref{eq:integer} & \code{common_divisor}\\
+Proposition~\ref{prop:distance} & \code{distance_for_equal_lengths}\\
+Length bound for prime powers & \code{large_lengths}\\
+\bottomrule
+\end{tabular}
+\caption{Statements replayed together. The first five were also
+compared with independently elaborated targets.}
+\label{tab:proof}
+\end{table}
+
+The two questions were taken from the pinned Formal Conjectures file
+\cite{formal}. Their negations and three further targets were
+elaborated in \code{tools/Targets.lean} with mathlib alone, separately
+from the proofs. The comparison checks the expressions and relevant
+constant declarations, including their types, universe parameters,
+declaration kinds and available bodies. This guards against a mismatch
+of statements. The verification of the proofs is an additional step.
+
+The source package has 754 mathematical modules. The environment uses
+Lean~4.34.1 and mathlib revision \code{d13f23b7}. The package records
+the full dependency revisions. Table~\ref{tab:replay} summarizes the
+archived runs of the Lean kernel and Lean4Lean \cite{lean4lean}.
+Each replay started in an empty environment. Both implementations used the same
+object loader and selection of reachable declarations. The only axioms
+reported were \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. External mathlib objects were taken from a
+precompiled cache. The records in \code{evidence/} distinguish source
+identity, incremental compilation, statement comparison and replay.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & Modules & Reachable constants & Lean4Lean declarations\\
+\midrule
+\code{not_erdos_686} & 751 & 112\,144 & 109\,879\\
+\code{verified_results} & 754 & 112\,180 & 109\,915\\
+\bottomrule
+\end{tabular}
+\caption{Archived replays of the two proof closures. The two counts use
+different conventions for grouping declarations.}
+\label{tab:replay}
+\end{table}
+
+\paragraph{Source identity.}
+The SHA-256 digest of \code{sources.json}, which records the individual
+source hashes, is
+\begin{center}
+\footnotesize\ttfamily
+19e7215551b6165dcde279325c9b62204bc2f5ed8ec8d678d65580a02b27f90f
+\end{center}
+\noindent
+The file \code{README.md} in the supplement gives commands for the
+source check, compilation, statement comparison, both replays and
+optional regeneration of the sources. The equal-column shortcut in
+Appendix~\ref{sec:distance} is also a prose argument. The formal
+proof uses a more general covariance comparison.
+Checking the source inventory and the consistency of these records
+does not rerun either proof checker. The present revision reports the
+archived runs. No new kernel or Lean4Lean replay was performed for it.
+
+\appendix
+\section{Valuation comparison outside exceptional scales}\label{sec:distance}
+
+We now derive Corollary~\ref{thm:many} from Lemma~\ref{lem:polynomial}
+without using Theorem~\ref{thm:sharp}. This is the route formalized
+in Lean. Every prime factor of $N$ can spoil agreement of valuations
+in just one dyadic interval. The following statement lets us choose
+a window after deleting all these intervals.
+
+Set
+\[
+ E(b)=\exp\big((\log b)^{3/4}\big),\qquad
+ \iota(p)=\floor{\log_2 p}.
+\]
+
+\begin{proposition}[Distance with exceptional scales]\label{prop:distance}
+Fix an integer $R\ge0$. Suppose that $1\le k$, $2k\le a<b$ and
+$b$ is sufficiently large in terms of $R$. Let $S$ be any set of
+at most $R$ nonnegative integers. Suppose that for every prime $p$
+with $\iota(p)\notin S$ one has
+\begin{equation}\label{eq:agree}
+  \vp\binom ak=\vp\binom bk.
+\end{equation}
+Then $E(b)\le k$ implies $b-a<E(b)$.
+\end{proposition}
+
+The cutoff for $b$ is independent of the location of the excluded
+scales.
+
+\begin{proof}[Second proof of Corollary~\ref{thm:many}]
+Otherwise there would be a sequence of representations with $k\to\infty$
+and $\omega(N)\le R$. Lemma~\ref{lem:polynomial} eventually gives
+\eqref{eq:poly}, whence $\log N\ll_R\log k$ by \eqref{eq:primepower}.
+By \eqref{eq:compare} we also have $\log N\ge k\log(b/a)$.
+If $a<2k$ then $b/a\ge1+k/a>3/2$, contradicting the bound on
+$\log N$ for large $k$. Thus $2k\le a$ eventually. Also, by
+\eqref{eq:poly}, $(\log b)^{3/4}=o(\log k)$, so $E(b)\le k$.
+
+For each representation take
+\[
+ S=\{\iota(p):p\ \text{prime},\ p\mid N\}.
+\]
+Then $|S|\le R$ and \eqref{eq:equal} gives \eqref{eq:agree}.
+Proposition~\ref{prop:distance} gives $b-a<E(b)\le k$, contradicting
+the disjointness inequality $b-a\ge k$.
+\end{proof}
+
+To prove Proposition~\ref{prop:distance} we use the covariance estimates
+of \cite[Section~3]{mrstt}. The equal columns permit a shorter final
+argument than the general one. We give it here to isolate the use of
+the exceptional set. The formal development proves a more general
+version in which the column of the second row can also be smaller.
+
+\subsection{Choosing a window}
+
+Suppose to the contrary that $k,b-a\ge E(b)$. Put
+$\epsilon=1/12$, $Y=\log b$, $X=Y^{2/3+\epsilon/2}$.
+We shall use $P=2^i$ with $i$ an integer in $[X,2X]$ and $i\notin S$.
+Set $l=\log P$. For large $b$, uniformly in this range,
+\begin{equation}\label{eq:windowbounds}
+ b\le\exp(l^{3/2-\epsilon/10}),\qquad
+ \min(k,b-a)\ge P l^{100}.
+\end{equation}
+Indeed $(2/3+\epsilon/2)(3/2-\epsilon/10)>1$, whereas
+$2/3+\epsilon/2<3/4$.
+
+As in \cite[Lemma~3.1]{mrstt}, require for all integers $j\ge1$ and
+all integer combinations $V=c_1k+c_2k+c_3a+c_4b$ with
+$|c_i|\le l^{1/100}$ that
+\begin{equation}\label{eq:bands}
+ |V|\le P^j/l^{1000}\qquad\text{or}\qquad
+ |V|\ge P^j l^{1000}.
+\end{equation}
+There are $O(X^{4/100})$ coefficient vectors to consider, using
+$2X\log2$ in place of $l$ to form a common list. For a fixed nonzero
+$V$, failure of \eqref{eq:bands} forces
+\[
+       |ij\log2-\log|V||\ll\log X.
+\]
+Since $|V|\ll X^{4/100}b$, we need only consider
+$j\ll 1+Y/X\ll X^{1/2}$. Each such $j$ excludes $O(1+\log X)$
+indices. The union excludes $o(X)$ indices. The further deletion
+of the at most $R$ indices in $S$ still leaves an admissible $i$.
+The explicit count in \code{BlockPrime/MRSTT/Scale.lean} reserves
+$X/8$ indices for this deletion.
+
+Now average uniformly over the primes in
+\[
+           \mathcal W=[P,P+P/l^{100}].
+\]
+The interval lies in $[2^i,2^{i+1})$, so \eqref{eq:agree} holds for
+every prime in it. The prime number theorem with its classical error
+term ensures that the window contains primes once $P$ is large.
+
+\subsection{Covariances in one column}
+
+Define
+\[
+ c_j(U,V)=\Cov_{p\in\mathcal W}
+     \left(\fracpart{\frac Up},\fracpart{\frac V{p^j}}\right),
+ \qquad c(U,V)=c_1(U,V),
+\]
+where braces denote fractional part and only primes are sampled.
+For each prime in the window, Legendre's formula reads
+\[
+ \vp\binom ak=\sum_{j\ge1}
+ \left(\fracpart{\frac{k}{p^j}}+
+       \fracpart{\frac{a-k}{p^j}}-\fracpart{\frac{a}{p^j}}\right).
+\]
+The analogous full sum for $b$ has the same value. We take the covariance
+of the difference with $\{b/p\}$. The terms involving $k$ cancel.
+Only equality of the total valuations is used. The individual carries
+at a given power $p^j$ need not agree.
+
+Here are the needed estimates from \cite[Proposition~3.2 and its
+proof]{mrstt}. Set $\delta=10^{-4}$ and $\Delta=P/l^{1000}$.
+For $U,V\in\{k,a-k,a,b-k,b\}$ all arguments exceed $\Delta$.
+For sufficiently large $P$ we have
+\begin{align}
+ |c_j(U,V)|&\le400/l^2 \qquad (2\le j\le\sqrt l),\label{eq:higher}\\
+ \left|c(U,V)-\frac1{12uv}\right|&\le\delta
+ \quad\text{if }|uU-vV|\le\Delta
+ \label{eq:proportional}
+\end{align}
+for coprime positive integers $u,v\le l^{1/100}$ in the second line.
+If no such pair exists, $|c(U,V)|\le\delta$.
+The estimates use the size bound \eqref{eq:windowbounds} and the gaps
+\eqref{eq:bands}. Repeating the column does not affect their analytic
+hypotheses. In applying the Fourier estimate one needs the gap for only
+a fixed finite list of frequencies at accuracy $\delta$, which is
+contained in \eqref{eq:bands} for large $P$. The formal versions are
+\code{prop32_one} and \code{prop32_two} in
+\code{BlockPrime/MRSTT/Distance/Prop32.lean}.
+
+For $j>\sqrt l$ one has $p^j>b$ by \eqref{eq:windowbounds}, and the
+Legendre summands vanish. Summing \eqref{eq:higher} for the four
+remaining terms with $j\ge2$ costs at most $1600l^{-3/2}\le\delta$
+eventually. It follows that
+\begin{equation}\label{eq:covid}
+  |c(b,b)+c(b,a-k)-c(b,a)-c(b,b-k)|\le\delta .
+\end{equation}
+
+We finish with a short argument specific to equal columns.
+By \eqref{eq:proportional}, $c(b,b)\ge1/12-\delta$ and
+$c(b,a-k)\ge-\delta$. For either $V=a$ or $V=b-k$ one has
+$b-V\ge P l^{100}$. Thus $|ub-vV|\le\Delta$ forces $u<v$, so
+$c(b,V)\le1/24+\delta$. In order to exceed $1/36+\delta$, the only
+possible pair is $(u,v)=(1,2)$. The two inequalities
+\[
+           |b-2a|\le\Delta,\qquad |b-2(b-k)|\le\Delta
+\]
+cannot both hold, since they imply $a-k\le\Delta$ whereas $a-k\ge k$.
+Consequently the expression inside the absolute value in
+\eqref{eq:covid} is at least
+\[
+          \frac1{12}-\frac1{24}-\frac1{36}-4\delta
+               =\frac1{72}-4\delta>\delta,
+\]
+a contradiction. This proves Proposition~\ref{prop:distance}.
+
+\paragraph{Formal version.}
+The proof of \code{BlockPrime.distance} uses the full case analysis
+of \cite[Section~3]{mrstt} with the two columns ordered weakly and
+the row inequality imposed directly. Its input is valuation equality
+on the selected window. The files \code{Legendre}, \code{Distance/Identity}
+and \code{Distance/IdentityBound} implement the covariance identity.
+Taking the columns equal and $\epsilon=1/12$ gives
+\code{BlockATG.distance_for_equal_lengths}. The estimates on primes
+are proved within the imported and adapted developments
+\cite{razeghi,pnt,sing}, with no equidistribution hypothesis remaining
+in the final theorem.
+
+% end distance
+
+\clearpage
+\section*{Attribution and use of AI}
+
+The exterior proof uses a substantial adaptation of the uniform
+development by the Singmaster Lean project \cite{sing}. Its tensor
+geometry uses the OpenAI mathematical library \cite{oai}. The
+interior argument builds on \cite{mrstt}, Razeghi's formalization
+\cite{razeghi}, the Prime Number Theorem and More project \cite{pnt}
+and the port in \cite{sing}. The contributions specific to this
+problem concern the two cofactors, the short-direction reduction,
+the valuation comparison with exceptional scales and the passage to
+a uniform omission theorem. The proof of the leading constants uses
+the prime exponential sum estimate in \cite{mrstt}. The restricted
+Fourier test and the simultaneous approximation argument for
+Lemma~\ref{lem:endpoint} were supplied in a separate review note
+on this manuscript and are developed in Section~\ref{sec:quant}.
+The final Singmaster multiplicity theorem is not a premise of the
+proof. The supplement preserves the upstream
+notices, licenses and source revisions.
+
+OpenAI's Codex assisted substantively with the mathematical research,
+literature searches, proof adaptation, Lean development, verification
+scripts and drafting of this manuscript.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem{erdos}
+P. Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1979-23.pdf\#page=8}
+{Some unconventional problems in number theory},
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{33} (1979), 71--80.
+
+\bibitem{problem}
+T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/686}{Erd\H os Problems, no.~686},
+accessed 22 December 2026.
+
+\bibitem{forum}
+T. Tao, V. Kova\v c, \texttt{vilc}, N. Sothanaphan and other contributors,
+\href{https://www.erdosproblems.com/forum/thread/686}
+{Discussion of Erd\H os Problem 686}, in particular the comments of
+3 and 13 March 2026, accessed 22 December 2026.
+
+\bibitem{henriksson}
+A. Henriksson,
+\href{https://zenodo.org/records/24745553}
+{An omitted power sequence from radicals of interval products},
+preprint, 2 December 2026, Zenodo 24745553.
+
+\bibitem{koch}
+B. L. Koch,
+\href{https://zenodo.org/records/25161432}
+{Primes of valuation one in products over disjoint intervals},
+preprint, 13 December 2026, Zenodo 25161432.
+
+\bibitem{mrstt}
+K. Matom\"aki, M. Radziwi\l\l, X. Shao, T. Tao and J. Ter\"av\"ainen,
+\href{https://doi.org/10.1093/qmath/haac006}
+{Singmaster's conjecture in the interior of Pascal's triangle},
+\emph{Q. J. Math.} \textbf{73} (2022), 1137--1177.
+\href{https://arxiv.org/abs/2106.03335}{arXiv:2106.03335}.
+
+\bibitem{nguyen}
+Nguyen Trong Nhan,
+\href{https://zenodo.org/records/24884817}
+{Exact nonexistence and structural finiteness results for $N=4$ in
+Erd\H os Problem \#686}, version 2.0, 6 December 2026, Zenodo 24884817.
+
+\bibitem{yu}
+Y. Yu,
+\href{https://zenodo.org/records/24803097}
+{Superpolynomial gap bounds for Erd\H os Problem 686},
+preprint, 3 December 2026, Zenodo 24803097.
+
+\bibitem{formal}
+The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/d4399c9755950c03b62b547218037120d8d73865/FormalConjectures/ErdosProblems/686.lean}
+{Formal Conjectures, Erd\H os Problem 686}, Lean statements,
+revision \code{d4399c97}.
+
+\bibitem{sing}
+Singmaster Lean project,
+\href{https://github.com/famininoo/singmaster-lean/tree/d645e6b0d695ce6121d4e5594a84c00d60c6ecdd}
+{Singmaster's Conjecture and an Eventual Bound of Eight},
+technical note and Lean sources, 16 December 2026,
+revision \code{d645e6b0}, uniform development.
+
+\bibitem{oai}
+OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean}
+{Mathematics release}, Lean library for arithmetic tensor geometry,
+revision \code{d8a83e95}.
+
+\bibitem{razeghi}
+M. Razeghi,
+\href{https://github.com/razeghi71/SingmasterBounds/tree/6bbbb9385706b1188192799e5a863deb31f4d0e1}
+{SingmasterBounds}, Lean formalization,
+revision \code{6bbbb938}.
+
+\bibitem{pnt}
+A. Kontorovich, T. Tao and contributors,
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/471f10c8164d59ed782680c5cd5d884e632e43c9}
+{Prime Number Theorem and More}, Lean library, revision \code{471f10c8}.
+
+\bibitem{lean4lean}
+M. Carneiro and contributors,
+\href{https://github.com/digama0/lean4lean/tree/0985461090fdbfc0d69aaf3454bbf9fc25679431}
+{Lean4Lean}, Lean kernel implementation, revision \code{09854610}.
+\end{thebibliography}
+
+\end{document}
+
+% end paper

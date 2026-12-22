@@ -1,0 +1,11 @@
+{
+  "module": "BlockATG.All",
+  "oai_only": false,
+  "built": 1,
+  "checked": 754,
+  "failed": [],
+  "skipped": 0,
+  "pending": [],
+  "target_input_digest": "5414ced06336306f5ff7701d48b75bdf5e5600e7465de67fda547848ca69ac74",
+  "elapsed_seconds": 26.25
+}

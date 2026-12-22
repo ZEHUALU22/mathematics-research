@@ -1,0 +1,6 @@
+Reachable constants: 112180; axioms: [Quot.sound, Classical.choice, propext]
+BlockATG.All:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 2209
+BlockATG.All:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 2272
+BlockATG.All:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2091
+Lean4Lean replayed 109915 declarations
+OK: fresh Lean4Lean replay of BlockATG.verified_results

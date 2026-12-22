@@ -1,0 +1,50 @@
+{
+  "manifest_sha256": "19e7215551b6165dcde279325c9b62204bc2f5ed8ec8d678d65580a02b27f90f",
+  "targets": {
+    "BlockATG.All": {
+      "files": 754,
+      "input_digest": "5414ced06336306f5ff7701d48b75bdf5e5600e7465de67fda547848ca69ac74",
+      "names": {
+        "BlockATG": 332,
+        "BlockPrime": 40,
+        "OAI": 369,
+        "PrimeNumberTheoremAnd": 13
+      }
+    },
+    "BlockATG.Application": {
+      "files": 692,
+      "input_digest": "001548cddca57dfc3cddafae3ed66d34919edcbe7217c20ea9212ff2c0779614",
+      "names": {
+        "BlockATG": 323,
+        "OAI": 369
+      }
+    },
+    "BlockATG.Erdos686": {
+      "files": 751,
+      "input_digest": "0e57925a54e7644c92b0c428ff64817039f78017570865255142849ab893fd32",
+      "names": {
+        "BlockATG": 329,
+        "BlockPrime": 40,
+        "OAI": 369,
+        "PrimeNumberTheoremAnd": 13
+      }
+    },
+    "BlockATG.Forbidden": {
+      "files": 8,
+      "input_digest": "13e4b05cc07101b946e87f86f4da4d56c9fbffbb944503075227029cc61245ae",
+      "names": {
+        "BlockATG": 8
+      }
+    },
+    "BlockATG.PrimeDistance": {
+      "files": 54,
+      "input_digest": "ebcfb01b21a8ff70eb05ca5fa387fe3dc4fdbd6c9c5d54556aff93e560f1e774",
+      "names": {
+        "BlockATG": 1,
+        "BlockPrime": 40,
+        "PrimeNumberTheoremAnd": 13
+      }
+    }
+  },
+  "total": 754
+}

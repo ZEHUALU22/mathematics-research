@@ -1,0 +1,2 @@
+Reachable constants: 112180; axioms: [Quot.sound, Classical.choice, propext]
+OK: fresh kernel replay of BlockATG.verified_results

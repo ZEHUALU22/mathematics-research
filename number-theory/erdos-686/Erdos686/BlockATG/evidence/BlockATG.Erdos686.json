@@ -1,0 +1,11 @@
+{
+  "module": "BlockATG.Erdos686",
+  "oai_only": false,
+  "built": 1,
+  "checked": 751,
+  "failed": [],
+  "skipped": 0,
+  "pending": [],
+  "target_input_digest": "0e57925a54e7644c92b0c428ff64817039f78017570865255142849ab893fd32",
+  "elapsed_seconds": 31.56
+}
