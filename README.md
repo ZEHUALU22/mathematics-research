@@ -4,7 +4,7 @@
 
 The preprints below are grouped by subject. PDF and TeX links open files in this repository. Where available, DOI links lead to the archived version and supplementary materials on Zenodo.
 
-[Gaussian analysis and voting](#gaussian-analysis-and-voting) · [Number theory](#number-theory) · [Extremal combinatorics](#extremal-combinatorics)
+[Gaussian analysis and voting](#gaussian-analysis-and-voting) · [Number theory](#number-theory) · [Extremal combinatorics](#extremal-combinatorics) · [Algebraic geometry](#algebraic-geometry) · [Mathematical physics](#mathematical-physics)
 
 [BibTeX citations](references.bib) · [SHA-256 checksums](SHA256SUMS)
 
@@ -24,6 +24,10 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 
 ## Number theory
+
+### [The least prime missing from a short product: A logarithmic exceptional set and the structure of extremal clusters](number-theory/Erdos1181.pdf)
+
+2026-12-23 · [PDF](number-theory/Erdos1181.pdf) · [DOI 10.5281/zenodo.25556706](https://doi.org/10.5281/zenodo.25556706)
 
 ### [Prime divisors of quotients of consecutive products and a problem of Erdős](number-theory/erdos-686/Erdos686/)
 
@@ -57,6 +61,18 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 A nine-vertex integer certificate gives an upper bound of 0.557073 on the tetrahedron density. The conjectured value is 5/9.
 
 2026-12-17 · [PDF](extremal-combinatorics/tetrahedron.pdf) · [DOI 10.5281/zenodo.25323190](https://doi.org/10.5281/zenodo.25323190)
+
+## Algebraic geometry
+
+### [Hilb–Quot and Chern filtrations for generic plane branches](algebraic-geometry/Hilb-Quot.pdf)
+
+2026-12-23 · [PDF](algebraic-geometry/Hilb-Quot.pdf) · [DOI 10.5281/zenodo.25556709](https://doi.org/10.5281/zenodo.25556709)
+
+## Mathematical physics
+
+### [Weak-field longitudinal susceptibility of three-dimensional random forests](mathematical-physics/weak_field_manuscript.pdf)
+
+2026-12-23 · [PDF](mathematical-physics/weak_field_manuscript.pdf) · [DOI 10.5281/zenodo.25556704](https://doi.org/10.5281/zenodo.25556704)
 
 ## Rights
 
