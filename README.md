@@ -58,15 +58,15 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 ### [Norm orbits and two-column descent for diagonal Ramsey numbers](extremal-combinatorics/diagonal-ramsey/ramsey.pdf)
 
-**Lower bound (Theorem 1.1).** The logarithmic coefficient rises from **0.5 to 0.5002** in the limit inferior (v2 gave 0.5001). With $L_k=(\sqrt{2}/e)2^{k/2}$, the paper proves
+2026-12-24 · Second edition · [PDF](extremal-combinatorics/diagonal-ramsey/ramsey.pdf) · [DOI 10.5281/zenodo.25605688](https://doi.org/10.5281/zenodo.25605688)
 
-$$\liminf_{k\to\infty}\frac{R(k,k)/L_k-k}{\ln k}\ge 0.5002.$$
+**Lower bound.** The logarithmic coefficient increases from **0.5002 to 5/6** in the limit inferior. The leading term remains $kL_k$, where $L_k=(\sqrt{2}/e)2^{k/2}$. Part I proves
 
-Every fixed coefficient strictly between 0.5 and 0.5002 gives a strict inequality for all sufficiently large $k$. The leading term $kL_k$ is unchanged.
+$$\liminf_{k\to\infty}\frac{R(k,k)/L_k-k}{\ln k}\ge\frac56.$$
 
-**Conditional upper bound (Theorem 1.2).** The exponent bounding $\limsup_{k\to\infty}\ln R(k,k)/k$ drops from **1.08489 in v2 to 1.08096 in v3** under stronger hypotheses. Hypotheses 10.1, 11.1 and 12.1 give 1.08145. Adding Hypothesis 14.1 gives 1.08096 and hence $\limsup_{k\to\infty} R(k,k)^{1/k}<2.947507801$. The passage from finite graphs to the limiting tests remains an assumption.
+**Conditional upper bound.** The exponent bounding $\limsup_{k\to\infty}\ln R(k,k)/k$ falls from **1.08096 to 1.07518**. Under the unproved joint Gaussian comparison in Hypothesis 12.3, Theorem 12.1 gives $\limsup_{k\to\infty}R(k,k)^{1/k}\le e^{1.07518}<2.930520347$. Part I is independent of this hypothesis.
 
-2026-12-24 · v3 · [PDF](extremal-combinatorics/diagonal-ramsey/ramsey.pdf) · [TeX source ZIP](extremal-combinatorics/diagonal-ramsey/Ramsey_v3_source.zip) · [DOI 10.5281/zenodo.25588365](https://doi.org/10.5281/zenodo.25588365)
+Previous version only · [v3 paper](https://doi.org/10.5281/zenodo.25588365) · [v3 TeX source](extremal-combinatorics/diagonal-ramsey/archive/v3/Ramsey_v3_source.zip)
 
 ### [Nine-vertex certificates and finite optimizers for Turán's tetrahedron problem](extremal-combinatorics/tetrahedron.pdf)
 
