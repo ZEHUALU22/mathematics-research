@@ -56,6 +56,12 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 ## Extremal combinatorics
 
+### [Interior vertices of the cube and strict majorities in union-closed families](extremal-combinatorics/union-closed-majorities.pdf)
+
+The paper lowers the sufficient cube density for a strict majority from **1/20 to 1/24**. If a union-closed family $\mathcal F$ has a union of size $n>0$ and $|\mathcal F\cup\{\varnothing\}|\ge 2^n/24$, some element occurs in more than half the sets unless the family consists of all unions of blocks of a partition. The proof sharpens edge isoperimetry by counting interior vertices.
+
+2026-12-27 · [PDF](extremal-combinatorics/union-closed-majorities.pdf)
+
 ### [Norm orbits and two-column descent for diagonal Ramsey numbers](extremal-combinatorics/diagonal-ramsey/ramsey.pdf)
 
 2026-12-24 · Second edition · [PDF](extremal-combinatorics/diagonal-ramsey/ramsey.pdf) · [DOI 10.5281/zenodo.25605688](https://doi.org/10.5281/zenodo.25605688)
