@@ -1,0 +1,82 @@
+\section{The loss of multipartiteness}\label{sec:other}
+
+We prove the other assertion of Theorem~\ref{thm:transition}, keeping
+the constant correction in its sufficient condition. A first moment
+bound at a reduced density would require the expected clique count
+to be small. For a lower bound on $\Pr_p(E_r)$ it is enough for this
+expectation to be small compared with the logarithmic error we can
+afford. This distinction permits a slightly smaller change of density.
+
+Suppose $r=O(L)$ and
+\begin{equation}\label{eq:lowercond}
+ s\le s_0+2\log r+\kappa_p-\epsilon,\qquad
+ \kappa_p=\ell-2+\frac{(2-p)A}{3p}
+\end{equation}
+for some fixed $\epsilon>0$. Then $r=\Theta(L)$. The union bound
+over all label assignments gives
+\begin{equation}\label{eq:partbound}
+ Z_q\le\exp\{-A M/q+O(N\log(2q))\}.
+\end{equation}
+If $s<0$, the expected number of cliques at $p$ is at most
+$\exp(r[1-\log r+\ell/2])=o(1)$, so the result follows.
+Otherwise let
+\[
+ v=\frac{(s-2\log r+2-\ell+12(\log r)/r)_+}{q},
+ \qquad p'=pe^{-v}.
+\]
+The mean $\mu'$ of the number of $r$-cliques under $\pi_{p'}$ satisfies
+\[
+ \log\mu'\le r[L-\log r+1-q(\ell+v)/2]
+             \le r\ell-6\log r\le 2L-6\log r .
+\]
+Harris's inequality applied to the decreasing events of missing each
+clique gives
+$\Pr_{p'}(E_r)\ge(1-(p')^{M_r})^{\binom Nr}\ge e^{-2\mu'}$.
+By Hoeffding, $|e(G)-Mp'|>M/r^2$ has probability at most
+$2e^{-2M/r^4}$, negligible even relative to this lower bound.
+Within the indicated edge-count interval,
+\[
+ \log\frac{\pi_p(G)}{\pi_{p'}(G)}
+ =-M D_p(p')+(e(G)-Mp')(\theta(p)-\theta(p'))
+ \ge -M D_p(p')-O(Mr^{-5/2}),
+\]
+since $v=O(r^{-1/2})$. Integration on the intersection yields
+$d(p)\le D_p(p')+O(r^{-5/2})$.
+
+To compare with \eqref{eq:partbound}, put
+$b_p=p(2-p)/(6(1-p)^2)$. For $v\ge0$, $D_p(pe^{-v})$ increases and
+\[
+ D_p(pe^{-v})=cv^2-b_p v^3+O(v^4).
+\]
+By \eqref{eq:lowercond},
+$v\le(s_0+\kappa_p-\epsilon+2-\ell+o(1))/q$.
+Substituting this upper bound gives
+\begin{align*}
+ D_p(p')&\le A/q+
+ \frac{2\sqrt{Ac}(\kappa_p-\epsilon+2-\ell)-b_p(A/c)^{3/2}+o(1)}
+      {r^{3/2}}\\
+ &= A/q-(2\epsilon\sqrt{Ac}+o(1))r^{-3/2},
+\end{align*}
+because $b_p A/(2c^2)=(2-p)A/(3p)$. Hence
+$Z_q/\Pr_p(E_r)\le\exp(-\Omega(M/r^{3/2}))$. Every $q$-colourable
+graph has a proper partition into exactly $q$ nonempty classes by
+splitting classes if necessary. This finishes the proof.
+
+\section{Further questions}\label{sec:end}
+
+The two sufficient conditions differ by $O(\log L)$ in $s$.
+In particular the constant $\kappa_p$ belongs to a one-sided estimate.
+Determining even the coefficient of $\log r$ in a structural threshold
+would require finer control. In our proof the passage from $N$ vertices
+to $m$ loses $2\log(N/m)$ in the exponent available for large
+intersections. One might try to estimate the dependence left on the
+sample using information about which pairs are nearly deterministic.
+
+The edit estimate leaves open the behaviour of the conditioned law
+on smaller scales. For example, when $s/s_0$ tends to a constant
+strictly between zero and one, what is the next term in the conditional
+mean edge count? A further question is whether a description by a
+small number of explicit measures remains possible throughout the
+unresolved interval. Neither the existence of a monotone transition
+in the integer parameter $r$ nor a limiting law there follows from
+the two bounds.

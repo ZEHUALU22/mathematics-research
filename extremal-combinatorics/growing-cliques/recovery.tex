@@ -1,0 +1,165 @@
+\section{Recovering a partition from conditional probabilities}\label{sec:recover}
+
+The leading term of $d(p)$ alone gives too little information near
+$s_0$. We now use the small strict gain in \eqref{eq:clock} to show
+that almost all of the marginal divergence lies on pairs of extremely
+small probability. A deterministic threshold graph will therefore
+suffice as the auxiliary graph.
+
+\subsection{The cost on available pairs}
+In this section take
+\begin{equation}\label{eq:scales}
+ \begin{gathered}
+ h=K\log L,\quad K\ge1000\ \text{fixed},\qquad
+ T=\lfloor Ne^{-200h}\rfloor,\quad m=\lfloor Ne^{-600h}\rfloor,\\
+ a=\lfloor e^h\rfloor,\quad k=100h,\quad
+ u=(1+4/q)A/q .
+ \end{gathered}
+\end{equation}
+These choices separate the three sample sizes and leave room for
+taking fourth roots. In particular $h^2=o(L)$, $q=O(L)$ in the
+range below, and $a+2<m$. Apply Lemma~\ref{lem:rows} to
+$X\sim\pi_p(\,\cdot\mid E_r)$. On $U$ form the graph $H$ with
+edge set $\{e:P_e\ge e^{-k}\}$. Write
+$D_g(W)=M_m^{-1}\sum_{e\in E(H[W])}D_p(P_e)$, using the same
+convention for other vertex sets.
+
+\begin{proposition}\label{prop:sample}
+There is a constant $B=B(p)$ such that, for $r\ge3$ and
+$s\ge s_0+B h$,
+\begin{align}
+ \E D_g(U)&\le e^{-70h},\label{eq:good}\\
+ \E\frac{e(H)}{M_{|U|}}&\ge 1-1/q-O(e^{-90h}),\label{eq:dense}\\
+ \Pr(K_r\subseteq H[A^+])&=O(e^{-68h}),\label{eq:tiny}
+\end{align}
+where $A^+$ is a uniform $(a+2)$-subset of $U$ chosen independently
+given the exposed vertices and answers.
+\end{proposition}
+
+\begin{proof}
+Fix the rows and $W$. Consider any procedure on $W$ returning, on
+success, an $r$-clique of $H[W]$ of total cost at most $uM_r$.
+Suppose its subprobability of returning a set containing $J$ is at
+most $(R/m)^{|J|}$ for $R=2e^h$. We first claim that the conditional
+success probability $\sigma$ satisfies
+\begin{equation}\label{eq:sigma}
+ \sigma^2=O(e^{105h})V,\qquad \E\sigma^2=O(e^{-295h}).
+\end{equation}
+Indeed, $ru\le 5A$ for $q\ge2$ and
+\[
+ \sqrt{rqu/c}=s_0\sqrt{1+4/q}\le s_0+O(1),\qquad
+ \Lambda-2\log(R/r)=s+\ell-1202h-2\log 2+o(1).
+\]
+Taking $B$ large enough verifies \eqref{eq:room}. Lemmas
+\ref{lem:janson} and \ref{lem:overlap}, with \eqref{eq:support},
+give $\sigma^2=O(e^k r^2 R^2)V$. This is the first bound since
+$r^2=O(L^2)$. The second follows from $\E V=O(e^{-400h})$.
+No choice of a candidate requires seeing the actual graph on $W$.
+
+For the first use of \eqref{eq:sigma}, apply Lemma~\ref{lem:clock}
+to the complement of $H[W]$ with costs $D_p(P_e)$ on available
+pairs and $\tau=200h$. We have $\tau q\le R$. Let $b$ denote the
+unavailable density on $W$. As $D_p(x)=A+O(k e^{-k})$ for
+$0\le x\le e^{-k}$,
+\[
+ A b\le\bar D_W-D_g(W)+O(k e^{-k}),\qquad
+ \frac{2A}{(2q-1)u}=\frac{2q^2}{(2q-1)(q+4)}\le 1-\frac1q .
+\]
+The latter inequality is equivalent to $5q^2-11q+4\ge0$ for
+$q\ge2$. Multiplying \eqref{eq:clock} by $A$ therefore gives
+\begin{equation}\label{eq:slack}
+ A/q+D_g(W)/q\le\bar D_W+
+ O\big(k e^{-k}+m^{-1}+e^{-100h}/q+\sqrt{\sigma}/q\big).
+\end{equation}
+By \eqref{eq:rows1} and \eqref{eq:balanced},
+$\E\bar D_W\le A/q+O(e^{-200h})$.
+Since $\E\sqrt{\sigma}\le(\E\sigma^2)^{1/4}=O(e^{-295h/4})$,
+averaging \eqref{eq:slack} and multiplying by $q$ gives
+$\E D_g(W)\le e^{-70h}$. Sampling without replacement transfers
+this expectation exactly to $U$. Also
+$(A-O(k e^{-k}))\E b\le \E\bar D_W$, which proves \eqref{eq:dense}.
+
+For the second use, first choose $A^+$ uniformly inside $W$. If
+possible, choose \emph{any} eligible clique in $H[A^+]$ after seeing
+the sample. The event of returning a set containing $J$ requires
+$J\subseteq A^+$, of probability at most $((a+2)/m)^{|J|}$.
+Thus \eqref{eq:sigma} again applies and bounds the average success
+probability by $O(e^{-295h/2})$. The expected cost of all available
+pairs in $A^+$ is at most $M_{a+2}e^{-70h}=O(e^{-68h})$.
+As $uM_r\ge A$, Markov's inequality proves \eqref{eq:tiny}.
+The nested uniform sample has exactly the required marginal law.
+\end{proof}
+
+\subsection{One clique and two additional vertices}
+For a graph $J$ let $d_q(J)$ be the fewest edges one must delete
+to make it $q$-partite, allowing empty parts. In particular a
+minimizing partition has exactly $d_q(J)$ internal edges.
+
+\begin{lemma}\label{lem:recover}
+Under the assumptions of Proposition~\ref{prop:sample},
+\[
+ \E d_q(H)=O(N^2q e^{-h/4}),\qquad
+ \Pr\big(d_q(X)>N^2e^{-h/8}\big)=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Write $n=|U|$. Choose a uniform $a$-set $S$ in $U$ followed by
+two distinct uniform outside vertices $v,w$. For fixed $U,H,S$ let
+$Z$ be the conditional probability over these two vertices that
+$H[S\cup\{v,w\}]$ contains a $K_r$. We claim that except on an
+event of probability $O(e^{-h/2})$ all of the following hold, where
+$\delta=a^{-1/4}$,
+\begin{align}
+ Z&\le e^{-8h}, \label{eq:outside}\\
+ e(H[S])&\ge(1-1/q)a^2/2-a^{3/2},\label{eq:sampleedges}\\
+ \left|\deg_{H[S]}(i)/a-\deg_H(i)/n\right|&\le 2\delta
+                                      \quad(i\in S).\label{eq:degrees}
+\end{align}
+The first follows from \eqref{eq:tiny} and Markov's inequality.
+For the second let $D=(1-1/q)a^2/2-e(H[S])$.
+By \eqref{eq:dense}, $\E D\le O(a)$. By Tur\'an's theorem
+\cite{Turan}, $D<0$ requires a $K_r$ in $S$, so
+$\E(-D)_+=O(a^2e^{-68h})$. Apply Markov to $D_+$.
+Finally, given $H,U$ and the identity at one sample position,
+the other $a-1$ positions give a sample without replacement.
+Hoeffding's inequality \cite{Hoeffding} and a union bound over $a$
+positions give failure probability $O(a e^{-\Omega(\sqrt a)})$.
+The difference of normalizations contributes only $O(1/a)$.
+
+On this event $H[S]$ is $K_r$-free by \eqref{eq:outside}. While
+the current graph on $b$ vertices has a vertex of degree below
+$(1-1/q-\delta)b$, delete one such vertex. Each deletion decreases
+the deficit relative to $(1-1/q)b^2/2$ by at least $\delta b-1$.
+The deficit remains nonnegative, so by \eqref{eq:sampleedges} there
+are $O(a^{3/4})$ deletions before stopping, without reaching $a/2$.
+Since $\delta<1/(q(q-1))$, the remaining minimum degree exceeds the
+Tur\'an bound for a $K_q$-free graph in average degree. Choose a
+clique $C=\{x_1,\ldots,x_q\}$ there. By \eqref{eq:degrees},
+\[
+ \deg_H(x_i)\ge(1-1/q-O(\delta))n \quad(1\le i\le q).
+\]
+For an outside vertex $y$ let $m(y)$ count its missing adjacencies
+to $C$. For a uniform such vertex $\E_y m(y)\le1+O(q\delta+qa/n)$.
+The probability of $m(y)=0$ is at most $Z$, since then $C+y$
+is a forbidden clique. As $m(y)$ is integral,
+\[
+ \Pr_y(m(y)\ne1)\le \E_y m(y)-1+2\Pr_y(m(y)=0)
+                 \le O(q\delta+qa/n)+2Z.
+\]
+Assign every vertex missing just $x_i$ to part $i$. If two such
+vertices in the same part are adjacent, they form a $K_r$ with
+$C\setminus\{x_i\}$. Thus the proportion of outside pairs giving
+such an internal edge is at most $Z$. Placing $S$ and the exceptional
+vertices arbitrarily, and charging $N^2$ on failure, proves the first
+bound. Here $a/n=o(\delta)$. The choice of $C$ incurred no union
+bound over cliques because $Z$ tests for \emph{any} forbidden clique
+in the enlarged sample.
+
+For the actual conditional law use one minimizing partition of $H$,
+chosen from the row information alone. Available internal pairs
+contribute at most $d_q(H)$ in conditional expectation, and all
+unavailable pairs together contribute at most $N^2e^{-k}$. Restore
+the exposed vertices at cost at most $NT$. Thus
+$\E d_q(X)\le \E d_q(H)+N^2e^{-k}+NT$. Markov's inequality proves
+the second assertion since $q e^{-h/8}=o(1)$.
+\end{proof}

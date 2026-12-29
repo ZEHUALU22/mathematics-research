@@ -56,6 +56,12 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 ## Extremal combinatorics
 
+### [A Square-Root Transition in the Typical Structure of Clique-Free Graphs](extremal-combinatorics/growing-cliques/cliques.pdf)
+
+When does a typical labelled $K_r$-free graph stop being $(r-1)$-partite? The paper locates the transition within $O(\log\log N)$ of $2\log_2 N-2\sqrt{\log_2 N/\ln 2}$. On the multipartite side, the proper partition is typically unique up to permutation, giving a relative enumeration formula.
+
+2026-12-29 · 16 pages · [PDF](extremal-combinatorics/growing-cliques/cliques.pdf) · [LaTeX](extremal-combinatorics/growing-cliques/cliques.tex) · [Complete source and PDF](extremal-combinatorics/growing-cliques/Submission.zip)
+
 ### [Interior vertices of the cube and strict majorities in union-closed families](extremal-combinatorics/union-closed-majorities.pdf)
 
 The paper lowers the sufficient cube density for a strict majority from **1/20 to 1/24**. If a union-closed family $\mathcal F$ has a union of size $n>0$ and $|\mathcal F\cup\{\varnothing\}|\ge 2^n/24$, some element occurs in more than half the sets unless the family consists of all unions of blocks of a partition. The proof sharpens edge isoperimetry by counting interior vertices.

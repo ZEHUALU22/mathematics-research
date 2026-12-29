@@ -1,0 +1,179 @@
+\section{Entropy on a random set of vertices}\label{sec:rows}
+
+For a finite law $\mu$ write $H(\mu)$ for its entropy and
+$D(\mu\Vert\pi)=\sum_x\mu(x)\log(\mu(x)/\pi(x))$ for relative entropy,
+with the usual support convention. Put
+\[
+ D_p(x)=x\log(x/p)+(1-x)\log((1-x)/(1-p)),\qquad M_j=\binom j2 .
+\]
+We use $\pi_P$ for the independent-edge law with parameter table $P$,
+including constant tables. For a law $Y$ on graphs with edge marginals $P_e$,
+expanding the logarithms gives
+\begin{equation}\label{eq:split}
+ D(Y\Vert\pi_p)=\sum_e D_p(P_e)+D(Y\Vert\pi_P),\qquad
+ D(Y\Vert\pi_P)=\sum_e H(Y_e)-H(Y).
+\end{equation}
+Here $Y_e$ denotes the single edge coordinate. In particular, if $Y$ is
+supported on $\mathcal B$, then $D(Y\Vert\pi_P)\ge-\log\pi_P(\mathcal B)$,
+by comparison with $\pi_P(\,\cdot\mid\mathcal B)$.
+Chin \cite[Section 5]{ChinPhase} also uses the conditional total
+correlation in \eqref{eq:split} to transfer estimates on the
+marginals to the conditioned graph.
+
+For the triangle lower tail, Kozma and Samotij \cite[Section 2.1 and
+Lemma 10]{KS} expose all edges incident with a short list of vertices and
+use the drop in a single conditional entropy to control dependence within
+a triangle. We need a bound on the joint law of \emph{all} edges of a
+growing sample. The saving in the second line below comes from charging
+the entropy drop to the original relative entropy.
+
+\begin{lemma}[Random rows]\label{lem:rows}
+Let $X$ have any law on graphs on $[N]$, with $D(X\Vert\pi_p)=M d$.
+Choose a uniform vertex ordering independently of $X$ and an independent
+uniform integer $0\le t<T$. Expose all edges meeting the first $t$
+vertices. Write $U$ for the remaining vertices and $W$ for the next $m$
+vertices in the ordering, where $m\ge2$ and $T+m\le N-2$.
+Conditional on the ordering, $t$ and the answers, let $P$ be the table
+of edge marginals on $U$ and $Y$ the law on $W$. Define
+$\bar D_W=M_m^{-1}\sum_{e\subset W}D_p(P_e)$ and
+$V=M_m^{-1}D(Y\Vert\pi_{P[W]})$. Then
+\begin{align}
+ \E\bar D_W
+       &\le \frac{M d}{M_{N-T}}, \label{eq:rows1}\\
+ \E V
+       &\le \frac{m-2}{T}\min\left\{\log 2,\frac{M d}{M_{N-T-m}}\right\}.
+       \label{eq:rows2}
+\end{align}
+The first inequality also holds with $U$ replacing $W$ and the
+corresponding normalization.
+\end{lemma}
+
+\begin{proof}
+For a fixed set of $j$ vertices write $R$ for the row answers. Under
+$\pi_p$ the remaining edges are still independent with parameter $p$.
+The chain rule splits $M d$ into the divergence of the law of $R$ and
+the expected conditional divergence on the remaining edges. Dropping
+the first term and applying \eqref{eq:split} bounds the expected sum of
+the remaining marginal divergences by $M d$. Conditional on the exposed
+vertices and their answers the sample is uniform without replacement.
+This proves \eqref{eq:rows1}.
+
+Choose a uniform pair and then $j$ uniform vertices outside the pair.
+Let $h_j$ be the average entropy of the edge given the rows of these
+vertices, with the identities of the pair and all selected vertices
+known. The sequence decreases weakly. The average cross-entropy against
+$\operatorname{Ber}(p)$ is independent of $j$, by iterated expectation.
+Thus $h_0-h_j$ is the increase in average marginal divergence and
+\[
+ 0\le h_0-h_j\le\min\{\log 2,M d/M_{N-j}\}.
+\]
+For fixed $t$, expand $H(Y)$ by the chain rule in any fixed order of
+the pairs of sample positions. For each target pair, every preceding
+edge is visible in the rows of the other $m-2$ sample vertices.
+Conditioning on all these rows can only decrease the average conditional
+entropy. The target pair is uniform and the two successive sets of rows
+together form a uniform $(t+m-2)$-set outside it. Consequently
+$\E[V\mid t]\le h_t-h_{t+m-2}$. Summing over $t$ gives at most
+$(m-2)(h_0-h_{T+m-2})$ before division by $T$.
+\end{proof}
+
+In our application $X$ has law $\pi_p(\,\cdot\mid E_r)$, so
+$d=-M^{-1}\log\Pr_p(E_r)$. We have, for every feasible exposure,
+\begin{equation}\label{eq:support}
+ 0\le P_e\le p,\qquad -\log\pi_{P[W]}(E_r)\le M_m V ,
+\end{equation}
+where $E_r$ on a smaller set has the same meaning. Indeed, given the
+exposed edges, the constraint on the remaining edges is decreasing.
+With a given remaining edge present the probability of satisfying it
+is at most that with the edge absent. The other inequality follows
+from the support observation after \eqref{eq:split}. It is essential
+that the product law here uses the marginals of this very exposure.
+
+\section{Selecting a clique of small total cost}\label{sec:clock}
+
+Think of a pair with very small conditional probability as unavailable.
+The available pairs have varying costs. The next lemma gives a way of
+finding a cheap clique while controlling its chance of containing
+\emph{any} specified set. The precision of the coefficient of $\bar D_g$
+will matter even when the unavailable pairs have density almost $1/q$.
+
+\begin{lemma}[Weighted selection]\label{lem:clock}
+Let $F$ be a graph on $m$ vertices, of density $b=e(F)/M_m$.
+Give its nonedges costs $D_e\ge0$, extending by zero on $F$, and put
+$\bar D_g=M_m^{-1}\sum_e D_e$. Let $1\le q<m$, $r=q+1$, $u,\tau>0$.
+There is a random procedure that fails or returns an independent
+$r$-set $Q$ of $F$ with $\sum_{e\subset Q}D_e\le uM_r$.
+Writing $\sigma$ for its success probability, we have
+\begin{align}
+ \Pr(\textnormal{success and }J\subseteq Q)&\le(\tau q/m)^{|J|}
+                  \quad\textnormal{for every }J,\label{eq:spread}\\
+ \frac1q &\le b+\frac{2\bar D_g}{(2q-1)u}
+           +\frac1m+\frac{2e^{-\tau/2}}q+\frac{3\sqrt{\sigma}}q .
+           \label{eq:clock}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The random-order proof of the Caro--Wei bound \cite{Caro,Wei} selects
+vertices earlier than all their neighbours. Such a rule can oversample
+vertices of low degree. We give these vertices additional competition
+and calculate the effect of shared neighbours before bounding the
+two-point probabilities.
+
+Let $d_i$ be the degree of $i$ in $F$ and set
+\[
+ x_i=q(1+d_i)/m,\qquad f_i=(2-x_i)_+.
+\]
+Give every vertex an independent exponential clock $T_i$ of rate one.
+If $f_i>0$, give it a private independent clock of rate
+$\lambda_i-(1+d_i)$, where $\lambda_i=m/(qf_i)$. This is nonnegative
+since $x_i(2-x_i)\le1$. A zero rate means an infinite waiting time.
+Include $i$ in $I$ if $f_i>0$, its clock $T_i$ rings by time $\tau q/m$,
+and it beats its private clock and all the ordinary clocks of its
+neighbours. Even vertices with $f_i=0$ compete with their neighbours.
+
+Then $I$ is independent. The inclusion probability at $i$ before the
+time cutoff is $1/\lambda_i=q f_i/m$ when $f_i>0$. The cutoff costs
+at most $(2q/m)e^{-\tau/2}$ per vertex. As $f_i\ge2-x_i$,
+\begin{equation}\label{eq:firstclock}
+ \E|I|\ge 2q-q^2\big(1/m+(1-1/m)b\big)-2qe^{-\tau/2}.
+\end{equation}
+For nonadjacent $i,j$ with $f_i f_j>0$, let $z$ count their common
+neighbours. Ignoring the cutoff, their joint inclusion probability is
+\[
+ \int_0^\infty\!\!\int_0^\infty
+ e^{-\lambda_i v-\lambda_j w+z\min(v,w)}\,dv\,dw
+ =\frac1{\lambda_i\lambda_j}
+   \frac{\lambda_i+\lambda_j}{\lambda_i+\lambda_j-z}.
+\]
+A shared clock has to exceed $\max(v,w)$, accounting for the positive
+term. Splitting at $v=w$ gives the integral. For $x=\min(x_i,x_j)$,
+we have $z\le xm/q$ and $f_i,f_j\le2-x$. Thus for every pair
+\begin{equation}\label{eq:four}
+ \Pr(i,j\in I)\le(q/m)^2\frac{(2-x)^2}{1-x(2-x)/2}\le4(q/m)^2
+\end{equation}
+in the nontrivial case, and the final bound holds trivially otherwise.
+The last inequality reduces to $x^2\ge0$.
+
+Return any eligible set inside $I$ if one exists. The ordinary clocks
+of $J$ must all meet the cutoff, proving \eqref{eq:spread}. On failure
+with $l=|I|>q$, averaging over $r$-subsets gives total cost in $I$
+greater than $uM_l$. For integers $l>q$,
+\begin{equation}\label{eq:integer}
+ M_l-(2q-1)(l-q)=\tfrac12(l-2q)(l-2q+1)\ge0.
+\end{equation}
+Consequently
+\[
+ \E|I|-q\le\frac{\E\sum_{e\subset I}D_e}{(2q-1)u}
+           +\E[|I|\mathbf1_{\rm success}]
+ \le\frac{2q^2\bar D_g}{(2q-1)u}+3q\sqrt{\sigma}.
+\]
+Here \eqref{eq:four} gives $\E |I|^2\le 2q+4q^2$.
+Combining with \eqref{eq:firstclock} proves \eqref{eq:clock}.
+\end{proof}
+
+Equality in \eqref{eq:integer} occurs at both $2q-1$ and $2q$.
+For an empty $F$ and $m/q$ large the unrestricted expected size is
+close to $2q$ and the pair bound is nearly attained. Replacing four
+by eight in \eqref{eq:four}, for example, would change the balance
+between the two costs below.

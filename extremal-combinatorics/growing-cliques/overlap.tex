@@ -1,0 +1,142 @@
+\section{Clique avoidance in inhomogeneous random graphs}
+\label{sec:product}
+
+We first give a lower-tail estimate in a form that allows the candidate
+clique to be chosen after inspecting a random sample. For an edge table
+$P$ write $P(Q)=\prod_{e\subset Q}P_e$ and
+$d_r(P)=-\log\pi_P(E_r)$. Let $\nu$ be a subprobability on $r$-sets,
+supported on $P(Q)>0$, with total mass $\sigma$. Define
+\[
+ b_J=\sum_{Q\supseteq J}\nu(Q),\qquad
+ \Delta=\sum_{|Q\cap Q'|\ge2}\frac{\nu(Q)\nu(Q')}{P(Q\cap Q')},
+\]
+summing over ordered pairs in the support, including equal sets.
+
+\begin{lemma}[Weighted Janson bound]\label{lem:janson}
+If $d_r(P)<\infty$, then
+\begin{equation}\label{eq:janson}
+ \sigma^2\le 2d_r(P)\Delta,\qquad
+ \Delta\le\sum_{j=2}^r\ \sum_{\substack{|J|=j\\b_J>0}}\frac{b_J^2}{P(J)} .
+\end{equation}
+The same holds with $d_r(P)$ replaced by the negative logarithm
+of the probability that no set in the support of $\nu$ spans a clique,
+provided that probability is positive.
+\end{lemma}
+\begin{proof}
+We use the exponential moment argument for Janson's inequality
+\cite{Janson}. For the unweighted convention see
+\cite[Theorem 2.1]{CS}. Write $I_Q$ for the clique indicator,
+$w_Q=\nu(Q)/P(Q)$, $Z=\sum_Q w_Q I_Q$. Then $\E Z=\sigma$ and
+$\Delta$ is the sum of $w_Qw_{Q'}\E[I_Q I_{Q'}]$ over intersecting
+edge sets. For $t>0$ mark each $Q$ independently with probability
+$1-e^{-tw_Q}$. The probability of no marked clique equals $\E e^{-tZ}$.
+Order the events of being a marked clique. Conditional on the absence
+of all preceding events, each event has probability at least its
+unconditional probability minus the sum of its joint probabilities
+with preceding events sharing an edge. Indeed, first exclude all
+preceding events on disjoint edge sets. This preserves the event's
+probability and can only decrease joint probabilities by Harris's
+inequality \cite{Harris}. Now use the union bound and divide by a
+probability at most one when the lower bound is positive.
+Multiplying the complementary bounds and using
+$x-x^2/2\le1-e^{-x}\le x$ gives
+$\E e^{-tZ}\le\exp(-t\sigma+t^2\Delta/2)$.
+If no candidate occurs then $Z=0$. Taking $t=\sigma/\Delta$ proves the assertion
+for positive mass. The second bound groups pairs by their exact
+intersection $J$ and then allows both sets merely to contain $J$.
+\end{proof}
+
+For the rest of this section let $m$ be the number of vertices and put
+\[
+ \Lambda=2\log(m/r)-q\ell.
+\]
+A pair is unavailable if $P_e<e^{-k}$, where $k\ge1$.
+On the remaining pairs we charge the cost $D_p(P_e)$.
+Uniformly for $e^{-k}\le x\le1$,
+\begin{equation}\label{eq:taylor}
+ (\log(p/x))_+\le\sqrt{D_p(x)/c}+C kD_p(x).
+\end{equation}
+Indeed $D_p(pe^{-v})=cv^2+O(v^3)$ near zero in the variable $v$.
+On $[p/2,p]$ this and compactness suffice, while below $p/2$ the
+divergence is bounded away from zero. Constants in this proof and
+below can be taken uniform for $p$ in a compact subinterval of $(0,1)$.
+
+\begin{lemma}[Overlap estimate]\label{lem:overlap}
+Suppose $m\to\infty$, $3\le r\le m$, $k^2=o(\log m)$,
+$R\ge r$, $\log R=o(\log m)$ and $0<u\le C_0/r$ for a fixed $C_0$.
+There exists $C_1=C_1(p,C_0)$ such that if
+\begin{equation}\label{eq:room}
+ \Lambda\ge\sqrt{rq u/c}+2\log(R/r)+C_1 k,
+\end{equation}
+then the following holds. Suppose $b_J\le(R/m)^{|J|}$ for every
+$J$, and each $Q$ in the support of $\nu$ uses only available pairs
+and has cost at most $uM_r$. Then
+\[
+ \Delta=O(e^k r^2 R^2/m^2).
+\]
+\end{lemma}
+\begin{proof}
+For each $j$, $\sum_{|J|=j}b_J=\sigma\binom rj$. Thus the $j$th
+sum in \eqref{eq:janson} is at most
+\begin{equation}\label{eq:layer}
+ \binom rj (R/m)^j\max_{|J|=j,\ b_J>0}P(J)^{-1},
+\end{equation}
+interpreted as zero for an empty layer. Put $l=\log m$.
+Up to $j\le l/(4k+4\ell)$ use $(rR/m)^j e^{kM_j}$. Consecutive terms
+have ratio at most $rR e^{-3l/4}=o(1)$, since $r=O(l)$ by
+\eqref{eq:room}. The first term gives the asserted order.
+
+For larger $j$, every contributing $J$ lies in a set of total cost
+at most $uM_r$. Cauchy--Schwarz and \eqref{eq:taylor} give
+\[
+ \sum_{e\subset J}(\log(p/P_e))_+
+ \le\sqrt{M_j M_r u/c}+CkM_r u
+ \le \tfrac j2\sqrt{rq u/c}+C_2 kr .
+\]
+Using $\binom rj\le 2^r$, the logarithm of \eqref{eq:layer} is bounded by
+\[
+ r\log2+j\big(\log R-l+\tfrac12\sqrt{rq u/c}\big)+\ell M_j+C_2kr .
+\]
+This quadratic is convex. At $j_0=\lceil l/(4k+4\ell)\rceil\le r$
+the quadratic term $\ell M_{j_0}$ is at most $j_0 l/8$,
+and $\log R+\tfrac12\sqrt{rq u/c}=o(l)$.
+Thus the left endpoint is $-\Omega(l^2/k)$, as $kr=O(kl)=o(l^2/k)$.
+At $j=r$ the bound is at most
+$r\log 2+C_2 kr-C_1kr/2$. Choose $C_1$ sufficiently large that this
+is at most $-5l$ whenever the large-intersection range is nonempty,
+using $kr\ge l/(4+4\ell)$.
+Summation gives $o(m^{-2})$ for this range.
+\end{proof}
+
+Here is an independent-edge consequence. The constraint concerns the
+probability of seeing no clique, even when a product law gives a large
+expected number of cliques on a small part of its support.
+
+\begin{theorem}\label{thm:product}
+Suppose $r\to\infty$ and $\Lambda\to\infty$. For each fixed
+$0<\delta<1$ there is $\gamma=\gamma(p,\delta)>0$ such that
+\[
+ \frac1{M_m}\sum_e D_p(P_e)\le (1-\delta)d_*,
+ \qquad d_*=\min\{A/r,c(\Lambda/q)^2\}
+ \quad\Longrightarrow\quad
+ d_r(P)\ge\gamma m^2/r^4 .
+\]
+\end{theorem}
+\begin{proof}
+Choose a fixed $k$ large enough that $e^{-k}<p$ and
+$D_p(e^{-k})\ge(1-\delta/4)A$. Let $F$ be the unavailable graph,
+$b$ its density and $\bar D_g$ the available cost divided by $M_m$.
+Apply Lemma~\ref{lem:clock} with $u=(1-\delta/3)d_*$ and large
+fixed $\tau\ge2$. Then
+\[
+ (1-\delta/4)A b+\bar D_g\le(1-\delta)d_* .
+\]
+Since $qd_*\le A$ and $2q/(2q-1)=1+o(1)$, it follows that
+$q b+2q\bar D_g/((2q-1)u)\le1-\delta/3$ for all large $r$.
+As $q/m=o(1)$, taking $2e^{-\tau/2}<\delta/6$ forces
+$\sigma$ bounded below. Take $\nu$ to be the unconditioned law of
+the returned set on success, of mass $\sigma$, and $R=\tau r$.
+Since $\sqrt{rq u/c}\le\sqrt{(1-\delta/3)r/q}\,\Lambda$,
+\eqref{eq:room} holds eventually. Lemmas~\ref{lem:overlap}
+and~\ref{lem:janson} prove the claim.
+\end{proof}

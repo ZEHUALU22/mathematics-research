@@ -1,0 +1,98 @@
+\section{Logarithmic enumeration and the density change}\label{sec:log}
+
+\subsection{The two constructions}
+Write $d(p)=-M^{-1}\log\Pr_p(E_r)$. Let $b_*$ be the number of internal
+pairs in a partition into $q$ parts as equal as possible. Taking all
+these pairs absent gives
+\begin{equation}\label{eq:balanced}
+ d(p)\le A b_*/M,\qquad
+ b_*=\frac{N^2}{2q}-\frac N2+O(q)\le M/q.
+\end{equation}
+The last inequality follows also by averaging over independent uniform
+vertex labels. For the other construction suppose $0<s=O(\sqrt r)$
+and $r\to\infty$. Put $p_*=pe^{-s/r}=N^{-2/r}$. Under $\pi_{p_*}$
+the expected number of $r$-cliques is at most $N/r!=o(1)$, since
+$L=O(r)$. For any $p'$ the chain rule on the event $E_r$ gives
+\begin{equation}\label{eq:change}
+ \Pr_{p'}(E_r) M d(p)\le M D_p(p')+\log 2 .
+\end{equation}
+In particular for $s\to\infty$ in this range
+\begin{equation}\label{eq:tiltupper}
+ d(p)\le D_p(p_*)+o(r^{-3})
+       =c(s/r)^2+O((s/r)^3)+o(r^{-3}).
+\end{equation}
+Together these prove the upper bound in Theorem~\ref{thm:log}.
+
+\subsection{Excluding a cheaper law}
+The proof gives a one-sided estimate that extends closer to the
+ordinary clique threshold. Suppose $r\to\infty$, $s>0$. Set
+\begin{align*}
+ d_0&=\min\{A/r,c(s/r)^2\},&
+ S&=(1+r^4 d_0)(\log r)^2,\\
+ T&=\lfloor N/\log r\rfloor,& m&=\lfloor N/S\rfloor,
+ &\Lambda&=2\log(m/r)-q\ell .
+\end{align*}
+Whenever $\Lambda\to\infty$, we claim
+\begin{equation}\label{eq:oneside}
+ d(p)\ge (1-o(1))d_-,\qquad
+ d_-=\min\{A/r,c(\Lambda/q)^2\}.
+\end{equation}
+Otherwise, along a subsequence $d(p)\le(1-2\delta)d_-$ for some
+fixed $\delta>0$. Apply Lemma~\ref{lem:rows} to the conditioned law.
+Since $d_-\le(1+o(1))d_0$,
+\[
+ \E\bar D_W\le(1-2\delta+o(1))d_-,\qquad
+ \E V=O(d_0\log r/S)=o(r^{-4}).
+\]
+The first bound leaves a probability bounded away from zero that
+$\bar D_W\le(1-\delta)d_-$. By the second bound we may impose
+$V=o(r^{-4})$ on the same realization. Now \eqref{eq:support}
+contradicts Theorem~\ref{thm:product}. This proves \eqref{eq:oneside}.
+
+As $S=O(r^3(\log r)^2)$, the hypothesis $s/\log r\to\infty$
+implies $\Lambda=s-O(\log r)\sim s$. This proves
+Theorem~\ref{thm:log}. All bounds hold uniformly on compact
+subintervals of $0<p<1$. In particular the subsequence argument
+allows the base probability to vary within such an interval.
+If $s=(6+\epsilon)\log r+O(1)$ for fixed $\epsilon>0$, then
+$S=O(r^2(\log r)^4)$, so \eqref{eq:oneside} still gives
+\[
+ d(p)\ge (c\epsilon^2-o(1))(\log r)^2/r^2.
+\]
+The loss $2\log S$ in $\Lambda$ matters at this scale.
+
+\subsection{An entropy comparison on the low-density side}
+We prove Theorem~\ref{thm:edit}. The location $p_*=N^{-2/r}$
+does not depend on the original parameter. This makes it possible
+to compare two nearby conditioned laws without differentiating an
+asymptotic formula.
+
+Write $\mu=\pi_p(\,\cdot\mid E_r)$, let $\rho=\E_\mu e(G)/M$,
+$x=s/r$ and $\theta(z)=\log(z/(1-z))$. Choose a small constant
+$\eta>0$ such that $(1+\eta)(1-\epsilon)<1$, and put
+$p_+=pe^{\eta x}$. For $z\in\{p,p_+\}$, the corresponding gap
+$2L-r\log(1/z)$ equals $s$ or $(1+\eta)s$. By continuity the
+density cost is strictly smaller at both parameters for large $N$.
+Theorem~\ref{thm:log} and Taylor expansion give
+$d(z)=D_z(p_*)+o(x^2)$. For any $z$ the likelihood ratio is affine
+in the edge count, whence
+\begin{equation}\label{eq:affine}
+ \frac1M D(\mu\Vert\pi_z)=\frac1M D(\mu\Vert\pi_{p_*})
+     +D_z(p_*)-(\rho-p_*)\big(\theta(z)-\theta(p_*)\big).
+\end{equation}
+At $z=p$ the left side is $d(p)$, and at $z=p_+$ it is at least
+$d(p_+)$ by support. Subtraction yields
+$(\rho-p_*)(\theta(p_+)-\theta(p))\le o(x^2)$.
+Since this log-odds increment is of order $x$, \eqref{eq:affine}
+at $p$ implies $D(\mu\Vert\pi_{p_*})=o(Mx^2)$.
+
+Finally, reveal the edges of a graph with law $\mu$ successively,
+using a fresh uniform random variable at each step to realize its
+conditional probability. Threshold the same variables at $p_*$
+to generate an independent-edge graph. By the chain rule and the
+binary Pinsker inequality $D_y(z)\ge2(z-y)^2$, the expected number
+of disagreements is at most $\sqrt{M D(\mu\Vert\pi_{p_*})/2}=o(Mx)$.
+The binary inequality follows by differentiating twice in $z$.
+This proves the theorem. The comparison controls even the maximum
+discrepancy over all cuts at scale $Mx$. It does not give total
+variation convergence at the level of entire graphs.

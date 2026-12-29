@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{183D54}
+\definecolor{sea}{HTML}{006E72}
+\definecolor{rust}{HTML}{9B4023}
+\hypersetup{linkcolor=ink,citecolor=sea,urlcolor=sea,pdfauthor={ZeHua LU},
+pdftitle={A Square-Root Transition in the Typical Structure of Clique-Free Graphs}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\DeclareMathOperator{\ex}{ex}
+\newtheoremstyle{result}{8pt}{8pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{ink}ZeHua LU\hfil\itshape Growing forbidden cliques\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A Square-Root Transition in the Typical\\[4pt]
+Structure of Clique-Free Graphs\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+\begin{abstract}
+When is a typical labelled $K_r$-free graph $(r-1)$-partite?
+We locate the change to within $O(\log\log N)$ of
+$2\log_2 N-2\sqrt{\log_2 N/\log 2}$, where $N$ is the number of
+vertices and $\log$ denotes the natural logarithm. On the multipartite
+side the proper partition is typically unique up to permutation,
+and we obtain a relative enumeration formula. More generally, for
+fixed $0<p<1$, put $s=2\log N-r\log(1/p)$. If $r\to\infty$ and
+$s/\log r\to\infty$, the negative logarithm of the probability that
+$G(N,p)$ is $K_r$-free is asymptotic to
+\[
+ \binom N2\min\left\{\frac{-\log(1-p)}r,\,
+                      \frac{p s^2}{2(1-p)r^2}\right\}.
+\]
+The two terms correspond to forbidding internal edges and lowering
+the edge density. We compare the conditioned law on a random vertex
+sample with the product of its conditional marginals. A weighted
+selection argument using exponential clocks separates the two costs.
+On the multipartite side, a clique chosen inside a much smaller sample
+and tested against two additional vertices recovers a partition of
+the whole graph.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+05C80, 05C35, 05C30, 60C05.\\
+\textit{Keywords.} Clique-free graphs, typical structure, entropy,
+lower tails, graph enumeration.}
+\tableofcontents
+
+\section{Introduction and main results}\label{sec:intro}
+
+For a fixed integer $r\ge3$, almost every labelled graph with no
+$K_r$ admits a partition into $r-1$ independent sets. How far can
+$r$ grow before this description fails? If $r$ is larger than the
+usual clique number of a random graph, the constraint has little
+effect. Much earlier, however, it may already be less expensive to
+lower the density of the entire graph than to suppress the edges
+inside $r-1$ parts. We show that this competition determines where
+multipartiteness is lost, down to a logarithmic error in the size
+of the forbidden clique.
+
+Erd\H{o}s, Kleitman and Rothschild \cite{EKR} obtained the logarithmic
+count for fixed cliques and proved the typical structure theorem for
+triangles. Kolaitis, Pr\"omel and Rothschild \cite{KPR} established
+multipartiteness for every fixed clique. For growing forbidden
+cliques, Mousset, Nenadov and Steger \cite[Theorem 1]{MNS} proved
+the Tur\'an logarithmic estimate for $r\le(\log N)^{1/4}/2$ and
+raised the question of its validity up to the typical clique size.
+Balogh, Bushaw, Collares, Liu, Morris and Sharifzadeh
+\cite[Theorem 1.1]{BBC} proved typical $(r-1)$-partiteness for
+$r-1\le(\log N)^{1/4}$. Balogh and Samotij \cite[Theorem 1.2]{BS}
+extended this to $r-1\le\log N/(121\log\log N)$ using their efficient
+container lemma. They speculated in the discussion following that theorem
+about the range $(2-\epsilon)\log_2 N$.
+Our results reach this range for every fixed $\epsilon>0$ and
+identify a correction of order $\sqrt{\log N}$ to the coefficient-two
+scale. The logarithmic estimate itself fails within that correction.
+
+\subsection{Statements}
+All graphs are simple and labelled on $[N]$. Write $\pi_p$ for
+the law of $G(N,p)$ and $\Pr_p$ for its probabilities. Throughout,
+$0<p<1$ is fixed, $N\to\infty$, $3\le r\le N$ is integral,
+$q=r-1$ and $E_r=\{\omega(G)<r\}$. Put
+\[
+\begin{gathered}
+ M=\binom N2,\quad L=\log N,\quad \ell=\log(1/p),\quad A=-\log(1-p),\\
+ c=\frac p{2(1-p)},\qquad s=2L-r\ell,\qquad s_0=\sqrt{Ar/c}.
+\end{gathered}
+\]
+All unspecified logarithms are natural. Constants in estimates may
+depend on $p$ and on fixed auxiliary parameters. We write
+$f\gg g$ for positive functions with $f/g\to\infty$.
+
+\begin{theorem}[Logarithmic enumeration]\label{thm:log}
+If $r\to\infty$ and $s/\log r\to\infty$, then
+\begin{equation}\label{eq:main}
+ -\log\Pr_p(E_r)=(1+o(1))M\min\{A/r,c s^2/r^2\}.
+\end{equation}
+\end{theorem}
+
+In particular let $f_N(K_r)$ count labelled $K_r$-free graphs and
+write $b=2\log_2 N-r$. For $p=1/2$, under the same hypotheses,
+\begin{equation}\label{eq:fair}
+ \log_2 f_N(K_r)
+ = M-(1+o(1))M\min\left\{\frac1r,\frac{(\log 2)b^2}{2r^2}\right\}.
+\end{equation}
+Indeed $f_N(K_r)=2^M\Pr_{1/2}(E_r)$. By Tur\'an's theorem
+$\ex(N,K_r)=M-M/q+O(N)$, so $\log_2 f_N(K_r)=
+\ex(N,K_r)+o(N^2/r)$ if $\liminf b/\sqrt r\ge\sqrt{2/\log 2}$.
+If $\limsup b/\sqrt r<\sqrt{2/\log 2}$ the logarithm exceeds the
+Tur\'an number by $\Omega(N^2/r)$.
+
+For an unordered partition $\Pi$ into $q$ nonempty parts put
+\[
+ b(\Pi)=\sum_{V\in\Pi}\binom{|V|}2,\qquad
+ Z_q=\sum_\Pi (1-p)^{b(\Pi)} .
+\]
+A partition is proper if all its parts are independent. The sum $Z_q$
+counts proper partitions with multiplicity under $\pi_p$.
+
+\newpage
+\begin{theorem}[Structural transition]\label{thm:transition}
+There is a constant $B_p>0$ with the following properties.
+\begin{enumerate}
+\item[(i)] If $s\ge s_0+B_p\log L$, then under
+$\pi_p(\,\cdot\mid E_r)$ there is with probability $1-o(1)$ a unique
+unordered proper partition into $q$ nonempty parts, and
+\begin{equation}\label{eq:rel}
+ \Pr_p(E_r)=(1+o(1))Z_q .
+\end{equation}
+The conditioned law is within $o(1)$ in total variation of choosing
+$\Pi$ proportionally to $(1-p)^{b(\Pi)}$ and putting independent
+edges of probability $p$ across its parts.
+\item[(ii)] Let $\kappa_p=\ell-2+(2-p)A/(3p)$. For every fixed
+$\epsilon>0$, if $r=O(L)$ and $s\le s_0+2\log r+\kappa_p-\epsilon$,
+then
+\[
+ \Pr_p(\chi(G)\le q\mid E_r)\le Z_q/\Pr_p(E_r)
+               \le \exp\{-\Omega(M/r^{3/2})\}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Part (i) includes bounded $r$. For $p=1/2$ it gives the relative
+formula $f_N(K_r)=(1+o(1))\sum_\Pi 2^{M-b(\Pi)}$.
+Near either boundary $r=2L/\ell+O(\sqrt L)$, so replacing $r$
+by $2L/\ell$ in $s_0$ changes it by $O(1)$. Thus for the uniform
+model the two bounds locate the change at
+\[
+ r=2\log_2 N-2\sqrt{\frac{\log_2 N}{\log 2}}+O(\log\log N).
+\]
+This is an error bound for the location. The width of a critical
+window and the probabilities inside it remain undetermined.
+
+Figure~\ref{fig:cost} separates the leading-order calculation from
+the finer structural bounds.
+\input{figure}
+
+The lower density construction also describes a typical graph in
+an edit metric away from the crossing. For graphs on the same
+vertex set let $\operatorname{dist}(G,G')=|E(G)\triangle E(G')|$.
+\begin{theorem}[Density change]\label{thm:edit}
+If $r\to\infty$, $s/\log r\to\infty$ and
+$s\le(1-\epsilon)s_0$ for fixed $0<\epsilon<1$, put
+$p_*=N^{-2/r}$. Then
+\[
+ D\big(\pi_p(\,\cdot\mid E_r)\Vert\pi_{p_*}\big)=o(Ms^2/r^2).
+\]
+There is a coupling of the conditioned graph $G$ and
+$G'\sim G(N,p_*)$ with $\E\operatorname{dist}(G,G')=o(Ms/r)$.
+\end{theorem}
+Since $p-p_*\sim ps/r$, this error is smaller than the number of
+edges removed by the density shift. In particular the edge density
+is $p_*$ up to an error $o(s/r)$ in probability.
+
+\subsection{Proof strategy and related work}
+The conditions in this paper constrain only the edges of $G$.
+A proper $q$-partition forces a clique of size at least $N/q$ in
+the complement. Thus the multipartite construction is unsuitable
+for avoiding a clique in both colours of a complete graph.
+
+There are two related ways to vary the problem. With the forbidden
+clique fixed, Balogh, Morris, Samotij and Warnke \cite{BMSW}
+varied the number of edges and found thresholds for multipartiteness.
+Jenssen, Perkins, Potukuchi and Simkin \cite[Theorem 1.5]{JPPS}
+gave a variational formula and a cut-distance description for
+fixed $r$ at $p=\Theta(N^{-2/(r+1)})$ with fixed prefactor.
+With a fixed graph and a lower-tail constraint on its copy count,
+Kozma and Samotij \cite{KS} compared the logarithmic probability
+with a product-measure variational problem. Chin \cite{Chin,ChinPhase}
+studied the resulting conditional structure and transitions, and
+Huang and Li \cite{HL} treated the triangle problem in the sparse
+regime. In our setting the forbidden graph grows and its count must
+be zero. Requiring a product law itself to have zero expected count
+would force its positive support to be $K_r$-free, losing the
+second term in \eqref{eq:main}.
+
+Our proof retains the probability of avoidance under a product law.
+Section~\ref{sec:rows} bounds separately the cost of changing
+conditional edge marginals and the dependence remaining on a
+random sample. The latter bounds how unlikely avoidance can be under
+the product of those marginals. In Sections~\ref{sec:clock}
+and~\ref{sec:product} we show that any cheaper combination of
+unavailable edges and small changes in density produces many
+sufficiently dispersed candidates for a clique. Section~\ref{sec:log}
+deduces the logarithmic estimate and the coupling.
+
+For exact structure we need an error far smaller than $o(1/r)$.
+Section~\ref{sec:recover} uses the same selection inequality a
+second time, now with a small strict margin in the cost. A typical
+small sample of the graph of available pairs contains no $K_r$,
+yet has nearly the Tur\'an number of edges. A $q$-clique in this
+sample determines the classes of almost all outside vertices.
+Testing two of them at once controls internal edges, even though
+the clique was chosen after seeing the sample. Section~\ref{sec:exact}
+then rules out every remaining internal edge in a typical graph.
+Section~\ref{sec:other} refines the change of measure in the opposite
+direction.
+
+\input{restriction}
+\input{overlap}
+\input{cost}
+\input{recovery}
+\input{exact}
+\input{transition}
+\input{references}
+\end{document}

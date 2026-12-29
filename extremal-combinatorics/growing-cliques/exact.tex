@@ -1,0 +1,133 @@
+\section{Exact partitions and relative enumeration}\label{sec:exact}
+
+We prove the multipartite assertion of Theorem~\ref{thm:transition}.
+Fix $K=1000$ and take $B_p$ sufficiently large for
+Proposition~\ref{prop:sample}. In this range $q=O(L)$ and $s/h\to\infty$.
+Indeed either $s\ge L$ or $r>L/\ell$ and $s\ge s_0$.
+We use the optimal-partition, star and matching argument of Balogh
+and Samotij \cite[Sections 6.4--6.7]{BS}. The point requiring a
+different estimate here is the extension of a clique when $q$ is
+nearly $2L/\ell$. We prove a simultaneous extension property and
+use disjoint sets of random edges to test a matching.
+
+Let $\Pi$ be a partition minimizing the number of internal edges,
+breaking ties deterministically and allowing empty parts. By
+Lemma~\ref{lem:recover}, up to probability $o(\Pr_p(E_r))$ under the
+original law, graphs in $E_r$ have at most
+\[
+ t_0=N^2e^{-h/8}
+\]
+internal edges for this partition. From here on, fix a candidate
+partition before generating the graph. For any specified internal
+edge set $F$ the probability that these are exactly the internal
+edges is
+\begin{equation}\label{eq:weight}
+ w_\Pi \lambda^{|F|},\qquad w_\Pi=e^{-A b(\Pi)},\quad\lambda=p/(1-p).
+\end{equation}
+The crossing edges are independent with parameter $p$. Optimality
+will always be imposed by necessary conditions on this experiment.
+
+\subsection{Balance and multiplicity}
+Call a partition balanced if each part has size at least $N/(2q)$.
+Write $w_*=\exp(-A b_*)$. The sum of the factors $\lambda^{|F|}$
+over $|F|\le t_0$ is at most
+$\sum_{i\le t_0}\binom Mi\lambda^i\le\exp(O(t_0 L))$.
+For an unbalanced partition,
+\[
+ b(\Pi)-b_*=\tfrac12\sum_{V\in\Pi}(|V|-N/q)^2-O(q)
+              \ge N^2/(8q^2)-O(q).
+\]
+Since $N\log q+t_0 L=o(N^2/q^2)$, summing even over $q^N$ label
+assignments gives $o(w_*)$ for these graphs. The unbalanced terms
+of $Z_q:=\sum_\Pi w_\Pi$ likewise have sum $o(w_*)$, where $Z_q$
+counts unordered partitions with all parts nonempty.
+
+Fix a balanced partition and condition on $F=\varnothing$.
+With probability $1-o(1)$, uniformly in the partition, any two
+subsets of size $v=\lceil N^{2/3}\rceil$ in different parts have a
+crossing edge between them, and every vertex has at least $pN/(4q)$
+neighbours in each other part. The failure bounds are
+$q^2 4^N(1-p)^{v^2}$ and $Nq\exp(-\Omega(N/q))$ by a union bound
+and Chernoff's inequality. In any other proper colouring with at
+most $q$ colours, each original part has intersection at least
+$N/(2q^2)>v$ with some colour class. These classes are distinct.
+After relabelling, each original part loses at most $qv$ vertices,
+as each off-diagonal intersection has size less than $v$.
+A moved vertex would retain a neighbour in its new class since
+$qv<pN/(4q)$. Thus the partition is unique. The resulting uniqueness
+events for distinct unordered partitions are disjoint, giving
+\begin{equation}\label{eq:unique}
+ \Pr_p(E_r)\ge \Pr_p(\text{unique proper partition into $q$ parts})
+                 \ge (1-o(1)) Z_q .
+\end{equation}
+
+\subsection{Simultaneous extension}
+Set $d=\lceil Ne^{-h/32}\rceil$. In a fixed balanced partition
+consider the following event $\mathcal T$. For every choice of
+$1\le j\le q$ distinct parts and at least $d$ vertices in each,
+there is a transversal $j$-clique among the chosen vertices. We claim
+\begin{equation}\label{eq:cross}
+ \Pr_p(\mathcal T^c)\le\exp(-\Omega(d^2/q^2)).
+\end{equation}
+It suffices to consider sets of size $d$, and $j=1$ is immediate.
+For a uniform transversal of fixed sets the normalized overlap sum
+of Lemma~\ref{lem:janson} is at most
+\[
+ \sum_{i=2}^j\binom ji d^{-i}p^{-M_i}=O(q^2/d^2).
+\]
+Here the candidates are the transversals. Two independent choices
+agree in any $i$ prescribed parts with probability $d^{-i}$.
+The $i=2$ term has the desired order. For bounded $q$ the
+remaining terms are immediate. For $q\to\infty$ use log-convexity of
+$(q/d)^i p^{-M_i}$ on $[3,q]$. At $3$ the bound is $O(q^3/d^3)$,
+and at $q$ its logarithm is at most
+\[
+ q(-s/2+h/32+\log q)=-\omega(L)
+\]
+since $qs/L\to\infty$ by the two cases at the
+start of this section. Summing and taking a union bound over at most
+$2^{N+q}$ choices proves \eqref{eq:cross} since $d^2/q^2\gg N$.
+As $d^2/q^2\gg t_0 L$, failure of $\mathcal T$ contributes $o(w_\Pi)$
+even with the internal choices in \eqref{eq:weight}.
+
+If $\mathcal T$ holds and the partition is optimal in a $K_r$-free
+graph, every internal degree is less than $d$. Otherwise the centre
+of an internal star of degree at least $d$ has at least $d$ neighbours
+in every other part as well, by moving the centre. A transversal
+$q$-clique in its neighbourhood gives a contradiction.
+
+\subsection{The cost of an internal matching}
+Suppose $F\ne\varnothing$. Fix from $F$ a maximum matching of size
+$j\ge1$, and one part containing at least $j/q$ of its edges.
+For each of these edges there must be another part in which its
+ends have fewer than $d$ common neighbours. Otherwise
+$\mathcal T$ with $q-1$ parts extends the edge to a $K_r$.
+For a fixed edge and other part $V$ the number of common neighbours
+has law $\operatorname{Bin}(|V|,p^2)$. Since $d=o(N/q)$,
+the probability of a deficient part is at most $\exp(-\Omega(N/q))$
+after summing over the parts. Different matching edges in the
+chosen part use disjoint crossing edges. We have dropped the event
+$\mathcal T$ after deriving these necessary conditions, so their
+joint probability is at most $\exp(-\Omega(jN/q^2))$.
+
+The $2j$ endpoints cover $F$. Choose them in at most $N^{2j}$ ways
+and list at most $d$ neighbours for each. Including the factor
+$\lambda^{|F|}$, the total weight relative to $w_\Pi$ for these
+lists is at most $\exp(O(jdL))$, since $|F|\le2jd$. As
+$dL=o(N/q^2)$, summation over $j\ge1$ gives $o(1)$.
+Thus every balanced unordered partition contributes at most
+$(1+o(1))w_\Pi$, uniformly. Together with the discarded graphs,
+\[
+ \Pr_p(E_r)\le o(\Pr_p(E_r))+o(w_*)+(1+o(1))Z_q .
+\]
+Combining with \eqref{eq:unique} proves both relative enumeration
+and uniqueness. This argument never multiplies the error by $q!$.
+
+There is also a distributional formulation. Choose $\Pi$ with
+probability $w_\Pi/Z_q$, leave its parts empty of edges and insert
+crossing edges independently with probability $p$. The resulting
+law has density relative to $\pi_p$ equal to the number of proper
+unordered $q$-partitions divided by $Z_q$. On the uniqueness event
+this number is one, and both this law and the conditioned law give
+the event probability $1-o(1)$. Their total variation distance
+therefore tends to zero.
