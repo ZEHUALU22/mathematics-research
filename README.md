@@ -60,7 +60,7 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 When does a typical labelled $K_r$-free graph stop being $(r-1)$-partite? The paper locates the transition within $O(\log\log N)$ of $2\log_2 N-2\sqrt{\log_2 N/\ln 2}$. On the multipartite side, the proper partition is typically unique up to permutation, giving a relative enumeration formula.
 
-2026-12-29 · 16 pages · [PDF](extremal-combinatorics/growing-cliques/cliques.pdf) · [LaTeX](extremal-combinatorics/growing-cliques/cliques.tex) · [Complete source and PDF](extremal-combinatorics/growing-cliques/Submission.zip)
+2026-12-29 · 16 pages · [PDF](extremal-combinatorics/growing-cliques/cliques.pdf) · [LaTeX](extremal-combinatorics/growing-cliques/cliques.tex) · [Complete source and PDF](extremal-combinatorics/growing-cliques/Submission.zip) · [DOI 10.5281/zenodo.25743865](https://doi.org/10.5281/zenodo.25743865)
 
 ### [Interior vertices of the cube and strict majorities in union-closed families](extremal-combinatorics/union-closed-majorities.pdf)
 
