@@ -1,10 +1,14 @@
-# Mathematics research
+# ZeHua Lu — Mathematics Research
 
-**ZeHua Lu** · Independent Researcher · [ORCID](https://orcid.org/0009-0000-2307-5599)
+Independent researcher in mathematics · [Academic homepage](https://zehualu22.github.io/) · [ORCID](https://orcid.org/0009-0000-2307-5599)
+
+I study extremal problems in combinatorics, probability and number theory. My recent work concerns Gaussian partitions, self-avoiding walks and Ramsey numbers.
+
+[All preprints](https://zehualu22.github.io/research.html) · [RSS feed](https://zehualu22.github.io/feed.xml)
 
 The preprints below are grouped by subject. PDF and TeX links open files in this repository. Where available, DOI links lead to the archived version and supplementary materials on Zenodo.
 
-[Gaussian analysis and voting](#gaussian-analysis-and-voting) · [Number theory](#number-theory) · [Extremal combinatorics](#extremal-combinatorics) · [Algebraic geometry](#algebraic-geometry) · [Mathematical physics](#mathematical-physics)
+[Gaussian analysis and voting](#gaussian-analysis-and-voting) · [Probability](#probability) · [Number theory](#number-theory) · [Extremal combinatorics](#extremal-combinatorics) · [Algebraic geometry](#algebraic-geometry) · [Mathematical physics](#mathematical-physics)
 
 [BibTeX citations](references.bib) · [SHA-256 checksums](SHA256SUMS)
 
@@ -22,6 +26,16 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 2026-12-16 · [PDF](gaussian-analysis/reserve_revised.pdf) · [DOI 10.5281/zenodo.25276618](https://doi.org/10.5281/zenodo.25276618)
 
+
+## Probability
+
+### [The ratio limit for self-avoiding walks on the square lattice](https://zehualu22.github.io/papers/self-avoiding-walks.html)
+
+2026-12-21 · [DOI 10.5281/zenodo.25477912](https://doi.org/10.5281/zenodo.25477912)
+
+### [Growth of the renewal function for square-lattice bridges](https://zehualu22.github.io/papers/lattice-bridges.html)
+
+2026-12-21 · [DOI 10.5281/zenodo.25478353](https://doi.org/10.5281/zenodo.25478353)
 
 ## Number theory
 
