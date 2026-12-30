@@ -1,0 +1,2343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=28mm,bottom=29mm,headheight=15pt,headsep=14pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,graphicx}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{sea}{HTML}{00656A}
+\definecolor{muted}{HTML}{415665}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\newcommand{\arttitle}{The Size of Universal Families for Submodular Maximization}
+\hypersetup{pdftitle={\arttitle},pdfsubject={Extremal combinatorics and combinatorial optimization},
+pdfkeywords={Submodular functions, universal families, pairwise independence, graph cuts, matroids}}
+\urlstyle{same}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\bd}{\partial}
+\newcommand{\cstar}{c_0}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1pt plus .25pt}
+\setlength{\jot}{4pt}
+\setlength{\abovedisplayskip}{7.5pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7.5pt plus 3pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\linespread{1.04}
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9500
+\raggedbottom
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@articlepages{%
+  \def\@oddhead{\vbox{\hbox to \textwidth{\footnotesize\color{muted}\scshape Test families for submodular maximization\hfil \normalfont\small\thepage}\vskip4pt{\color{muted}\hrule height .35pt}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.9ex \@plus -.8ex \@minus -.3ex}{1.4ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.3ex \@plus -.7ex \@minus -.3ex}{1ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\pagestyle{articlepages}
+\newtheoremstyle{results}{7pt plus 2pt}{7pt plus 1pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\qedsymbol}{\textcolor{ink}{\ensuremath{\square}}}
+
+\definecolor{warm}{HTML}{9C4C28}
+\definecolor{light}{HTML}{CCD9DD}
+\newcommand{\xarrowpic}[1]{\rule[-.29pt]{#1pt}{.58pt}\hspace{-2pt}\raisebox{-2pt}{\scriptsize$\blacktriangleright$}}
+\newcommand{\yarrowpic}[1]{\hspace*{-2.45pt}\rotatebox{90}{\xarrowpic{#1}}}
+\newcommand{\edgeline}[2]{\rotatebox{#1}{\rule[-.38pt]{#2pt}{.76pt}}}
+\newcommand{\markpoint}{\makebox(0,0){\large$\bullet$}}
+\newcommand{\treefigure}{%
+  \begin{figure}[htbp]
+  \centering\footnotesize
+  \setlength{\unitlength}{1pt}%
+  \begin{picture}(358,98)
+  \put(179,90){\makebox(0,0){$((1-r)p+rq,\,rp)$}}
+  \put(89,46){\color{warm}\edgeline{18.435}{94.868}}
+  \put(179,76){\color{sea}\edgeline{-18.435}{94.868}}
+  \put(125,69){\makebox(0,0){\color{warm}$A^c$}}
+  \put(233,69){\makebox(0,0){\color{sea}$A$}}
+  \put(179,76){\color{ink}\markpoint}
+  \put(59,48){\makebox(0,0){$(p,p)$}}
+  \put(299,48){\makebox(0,0){$(q,0)$}}
+  \multiput(44,16)(180,0){2}{\color{muted}\edgeline{33.690}{54.083}}
+  \multiput(89,46)(180,0){2}{\color{muted}\edgeline{-33.690}{54.083}}
+  \multiput(89,46)(180,0){2}{\color{ink}\markpoint}
+  \multiput(44,16)(90,0){4}{\color{ink}\markpoint}
+  \put(44,4){\makebox(0,0){$(1,1)$}}
+  \put(134,4){\makebox(0,0){$(0,0)$}}
+  \put(224,4){\makebox(0,0){$(1,0)$}}
+  \put(314,4){\makebox(0,0){$(0,0)$}}
+  \end{picture}
+  \par\smallskip
+  \refstepcounter{figure}\label{fig:tree}
+  \begin{minipage}{.95\linewidth}\footnotesize
+  \textbf{Figure \thefigure.}
+  A four-leaf example with $a>b$. Each pair lists the inclusion
+  probabilities on $A$ and $A^c$, in that order. Suppose the two lower
+  splits have biases $p<q$. At the root, success selects the right
+  child on $A$ and the left child on $A^c$. The same bias $r$ is
+  used for both decisions.
+  \end{minipage}
+  \end{figure}}
+\newcommand{\exchangepanel}[1]{%
+  \setlength{\unitlength}{1pt}%
+  \begin{picture}(172,92)
+    \thinlines
+    \put(12,8){\color{muted}\xarrowpic{145}}
+    \put(12,8){\color{muted}\yarrowpic{80}}
+    \put(165,5){$s$}
+    \put(0,82){$t$}
+    \linethickness{.8pt}
+    \put(41,46){\color{warm}\xarrowpic{84}}
+    \put(82,15){\color{sea}\yarrowpic{62}}
+    \ifnum#1=0
+      \put(45,83){\color{ink}\edgeline{-45}{103.24}}
+      \put(108,65){$i$ first}
+      \put(24,21){$j$ first}
+    \else
+      \put(46,10){\color{ink}\edgeline{45}{103.24}}
+      \put(24,65){$i$ first}
+      \put(108,21){$j$ first}
+    \fi
+    \put(82,46){\color{ink}\markpoint}
+  \end{picture}}
+\newcommand{\exchangefigure}{%
+  \begin{figure}[tbp]
+  \centering\footnotesize
+  \begin{tabular}{@{}cc@{}}
+  $i\in S,\ j\notin S$ & $j\in S,\ i\notin S$\\[1pt]
+  \exchangepanel{0}&\exchangepanel{1}
+  \end{tabular}
+  \par\smallskip
+  \refstepcounter{figure}\label{fig:exchange}
+  \begin{minipage}{.95\linewidth}\footnotesize
+  \textbf{Figure \thefigure.}
+  Two ways to observe a tie between $i\in A$ and $j\in A^c$.
+  Moving {\color{sea}up} increases the head start $t$.
+  Moving {\color{warm}right} increases the weight $s$ of test $S$.
+  In the right panel the two moves reverse the order in opposite ways.
+  The gaining element belongs to the set whose score is being increased,
+  so both measured jumps have size $d_{ij}$.
+  \end{minipage}
+  \end{figure}}
+\newcommand{\starfigure}{%
+  \begin{figure}[htbp]
+  \centering\footnotesize
+  \setlength{\unitlength}{1pt}%
+  \begin{picture}(358,83)
+  \linethickness{.8pt}
+  \put(46,35){\color{sea}\edgeline{90}{32}}
+  \put(18,21){\color{sea}\edgeline{26.565}{31.3}}
+  \put(46,35){\color{sea}\edgeline{-26.565}{31.3}}
+  \put(46,35){\color{ink}\markpoint}
+  \put(18,21){\color{ink}\markpoint}
+  \put(74,21){\color{ink}\markpoint}
+  \put(46,67){\color{ink}\markpoint}
+  \put(52,35){$i$}
+  \put(9,14){$j$}
+  \put(79,15){$k$}
+  \put(51,68){$\ell$}
+  \put(78,54){\color{muted}\xarrowpic{30}}
+  \put(133,63){\makebox(208,11){Neighbour bits $(j,k,\ell)$}}
+  \multiput(133,30)(26,0){8}{\color{light}\rule{25pt}{14pt}}
+  \put(133,15){\color{warm}\rule{25pt}{14pt}}
+  \multiput(159,15)(26,0){7}{\color{sea}\rule{25pt}{14pt}}
+  \put(99,16){$i=1$}
+  \put(99,31){$i=0$}
+  \put(133,46){\makebox(25,10){000}}
+  \put(159,46){\makebox(25,10){001}}
+  \put(185,46){\makebox(25,10){010}}
+  \put(211,46){\makebox(25,10){011}}
+  \put(237,46){\makebox(25,10){100}}
+  \put(263,46){\makebox(25,10){101}}
+  \put(289,46){\makebox(25,10){110}}
+  \put(315,46){\makebox(25,10){111}}
+  \put(133,15){\makebox(25,14){\color{white}$-$}}
+  \multiput(159,15)(26,0){7}{\makebox(25,14){\color{white}$+$}}
+  \end{picture}
+  \par
+  \refstepcounter{figure}\label{fig:star}
+  \begin{minipage}{.95\linewidth}\footnotesize
+  \textbf{Figure \thefigure.}
+  The three-edge star in the independent literal model. The seven
+  cells marked $+$ constitute $U_G$. Using the entire row $D_i$
+  adds just the cell marked $-$, of mass $1/16$. Its cost in
+  \eqref{eq:reduction} is $2/16$, leaving $11/40-1/8=3/20$
+  to pay for the three edges.
+  \end{minipage}
+  \end{figure}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The Size of Universal Families\\[3pt]
+for Submodular Maximization\par}
+\end{center}
+\smallskip
+\begin{list}{}{\leftmargin=1.45em\rightmargin=1.45em}
+\item\relax\small
+\textbf{Abstract.}
+A family of subsets of an $n$-element set is universal at level
+$\gamma$ if, for every nonnegative submodular function, some member
+attains at least a $\gamma$ fraction of its maximum. For fixed
+$1/4<\gamma<1$, we prove that the base-two logarithm of the minimum
+family size is $n(1-H_2(\sqrt\gamma))+O(\sqrt{n\log n})$, where
+$H_2$ is binary entropy. Complete directed bipartite graphs give the
+lower bound. The matching construction combines local coverings with
+exact coordinate marginals on a tree of random partitions. We also
+determine the exponential rate for symmetric functions and for targets
+of prescribed size. Below the threshold, a family of size
+$n^{O(1/\varepsilon)}$ attains $1/4-\varepsilon$. We also
+answer two questions about independence. Unbiased pairwise independent
+indicators give a sharp guarantee of order $1/\sqrt{\log n}$ in
+expectation. A sample of $\exp(o(n))$ independent uniform sets has
+simultaneous guarantee at most $9/40+o(1)$ with high probability,
+even after all complements are added.
+\end{list}
+
+\section{Introduction}\label{sec:intro}
+
+In a directed graph with nonnegative arc weights, the value of a cut
+$S$ is the total weight of the arcs from $S$ to its complement.
+Suppose we know the vertex set but have yet to see any arcs. How many
+cuts must we list to ensure that one of them captures half the optimum
+on every graph? We show that complete bipartite graphs with all arcs
+pointing the same way already determine the exponential rate. The
+rate stays the same if the list must work for every nonnegative
+submodular function.
+
+Let $|V|=n\ge2$ and write $S^c=V\setminus S$. A function
+$f:2^V\to\R$ is submodular if
+\[
+ f(S)+f(T)\ge f(S\cap T)+f(S\cup T)\qquad (S,T\subseteq V).
+\]
+Write $\opt(f)=\max_{S\subseteq V} f(S)$. A family
+$\cF\subseteq2^V$ has guarantee $\gamma$ if
+\[
+ \max_{Q\in\cF}f(Q)\ge\gamma\opt(f)
+ \qquad\text{for every nonnegative submodular } f.
+\]
+We call the members of $\cF$ tests and denote the least possible
+size of $\cF$ by $M(n,\gamma)$. Thus the order of the choices matters.
+The family is fixed once and for all, and the best member can depend
+on $f$.
+
+A uniform random subset $R$ satisfies $\E f(R)\ge\opt(f)/4$, by
+Feige, Mirrokni and Vondr\'ak \cite[Theorem 2.1]{FMV}. They also
+showed that for any fixed improvement over $1/4$ a universal family
+must be exponentially large \cite[Proposition 4.4]{FMV}. On the
+other side of the threshold, Chekuri, Ueltzen and Vondr\'ak
+\cite{CUV} asked whether polynomially many tests can guarantee any
+fixed positive fraction. Adamczyk, Ueltzen and Vondr\'ak
+\cite[Theorem 1.1]{AUV} answered this for every fraction below
+$1/4$. Our first result gives the rate above the threshold.
+
+\begin{theorem}[Size of a universal family]\label{thm:rate}
+For every fixed $1/4<\gamma<1$,
+\begin{equation}\label{eq:rate}
+ \log_2 M(n,\gamma)=n\bigl(1-H_2(\sqrt\gamma)\bigr)
+             +O_\gamma(\sqrt{n\log n}).
+\end{equation}
+At the endpoint,
+$\log_2 M(n,1/4)=O(n^{1/3}(\log n)^{2/3})$.
+\end{theorem}
+
+Here $H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$, with $0\log_2 0=0$.
+We use $\ln$ for natural logarithms and omit the base in order
+estimates. The answer to the opening question is
+$2^{(c+o(1))n}$, where $c=1-H_2(1/\sqrt2)=0.12757\ldots$.
+
+\subsection{How the rate arises}
+
+Suppose first that $n$ is even. Split the vertices equally into $A$
+and $A^c$ and put all arcs from $A$ to $A^c$, each of weight one. A test $Q$ containing a fraction $a$ of $A$ and omitting
+a fraction $1-b$ of $A^c$ captures $a(1-b)$ of the arcs. If this
+is at least $\gamma$, then
+\[
+ 1-\frac{|A\triangle Q|}{n}=\frac{a+1-b}{2}\ge\sqrt\gamma .
+\]
+The corresponding Hamming balls must therefore cover the middle
+layer of the cube.
+
+What makes the upper bound less immediate is that a graph can
+put all its weight on a single arc. A good overall agreement with
+$A$ gives no protection at the two ends of that arc. We first
+arrange that each target admits a distribution on the same list,
+with the prescribed agreement probability at \emph{every} vertex.
+This can be done at the cost of a polynomial factor in the size
+of a Hamming covering. The remaining problem is dependence. For
+example, if each end of an arc is correct with probability
+$p\ge1/2$, the probability of getting both right can be as low as $2p-1$.
+
+We build a partition by a sequence of binary splits and use the
+local lists independently in the blocks. Submodularity allows us
+to replace all the choices in one block by a single threshold.
+Working back up the tree, we reduce the resulting law to independent
+trials with two random inclusion probabilities, one on each side of
+$A$. The key estimate is that both variances are $O(1/L)$ with
+$L$ leaves, although the number of possible partitions is only
+$n^{O(L)}$. Balancing the cost of these partitions against the
+variance loss gives \eqref{eq:rate}. The construction also improves
+two support bounds of \cite[Theorems 1.1 and 1.2]{AUV}. For a
+guarantee of $1/4-\eps$ the exponent of $n$ drops from
+$O(\eps^{-2}\log(1/\eps))$ to $O(1/\eps)$. For estimating $\E f(R)$
+from below to relative error $\eps$ it drops from
+$O(\eps^{-4}\log(1/\eps))$ to $O(1/\eps^2)$
+(Theorem~\ref{thm:poly}).
+
+Theorem~\ref{thm:joint} also treats symmetric functions, for which
+$f(S)=f(S^c)$. Here the threshold is $1/2$ and the rate above it is
+\[
+ 1-H_2\left(\frac{1+\sqrt{2\gamma-1}}{2}\right).
+\]
+When the target has prescribed size $s$, the rate is a minimum of
+mutual information over the feasible pairs $(a,b)$
+(Theorem~\ref{thm:density}). If $s\to\infty$ and $s=o(n)$, the
+answer for general functions becomes
+\[
+ (\ln n)\,2^{s R_{0,\gamma}+o(s)},\qquad
+ R_{0,\gamma}=\min_{a(1-b)\ge\gamma}D_2(a\Vert b),
+\]
+where $D_2$ is binary relative entropy in bits. The factor $\ln n$
+is relevant even on the logarithmic scale when $s$ grows slowly.
+To recover it we allow weights on the second side of the bipartite
+graph and change them after each successful test. A single choice
+of the update parameter makes the final weights depend only on the
+multiset of tests used.
+
+Section~\ref{sec:uniform} asks how many tests are needed to reach
+the uniform expectation itself. The exact answer is
+$2^{\lceil n/2\rceil}$. Even a relative error of $\eps$ requires
+$\exp(\Omega(\min\{n,\eps^{-2}\}))$ tests for small $\eps$.
+
+\subsection{Two questions about independence}
+
+There are two ways to bring independence into the choice of tests.
+One can ask how little independence is needed among the indicators
+of a single set. One can also draw a whole list of sets independently
+and ask how well it works after it has been fixed.
+
+\begin{theorem}[Pairwise independence]\label{thm:pair}
+Suppose that in a random set $Q$ each pair of distinct elements has
+a uniform membership pattern. For every nonnegative submodular $f$,
+\begin{equation}\label{eq:pair}
+ \E f(Q)\ge\frac{3}{32\sqrt{2\pi\ln n}}\,\opt(f).
+\end{equation}
+If some maximizer $A$ has $s=\min\{|A|,|A^c|\}\ge1$, the factor
+$\sqrt{\ln n}$ in the denominator can be replaced by
+$2\sqrt{\ln(2s)}$. Both orders are best possible even if one takes
+the largest value on the support of $Q$.
+\end{theorem}
+
+Chekuri, Ueltzen and Vondr\'ak \cite[Theorem 2.12]{CUV} gave the
+example showing sharpness in $n$ and asked in \cite[Section 4]{CUV}
+whether the loss could be larger. Theorem~\ref{thm:pair} answers
+their question. The same order is sharp for every fixed degree of
+independence at least two, by \cite[Theorem B.1]{CUV}.
+
+The proof in Section~\ref{sec:comparison} uses only common
+marginals and a lower bound on the probability of separating each
+pair across the target cut. Give the tests independent positive
+weights and order the elements by the total weight of the tests
+containing them. As we move the target elements to the front, each
+exchange of neighbours has a nonnegative cost. The costs sum to a
+quantity determined by the target alone. We count the exchanges a
+second time by varying one test weight at a time. An exchange then
+contributes once for each test separating the two elements. This
+comparison also yields families of $O(\log n)$ tests achieving
+order $1/\sqrt{\log n}$ and gives an exact criterion for certifying
+a cut value by pair separation (Section~\ref{sec:consequences}).
+
+For the second question, every test has fully independent indicators.
+The difficulty is that once the list is drawn, it must work for
+every objective, including one chosen after the draw.
+
+\begin{theorem}[Independent samples]\label{thm:sample}
+Let $Q_1,\ldots,Q_m$ be independent uniform subsets of $V$, where
+$m\ge1$ and $\ln(m+1)=o(n)$. With probability tending to one there exists a
+nonnegative submodular function $f$ with $f(\varnothing)=f(V)=0$
+and $\opt(f)=1$ such that
+\begin{equation}\label{eq:upper}
+ \max_{1\le j\le m}\max\{f(Q_j),f(Q_j^c)\}
+ \le\frac9{40}+o(1),\qquad
+ \E_R f(R)=\frac12-o(1).
+\end{equation}
+Here $R$ is uniform and independent of the sample, and $f$ is held
+fixed in the expectation.
+\end{theorem}
+
+Adamczyk, Ueltzen and Vondr\'ak \cite[p.~3]{AUV} asked whether
+polynomially many independent uniform sets attain $1/4-\eps$
+for every fixed $\eps>0$. Theorem~\ref{thm:sample} gives a negative
+answer for every $0<\eps<1/40$. Relative to the uniform expectation
+it gives an upper bound of $9/20+o(1)$, improving the obstruction
+of $1/2+o(1)$ in \cite[Theorem 1.3]{AUV}.
+
+The construction in Sections~\ref{sec:centres} and~\ref{sec:finish}
+builds on the distance construction of \cite[Section 4.5]{AUV}.
+Assigning a low cost to two tests forces a bound on the sum of
+the costs of their intersection and union. We lower the cost of the
+intersection and track the further constraints this imposes on unions
+of intersections. Small graphs describe all the sets needed for this
+step. A final modular perturbation produces a maximizer of value one
+while changing the values on the tests by $o(1)$.
+
+\section{The exponential rate}\label{sec:rate}
+
+We begin with two elementary consequences of submodularity. The first
+allows dependence within blocks. If $X$ has prescribed marginals
+$q_i=\Pp(i\in X)$, then
+\begin{equation}\label{eq:threshold}
+ \E f(X)\ \ge\ \int_0^1 f(\{i:q_i\ge t\})\dd t .
+\end{equation}
+Indeed, order the elements by decreasing $q_i$ and write $v_i$ for
+the marginal gain when $i$ is inserted in this order. Diminishing
+returns gives $f(S)\ge f(\varnothing)+\sum_{i\in S}v_i$ for every
+$S$, with equality on every prefix. The two sides of
+\eqref{eq:threshold} now compare to the same linear expression,
+with equality on the right.
+
+The second consequence concerns a product law. We record a form
+that treats the symmetric case as well. For $0\le\xi\le1$ write
+\[
+ G_\xi(a,b)=a(1-b)+\xi(1-a)b,\qquad
+ P_\xi(p)=G_\xi(p,1-p)=p^2+\xi(1-p)^2 .
+\]
+Suppose $f\ge0$ and $f(A^c)\ge\xi f(A)$. If $X$ includes each
+element of $A$ with probability $a$ and each element of $A^c$ with
+probability $b$, independently, then
+\begin{equation}\label{eq:product}
+ \E f(X)\ \ge\ a(1-b)f(A)+(1-a)b f(A^c)
+          \ \ge\ G_\xi(a,b) f(A).
+\end{equation}
+This is the two-set sampling inequality of \cite[Lemma 2.3]{FMV}.
+It follows by applying \eqref{eq:threshold} first on $A$ with the
+other coordinates fixed and then on $A^c$, and dropping the two
+nonnegative endpoint terms.
+
+Write $M_\xi(n,\gamma)$ for the minimum family size when the objective
+is required to satisfy $f(S^c)\ge\xi f(S)$ for all $S$. Thus
+$M_0=M$ and $M_1$ corresponds precisely to symmetric functions.
+We prove the following joint version of the size bounds.
+
+\begin{theorem}\label{thm:joint}
+Fix $0\le\xi\le1$ and $(1+\xi)/4<\gamma<1$. Let $p_*\in(1/2,1)$
+be the unique solution of $P_\xi(p_*)=\gamma$. Then
+\begin{equation}\label{eq:joint}
+ \log_2 M_\xi(n,\gamma)= n(1-H_2(p_*))+O_{\xi,\gamma}(\sqrt{n\log n}).
+\end{equation}
+The lower bound already holds for complete bipartite graphs with
+weight one in one direction and weight $\xi$ in the other.
+\end{theorem}
+
+\subsection{Exact marginals on a block}
+Our local lists will match prescribed probabilities at each
+coordinate exactly. We use a simple observation about a slice of
+a Boolean cube. In the following lemma a product of slices means
+that a fixed number of coordinates is chosen uniformly in each
+of two disjoint parts, independently between parts. Either part
+may be empty.
+
+\begin{lemma}\label{lem:hull}
+Consider at most $2^N$ events on a random binary word of length $N$,
+each having probability at least $P>0$. Suppose that conditional
+on any event the word is uniform on a product of slices, possibly
+after flipping some coordinates. There is a list of
+$(N+1)^{O(1)}/P$ words such that for every event its conditional
+mean lies in the convex hull of the listed words in that event.
+\end{lemma}
+
+\begin{proof}
+Fix an event and write $Z$ for the conditional word minus its mean.
+Coordinate flips only reflect the centred vectors. On the span of
+the centred words, each nonzero eigenvalue of the covariance is at
+least $1/N$. Indeed, on a nonconstant slice choosing $k$ out of $r$,
+the covariance is zero on constants and has eigenvalue
+$k(r-k)/(r(r-1))$ on their orthogonal complement. The two parts are
+independent.
+
+For a unit vector $u$ in this span, $Y=\dotp{u}{Z}$ has mean zero,
+second moment at least $1/N$, and $|Y|\le\sqrt N$. Thus
+$\E Y_+=\E|Y|/2\ge1/(2N^{3/2})$ and
+$\Pp(Y\ge1/(4N^{3/2}))\ge1/(4N^2)$.
+Take a Euclidean net of mesh $1/(8N^2)$ on the unit sphere of
+the span. A volume comparison gives at most $(1+16N^2)^N$ points.
+An independent sample of $C(N+1)^5/P$ words from the original law
+therefore hits all these events and directions with positive
+probability, by a union bound. In dimension zero one occurrence
+of the event suffices. Rounding the sample size up is understood.
+
+Approximating any unit direction by a net point changes the inner
+product by at most $1/(8N^{3/2})$. Thus every direction has positive
+inner product with some retained centred word, unless the span is
+zero. Separation implies the convex hull assertion.
+\end{proof}
+
+\begin{cor}\label{lem:block}
+For $1/2\le p\le1$, a block of $N\ge1$ elements admits a family
+$\mathcal B$ with
+\begin{equation}\label{eq:block}
+ \log_2|\mathcal B|\le N(1-H_2(p))+O(\log(N+1))
+\end{equation}
+such that, for every binary word $x$, a distribution on
+$\mathcal B$ agrees with $x$ with probability exactly $p$ at
+each coordinate.
+\end{cor}
+
+\begin{proof}
+For a uniform binary word and a fixed target $x$ the event of exactly
+$k$ agreements has probability $2^{-N}\binom Nk$. Conditional on
+this event the agreement pattern is uniform on a slice. Apply
+Lemma~\ref{lem:hull} for all targets, first with $k=\lfloor pN\rfloor$
+and then with $k=\lceil pN\rceil$. Mix the two resulting distributions
+to interpolate to $p$. The estimate
+$\log_2\binom Nk=N H_2(k/N)+O(\log(N+1))$ gives \eqref{eq:block},
+since rounding changes the entropy term by $O(\log(N+1))$.
+\end{proof}
+
+\subsection{A random split with small support}\label{sec:colour}
+
+In a binary split we may designate either child as the preferred
+one, separately for each element. We compare the set of elements
+that reach their preferred child with the successes in independent
+trials of a common random bias.
+
+Write $R_p$ for a set with independent membership indicators of mean
+$p$. For a vector $B$ of bits and a fixed $\sigma\in\{-1,1\}^V$, put
+$B^\sigma=\{i:2B_i-1=\sigma_i\}$.
+
+\begin{lemma}\label{lem:split}
+For $0<\delta\le1/2$ there is a law on bit vectors $B$ with support
+of size at most
+\[
+ (n+1)^{O(\delta^{-2}\log(2/\delta))}
+\]
+and a random variable $P$ in $[0,1]$ with $\E P=1/2$ and
+$\operatorname{Var}P\le C\delta$, for an absolute constant $C$.
+For every $\sigma$ and every nonnegative submodular function $h$,
+\begin{equation}\label{eq:split}
+ \E h(B^\sigma)\ \ge\ \E h(R_P)-n^{-10}\opt(h).
+\end{equation}
+Here and below the independent trials on the right are conditional
+on the displayed probabilities. The law of $P$ is the same for
+all $\sigma,h$.
+\end{lemma}
+
+We follow \cite[Section 4.3]{AUV} in rounding a Gaussian vector
+to a grid. Their Taylor estimate incurs an additive error at each
+split. Such errors would accumulate near the leaves of our tree.
+We choose a threshold that removes all frequencies at which the
+rounding error can depend on the position in a grid cell. The only
+remaining loss comes from truncation.
+
+\begin{proof}
+Take $k=\lceil C_0\delta^{-2}\ln(n+1)\rceil$ and unit vectors
+$v_i\in\{-1/\sqrt k,1/\sqrt k\}^k$ with
+$|\dotp{v_i}{v_j}|\le\delta$ whenever $i\ne j$.
+Independent sign vectors work by Hoeffding's inequality
+\cite{Hoeffding} for large enough $C_0$.
+
+\smallskip\noindent
+\emph{Rounding the normal vector.}
+Use the even probability density
+\[
+ K(x)=c\left(\frac{\sin(x/4)}{x/4}\right)^4,
+ \qquad \hat K(t)=\int_{\R}e^{itx}K(x)\dd x ,
+\]
+with the continuous value at zero and the normalizing constant $c$.
+It has finite second moment, and $\hat K$ vanishes outside
+$[-1,1]$. The latter follows by writing the sine quotient as the
+characteristic function of a uniform variable on $[-1/4,1/4]$
+and applying Fourier inversion to the sum of four such variables.
+For $z\in\R$ and $|t|\le1$ we have
+\begin{equation}\label{eq:periodic}
+ \sum_{m\in\mathbb Z}K(m-z)e^{it(m-z)}=\hat K(t).
+\end{equation}
+Indeed the left side is continuous and periodic in $z$, with
+Fourier coefficients $\hat K(t+2\pi j)$, $j\in\mathbb Z$.
+Only the constant coefficient survives.
+
+Put $r=\sqrt\delta$ and draw a standard normal vector $Z$ in $\R^k$.
+Given $Z$, take independent integers $M_j$ with probabilities
+\[
+ \Pp(M_j=m\mid Z)=K(m-Z_j/r).
+\]
+These sum to one by \eqref{eq:periodic} at $t=0$.
+Independently draw $T$ of density $K$ and set
+$B_i=\ind_{\{\dotp{v_i}{rM}\ge rT\}}$ for now.
+
+Let $E_0,\ldots,E_k$ be independent with density $K$. Conditional
+on $Z$, the scalar $\dotp{v_i}{rM-Z}-rT$ has the law of
+\begin{equation}\label{eq:noise}
+ W=r\left(k^{-1/2}\sum_{j=1}^k E_j-E_0\right).
+\end{equation}
+To see this, compare characteristic functions at frequency $u$.
+If $|ru|\le1$, apply \eqref{eq:periodic} in coordinate $j$ at
+$t=ru(v_i)_j$ and use evenness. If $|ru|>1$, the factor from
+$T$ or $E_0$ makes both sides zero. In particular this marginal
+law is symmetric, independent of $Z$ and the same for every $i$.
+We make no assertion of joint independence of the rounding errors.
+
+\smallskip\noindent
+\emph{Comparing the split with independent trials.}
+Given $Z$, the marginal probabilities for $B^\sigma$ are exactly
+those of $\{i:\sigma_i\dotp{v_i}{Z}\ge W\}$ with a single independent
+$W$ as in \eqref{eq:noise}. The latter sets are nested as $W$ varies.
+By \eqref{eq:threshold} we can use them for a lower bound on
+$\E h(B^\sigma)$.
+
+We recall the Gaussian comparison for threshold sets
+\cite[Theorem 2.3]{AUV}. For centred Gaussian coordinates and fixed
+thresholds, increasing the off-diagonal covariances while keeping
+the variances fixed can only decrease the expected value of a
+submodular function of the threshold set. Here is a direct argument.
+Let $\Sigma_s=(1-s)\Sigma_0+s\Sigma_1$ interpolate between two
+positive definite covariance matrices with the same diagonal and
+$\dot\Sigma=\Sigma_1-\Sigma_0$ nonnegative off the diagonal.
+The centred normal density $p_s$ with covariance $\Sigma_s$ satisfies
+\[
+ \partial_s p_s=\sum_{i<j}\dot\Sigma_{ij}\partial_{ij}p_s,
+\]
+as is seen by differentiating its Fourier transform. For fixed
+other coordinates, let $J$ be the set of those exceeding their
+thresholds. Integrating $\partial_{ij}p_s$ against $h$ of the
+threshold set in these two coordinates gives the density at their
+thresholds times
+\[
+ h(J\cup\{i,j\})-h(J\cup\{i\})-h(J\cup\{j\})+h(J)\le0 .
+\]
+The derivative of the expectation is therefore nonpositive. Singular
+matrices with positive diagonal entries follow by adding a small
+multiple of the identity to both matrices and passing to the limit.
+
+Fix $W$. The signed scores have unit variances and off-diagonal
+covariances at most $\delta$. Thus we obtain a lower bound by
+replacing the $i$th score with
+\mbox{$\sqrt\delta\,G+\sqrt{1-\delta}\,G_i$}, where $G,G_i$ are
+independent standard normals. Conditional on $G,W$, this gives
+independent trials with probability
+\[
+ P=\Phi\left(\frac{\sqrt\delta\,G-W}{\sqrt{1-\delta}}\right),
+\]
+where $\Phi$ is the standard normal distribution function.
+Symmetry gives $\E P=1/2$. The Lipschitz constant $1/\sqrt{2\pi}$
+of $\Phi$ gives
+\[
+ \operatorname{Var}P\le
+ \frac{\delta+\E W^2}{2\pi(1-\delta)}\le C\delta,
+ \qquad \E W^2=2\delta\,\E E_0^2.
+\]
+
+\smallskip\noindent
+\emph{Counting the patterns.}
+The polynomial decay of $K$ gives
+$\sup_z\sum_m|m-z|K(m-z)<\infty$. Hence
+$\E(1+|M_j|)\le C_1/r$ for an absolute $C_1$.
+The $M_j$ are independent also before conditioning on $Z$. By
+Markov's inequality,
+\[
+ \Pp\left(\prod_{j=1}^k(1+|M_j|)>(e C_1/r)^k\right)
+ \le e^{-k}\le n^{-10}.
+\]
+On this event replace $B$ by the zero vector.
+This costs at most $n^{-10}\opt(h)$ in \eqref{eq:split}.
+The number of remaining integer vectors is at most
+\[
+ (eC_1/r)^{2k}\left(\sum_{m\in\mathbb Z}(1+|m|)^{-2}\right)^k .
+\]
+For each such vector there are at most $n+1$ possible patterns as
+$T$ varies. This proves the support bound.
+\end{proof}
+
+\subsection{Independent splits on a binary tree}\label{sec:tree}
+
+Fix $L=2^d\le n$. Place a copy of the ground set at the root of
+a complete binary tree with $L$ leaves. At each internal vertex,
+send the elements that reach it to its two children according to
+the bits of a fresh split from Lemma~\ref{lem:split}. Use independent
+splits even at vertices on the same level. The leaves give a
+partition into labelled blocks, some of which may be empty.
+
+To describe the effect of this random partition, fix a target $A$
+and two numbers $a,b\in[0,1]$. Conditional on the partition, draw sets
+independently in different blocks. Within each block we allow any
+law with marginal inclusion probability $a$ on $A$ and $b$ on $A^c$. Let $X$ be the union. Write $R_{x,y}$ for the set
+formed by independent trials with probabilities $x$ on $A$ and
+$y$ on $A^c$.
+
+\begin{lemma}\label{lem:colour}
+The split parameters can be chosen so that there are at most
+$(n+1)^{O(L)}$ possible partitions and, for every $A,a,b$, there
+is a pair $U,D$ of random variables in $[0,1]$ with
+\begin{equation}\label{eq:means}
+ \E U=a,\qquad \E D=b,\qquad
+ \operatorname{Var}U,\operatorname{Var}D\le 1/(2L)
+\end{equation}
+such that for every nonnegative submodular $f$,
+\begin{equation}\label{eq:colour}
+ \E f(X)\ \ge\ \E f(R_{U,D})-L n^{-10}\opt(f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition first on the partition. By \eqref{eq:threshold} we can
+replace the law in each block by a single independent uniform
+threshold $T$. This gives the pair of probabilities
+$(U_0,D_0)=(\ind_{\{T\le a\}},\ind_{\{T\le b\}})$ at a leaf.
+These pairs are independent of the splits and of one another.
+
+Work upwards. Suppose the two children of a vertex have already
+been reduced to pairs of probabilities. Fix their values, and fix
+the splits above this vertex. Each element reaching the vertex has
+two possible inclusion probabilities, one from each child. Orient
+its bit so that success selects the larger. Conditional on the
+split, the inclusion decisions are independent.
+
+The expectation as a function of the success set is submodular.
+Indeed, use an independent uniform threshold at each element to
+realize its inclusion decision. With these thresholds fixed the
+resulting set is a fixed part together with the intersection of the
+success set with another fixed part. This operation commutes with
+intersection and union. Elements outside the vertex can be held
+fixed throughout.
+
+Apply Lemma~\ref{lem:split}. Given its bias $P$, the new trials are
+independent, so the two child probabilities $u,v$ on each side of
+$A$ are replaced by
+\begin{equation}\label{eq:merge}
+ \frac{u+v}{2}+(P-1/2)|u-v|.
+\end{equation}
+The larger probability can come from different children on the two
+sides of $A$ (Figure~\ref{fig:tree}). Both sides use the same bias
+$P$. Its law is independent of the child probabilities, the orientation
+and the set of elements that reached the vertex. We can therefore use
+fresh, independent biases at distinct vertices. This proves
+\eqref{eq:colour} by induction, paying at most $n^{-10}\opt(f)$ per
+internal vertex.
+
+\treefigure
+
+At height $j$ above the leaves use
+$\delta_j=2^{-j/3}/(64\max\{C,1\})$, with $C$ from
+Lemma~\ref{lem:split}. Write $\nu_j$ for the variance of the bias.
+The two inputs $u,v$ to \eqref{eq:merge} on one side are independent
+copies with the same mean and variance $v_{j-1}$. The mean is
+preserved and the new variance is
+\[
+ v_j=\frac{v_{j-1}}2+\nu_j\E(u-v)^2
+     =\frac{1+4\nu_j}{2}\,v_{j-1}.
+\]
+Since $\sum_{j\ge1}4\nu_j<\ln 2$ and $v_0\le1/4$, both variances
+at the root are at most $1/(2L)$. There are $L/2^j$ splits at height
+$j$. The base-$(n+1)$ logarithm of the support size is at most
+\[
+ \sum_{j=1}^d \frac{L}{2^j}\,
+          O\bigl(\delta_j^{-2}\log(2/\delta_j)\bigr)
+    =O\left(L\sum_{j\ge1}(j+1)2^{-j/3}\right)=O(L).
+\]
+Only the few vertices near the root need high accuracy.
+\end{proof}
+
+It follows from \eqref{eq:product} that if $f(A^c)\ge\xi f(A)$, then
+\begin{equation}\label{eq:performance}
+ \E f(X)\ \ge\
+ \left(G_\xi(a,b)-\frac{1+\xi}{2L}\right) f(A)
+       -L n^{-10}\opt(f).
+\end{equation}
+Indeed $\E G_\xi(U,D)=G_\xi(a,b)-(1+\xi)\operatorname{Cov}(U,D)$,
+and Cauchy--Schwarz bounds the covariance by $1/(2L)$.
+
+\subsection{Polynomial families below the threshold}
+
+Taking each block in full or leaving it empty, with equal probabilities,
+already gives two useful guarantees.
+
+\begin{theorem}\label{thm:poly}
+For $0<\eps<1$ there are distributions on subsets of $V$ with the
+following properties, simultaneously for all nonnegative submodular
+functions $f$. In each case write $Q$ for the random set and $R$
+for a uniform subset of $V$.
+\begin{enumerate}
+\item[\rm (i)] On a support of size $n^{O(1/\eps)}$ one can achieve
+$\E f(Q)\ge ((1+\xi)/4-\eps)\opt(f)$ whenever
+$f(S^c)\ge\xi f(S)$ for all $S$.
+\item[\rm (ii)] On a support of size $n^{O(1/\eps^2)}$ one can achieve
+\[
+ (1-\eps)\E f(R)\le\E f(Q)\le\E f(R).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The support size for $L$ leaves is at most $(n+1)^{O(L)}2^L$.
+For (i) use \eqref{eq:performance} with $a=b=1/2$ and $A$ a
+maximizer. The loss is at most $2/L$ times the maximum.
+
+For (ii), the two coordinates at a leaf are identical, so the root
+has $U=D$. Write $F(t)=\E f(R_t)$. This function is concave, since
+its second derivative is a sum of expected mixed second differences
+of $f$, all nonpositive. Interpolation between $1/2$ and either
+endpoint gives
+\[
+ F(t)\ge (1-2|t-1/2|)F(1/2).
+\]
+By \eqref{eq:means}, \eqref{eq:colour} and $\opt(f)\le4F(1/2)$,
+the relative loss is at most $\sqrt{2/L}+4Ln^{-10}$ when $F(1/2)>0$.
+The upper bound follows for every fixed partition by applying
+\eqref{eq:threshold} in one block at a time to independent fair bits.
+
+Round $2/\eps$ in (i) and $16/\eps^2$ in (ii) up to a power of
+two $L$. If $L>n$, the uniform law itself suffices.
+\end{proof}
+
+\subsection{Assembling the blocks}
+
+\begin{proof}[Proof of Theorems~\ref{thm:rate} and~\ref{thm:joint}]
+For each partition in Lemma~\ref{lem:colour}, take the product of
+the lists in Corollary~\ref{lem:block} over the nonempty blocks.
+A member of the product is the union of one local set from each
+block. Take the union of these families over all partitions. By
+\eqref{eq:block} and the support bound in Lemma~\ref{lem:colour},
+the logarithm to base two of the size is at most
+\begin{equation}\label{eq:cost}
+ n(1-H_2(p))+O(L\log(n+1)).
+\end{equation}
+For a maximizer $A$ we can sample from these lists with inclusion
+probabilities $p,1-p$ on its two sides. By \eqref{eq:performance}
+the best test attains at least $P_\xi(p)-2/L$ times the optimum.
+
+Take $p=p_*+C_{\xi,\gamma}/L$. Since $P_\xi'(p_*)>0$, we have the
+required guarantee for a suitable constant and all large $L$.
+Then $H_2(p)=H_2(p_*)+O_{\xi,\gamma}(1/L)$. Choosing a power of
+two $L=\Theta(\sqrt{n/\log n})$ gives the claimed upper bound.
+At $\xi=0,\gamma=1/4$, use $p=1/2+2/L$ and
+$L=\Theta((n/\log n)^{1/3})$. Here $1-H_2(p)=O(1/L^2)$.
+
+For the lower bound, allow reverse arcs in the bipartite example of
+\cite[Proposition 4.4]{FMV}. For a nontrivial $A$ set
+\begin{equation}\label{eq:biclique}
+ h_A(S)=G_\xi\left(\frac{|S\cap A|}{|A|},
+                   \frac{|S\cap A^c|}{|A^c|}\right).
+\end{equation}
+This is the cut weight divided by $|A||A^c|$ when the arcs out of
+$A$ have weight one and the reverse arcs have weight $\xi$. It is
+submodular, has maximum one at $A$, and satisfies $h_A(S^c)\ge\xi h_A(S)$.
+Write $a,b$ for the two arguments in \eqref{eq:biclique} and put
+$q=(a+1-b)/2$. The arithmetic--geometric mean inequality gives
+\[
+ h_A(S)\le P_\xi(q)\le P_\xi(\max\{q,1-q\}).
+\]
+For $|A|=\lfloor n/2\rfloor$, the number of agreements with $S$ is
+$nq+(|A|-n/2)(a+b-1)$, within $1/2$ of $nq$. Thus $h_A(S)\ge\gamma$
+puts $A$ within Hamming distance $n(1-p_*)+1/2$ of $S$ or $S^c$.
+Independently copy each bit of a centre with probability $p_*$
+and flip it otherwise. Each word in the ball has probability at
+least $2^{-nH_2(p_*)}\sqrt{(1-p_*)/p_*}$. The two balls for one
+test therefore cover at most $2^{1+nH_2(p_*)}\sqrt{p_* /(1-p_*)}$
+of the $\binom n{\lfloor n/2\rfloor}$ targets. Taking logarithms
+gives the lower bound with error $O_{\xi,\gamma}(\log n)$.
+\end{proof}
+
+The same estimates apply when the guarantee approaches the threshold.
+For $\eps\downarrow0$ with $\eps(n/\log n)^{1/3}\to\infty$,
+\begin{equation}\label{eq:window}
+ \log_2 M(n,1/4+\eps)=\left(\frac{2}{\ln2}+o(1)\right)n\eps^2 .
+\end{equation}
+Indeed use the endpoint choice of $L$ with
+$p=\sqrt{1/4+\eps}+2/L$ in \eqref{eq:performance}. We have
+$p-1/2=\eps+o(\eps)$, the overhead in \eqref{eq:cost} is
+$o(n\eps^2)$, and $1-H_2(1/2+x)\sim 2x^2/\ln2$.
+
+For symmetric functions $P_1(1/2+x)=1/2+2x^2$. Using
+$p=1/2+\sqrt{(\eps+2/L)/2}$ with $L=\Theta(\sqrt{n/\log n})$
+gives
+\[
+ \log_2 M_1(n,1/2+\eps)=\frac{1+o(1)}{\ln2}\,n\eps
+ \qquad\bigl(\eps\downarrow0,\ \eps\sqrt{n/\log n}\to\infty\bigr).
+\]
+At $\eps=0$ the upper bound is $O(\sqrt{n\log n})$.
+
+\section{A specified target size}\label{sec:density}
+
+Let $M_\xi(n,s,\gamma)$ be the minimum size of a family satisfying
+$\max_{Q\in\cF} f(Q)\ge\gamma f(A)$ for every $s$-set $A$ and
+every nonnegative submodular $f$ with $f(S^c)\ge\xi f(S)$ for all
+$S$. The bounds are unchanged if $A$ must maximize $f$, as it does
+in every lower-bound example.
+
+Throughout this section $\xi$ and $\gamma$ are fixed as in
+Theorem~\ref{thm:joint}. Write
+\[
+ K=\{(a,b)\in[0,1]^2:a\ge b,\ G_\xi(a,b)\ge\gamma\}.
+\]
+We may restrict to $a\ge b$ in the rate formulas. If $a<b$,
+complementing the test increases or preserves $G_\xi$ and leaves
+the information quantities below unchanged. The set $K$ is convex.
+Indeed it is described by
+\begin{equation}\label{eq:feasible}
+ \gamma\le a\le1,\qquad
+ 0\le b\le B(a)=\frac{a-\gamma}{(1+\xi)a-\xi}.
+\end{equation}
+To see this, for $a\le\xi/(1+\xi)$ the maximum over $b\le a$ occurs
+at $b=a$ and is at most $(1+\xi)/4$. Otherwise $G_\xi$ is decreasing
+in $b$. Solving the inequality gives \eqref{eq:feasible}, with
+$B(a)<a$. The denominator is positive and $B$ is increasing and
+concave since $(1+\xi)\gamma>\xi$.
+
+For $0<\theta<1$ put
+\begin{align}
+ J_\theta(a,b)&=H_2(\theta a+(1-\theta)b)
+            -\theta H_2(a)-(1-\theta)H_2(b),\notag\\
+ I_\theta&=\min_{(a,b)\in K} J_\theta(a,b).
+ \label{eq:ratefunction}
+\end{align}
+Here $J_\theta$ is the mutual information in bits between the target
+bit and the test bit at a uniform coordinate, when the target has
+density $\theta$ and the two inclusion rates are $a,b$.
+
+Complementing the target and the test gives the identities
+$M_\xi(n,s,\gamma)=M_\xi(n,n-s,\gamma)$ and $I_\theta=I_{1-\theta}$.
+For the first, replace $f(S)$ by $f(S^c)$. For the second, replace
+$(a,b)$ by $(1-b,1-a)$. Thus we need only consider $s\le n/2$.
+
+\begin{theorem}\label{thm:density}
+There are positive constants $c,C$ depending only on $\xi,\gamma$
+such that, for every $1\le s\le n/2$,
+\begin{equation}\label{eq:density}
+ c(\sqrt{s}+\ln n)\,2^{n I_{s/n}}
+ \ \le\ M_\xi(n,s,\gamma)\
+ \le\ (\ln n)\,2^{n I_{s/n}+C\sqrt{s\ln(s+1)}}.
+\end{equation}
+\end{theorem}
+
+For a balanced target we recover $I_{1/2}=1-H_2(p_*)$.
+Indeed, let $X,Y$ be the target and test bits. Given $Y$,
+specifying $X$ is equivalent to specifying whether the bits agree.
+The conditional entropy of $X$ given $Y$ is therefore at most
+$H_2((a+1-b)/2)$ by concavity. On $K$ the agreement probability
+is at least $p_*$, as in the proof of Theorem~\ref{thm:joint}.
+Equality is attained at $(p_*,1-p_*)$.
+
+The exponent also has a simple form in the sparse limit. Write
+\begin{align*}
+ D_2(a\Vert b)&=a\log_2(a/b)+(1-a)\log_2((1-a)/(1-b)),\\
+ R_{\xi,\gamma}&=\min_{(a,b)\in K}D_2(a\Vert b)
+\end{align*}
+with the usual limiting conventions. We will show that
+$I_\theta=\theta R_{\xi,\gamma}+O_{\xi,\gamma}(\theta^2)$ as
+$\theta\downarrow0$. Thus Theorem~\ref{thm:density} implies the
+following result.
+
+\begin{cor}\label{thm:sparse}
+If $s\to\infty$ and $s=o(n)$, then
+\begin{equation}\label{eq:sparse}
+ M_\xi(n,s,\gamma)=(\ln n)\,2^{s R_{\xi,\gamma}+o(s)}.
+\end{equation}
+This holds even when $s$ grows more slowly than $\ln\ln n$.
+\end{cor}
+
+For fixed $s$ a family must distinguish every pair of vertices, as
+one sees by taking a single edge as the objective and an $s$-set
+separating its ends. This costs at least $\log_2 n$ tests. The
+issue in \eqref{eq:sparse} is to show that the cost of distinguishing
+vertices multiplies the cost of finding a sparse target. A count
+of unweighted bipartite cuts alone will miss this factor.
+
+\subsection{The optimizing inclusion probabilities}
+
+We collect the facts needed for estimates uniform in the target size.
+In this section constants may depend on $\xi,\gamma$. Put
+$p=\theta a+(1-\theta)b$. Direct expansion gives
+\begin{align}
+ J_\theta(a,b)
+ &=\theta D_2(a\Vert p)+(1-\theta)D_2(b\Vert p)\notag\\
+ &=\theta D_2(a\Vert b)-D_2(p\Vert b)
+ \qquad (0<b<1).
+ \label{eq:info}
+\end{align}
+For $0\le\theta\le1/2$ define $F_\theta=J_\theta/\theta$ if
+$\theta>0$ and $F_0(a,b)=D_2(a\Vert b)$.
+
+\begin{lemma}\label{lem:interior}
+There exist constants $\rho,\kappa>0$ such that for every
+$0\le\theta\le1/2$ and $(a,b)\in K$,
+\[
+ b\le\rho\ \text{ or }\ a\ge1-\rho
+ \quad\Longrightarrow\quad
+ F_\theta(a,b)\ge\min_K F_\theta+\kappa .
+\]
+Moreover $I_\theta=\theta R_{\xi,\gamma}+O(\theta^2)$.
+\end{lemma}
+
+\begin{proof}
+At fixed $a$, $F_\theta$ decreases with $b<a$. Thus we minimize on
+$b=B(a)$ in \eqref{eq:feasible}. For $\theta>0$ the derivative along
+this curve tends to $-\infty$ at $a=\gamma$ and $+\infty$ at $a=1$.
+Indeed $p$ stays in $(0,1)$ at both endpoints, $B'(\gamma)>0$ and
+$B'(1)$ is finite. For $\theta=0$ the left endpoint has infinite
+cost and the derivative still tends to $+\infty$ on the right.
+Consequently every minimum lies in $0<b<a<1$.
+
+The functions are jointly lower semicontinuous in $\theta,a,b$,
+including at $\theta=0$, by the first line of \eqref{eq:info}
+and nonnegativity of relative entropy. At each fixed interior pair
+there is continuity in $\theta$ by the second line. If the asserted
+gap failed, a sequence of near minimizers could converge, along
+a subsequence, to a boundary point with $b=0$ or $a=1$. Passing
+to the limit and comparing with each fixed interior pair would
+make this point a minimizer, a contradiction. Finally on the
+remaining compact region $D_2(p\Vert b)=O(\theta^2)$ by Taylor's
+theorem. Apply \eqref{eq:info} at the minimizers for $\theta$ and
+for zero.
+\end{proof}
+
+\subsection{Counting the unweighted cuts}
+
+Put $\theta=s/n$. Choose $A$ uniformly among the $s$-sets and fix
+a test $S$ of size $k$. If $x=|S\cap A|$, $y=k-x$, $a=x/s$ and
+$b=y/(n-s)$, then by counting pairs in the two possible orders,
+\begin{equation}\label{eq:type}
+ \Pp(|S\cap A|=x)=
+ \frac{\binom{s}{x}\binom{n-s}{y}}{\binom n{k}} .
+\end{equation}
+If $h_A(S)\ge\gamma$ in \eqref{eq:biclique}, the rates for $S$ or
+for $S^c$ lie in $K$. We bound the probability for $S$.
+
+At a feasible $x$ the ratio of the next probability to the current
+one is at most
+\[
+ \frac{(s-x)y}{(x+1)(n-s-y+1)}
+ \le\frac{(1-a)b}{a(1-b)}\le1-c_1
+\]
+for some $c_1>0$, since $\min_K(a-b)>0$. The ratio only decreases
+with $x$, so it suffices to bound the mass of the first feasible
+value. By Stirling's formula, uniformly for $0\le j\le N$,
+\[
+ \binom Nj\asymp \frac{2^{N H_2(j/N)}}{\sqrt{1+\min\{j,N-j\}}}.
+\]
+Thus \eqref{eq:type} is bounded by a constant times
+\[
+ 2^{-nJ_\theta(a,b)}
+ \left(\frac{1+\min\{k,n-k\}}
+ {(1+\min\{x,s-x\})(1+\min\{y,n-s-y\})}\right)^{1/2}.
+\]
+For $b\ge\rho$ and $a\le1-\rho$ the square root is $O(1/\sqrt s)$.
+Elsewhere it is at most $\sqrt{s+1}$, since
+$\min\{k,n-k\}\le s+\min\{y,n-s-y\}$. In that case
+Lemma~\ref{lem:interior} supplies the extra factor $2^{-\kappa s}$.
+Summing the geometric tail and allowing $S^c$ proves
+\[
+ \Pp(h_A(S)\ge\gamma)\le C_2\,2^{-n I_\theta}/\sqrt s.
+\]
+A union bound gives $M_\xi(n,s,\gamma)\ge c_2\sqrt s\,2^{nI_\theta}$.
+
+\subsection{The logarithmic factor}
+
+When $n\le s^3$, the preceding bound covers the term $\ln n$ in
+\eqref{eq:density}. Suppose now that $n>s^3$. We use complete
+bipartite graphs with varying weights on the second side. Each
+successful test gives a way to shift a probability measure towards
+the target. The essential feature is that the shifts commute.
+
+\begin{lemma}\label{lem:tilt}
+There exists $\lambda>0$, depending only on $\xi,\gamma$, such that
+\[
+ \lambda a-\log_2(1-b+b\,2^\lambda)\ge R_{\xi,\gamma}
+ \qquad\text{for all }(a,b)\in K.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a minimizer $(a_0,b_0)$ of $D_2$ on $K$.
+Lemma~\ref{lem:interior} gives $0<b_0<a_0<1$.
+Take $\lambda=\log_2(a_0(1-b_0)/(b_0(1-a_0)))$. The function on
+the left is convex in $(a,b)$ and has the same value and gradient
+as $D_2$ at $(a_0,b_0)$, by direct differentiation. Since $K$ is
+convex, this gradient has nonnegative inner product with every
+feasible displacement. The common tangent plane proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the lower bound in Theorem~\ref{thm:density}]
+Take an admissible family of $m$ tests and adjoin all complements
+to obtain a family $\cF$ of size at most $2m$. Fix an $s$-set $A$
+and start with the uniform probability measure $\pi$ on $V$. At
+each step consider the weighted bipartite cut
+\[
+ h_{A,\pi}(S)=G_\xi\left(\frac{|S\cap A|}{s},
+                          \frac{\pi(S\cap A^c)}{\pi(A^c)}\right).
+\]
+It has maximum one at $A$ and satisfies the complement condition,
+as in \eqref{eq:biclique}. Thus some $Q\in\cF$ has
+$(a,b)\in K$, where $a=|Q\cap A|/s$ and $b=\pi(Q\mid A^c)$.
+Here we use the option of complementing $Q$ if $a<b$.
+Replace $\pi$ by
+\begin{equation}\label{eq:update}
+ \pi'(i)=\frac{2^{\lambda\ind_{\{i\in Q\}}}\pi(i)}
+                  {1-\pi(Q)+2^\lambda\pi(Q)} .
+\end{equation}
+For the first $t=\lfloor\log_2(n/s)/(2\lambda)\rfloor$ steps
+we have $\pi(A)\le 2^{\lambda t}s/n\le\sqrt{s/n}$. Since
+$|\pi(Q)-b|\le\pi(A)$, Lemma~\ref{lem:tilt} and the bounded
+derivative of the logarithm in that lemma give
+\[
+ \frac1s\sum_{i\in A}\log_2\frac{\pi'(i)}{\pi(i)}
+ \ge R_{\xi,\gamma}-O_{\xi,\gamma}(\sqrt{s/n}).
+\]
+The final measure $\pi_t$ therefore satisfies
+\begin{equation}\label{eq:likelihood}
+ \prod_{i\in A} n\pi_t(i)
+ \ \ge\ 2^{st(R_{\xi,\gamma}-O_{\xi,\gamma}(\sqrt{s/n}))}.
+\end{equation}
+
+For a fixed measure $\pi_t$, the average of the product on the left
+over uniform $s$-sets is at most one. This is the elementary symmetric
+mean inequality. It also follows by averaging two coordinates at a
+time, which can only increase the symmetric sum.
+
+How many final measures are possible as $A$ varies? The successive
+normalizations in \eqref{eq:update} cancel. The final weights are
+proportional to $2^{\lambda m_i}$, where $m_i$ counts chosen tests
+containing $i$. Only the multiset of chosen tests matters. Applying
+Markov's inequality to \eqref{eq:likelihood} and covering all targets
+gives
+\[
+ 2^{st(R_{\xi,\gamma}-O_{\xi,\gamma}(\sqrt{s/n}))}
+ \le \binom{2m+t-1}{t}
+ \le \left(\frac{e(2m+t)}{t}\right)^t .
+\]
+Here $s\sqrt{s/n}\le1$ and $t\ge c_3\ln n$ for all large $n$.
+Taking $t$th roots and using $R_{\xi,\gamma}>0$ gives
+$m\ge c_4(\ln n)2^{sR_{\xi,\gamma}}$ for large $s$. For bounded
+$s$ the pair distinction bound suffices after reducing $c_4$.
+Since \eqref{eq:info} gives $nI_\theta\le sR_{\xi,\gamma}$, this
+proves the lower bound.
+\end{proof}
+
+\subsection{Local lists at a prescribed size}
+
+We first construct a family on $N$ elements for targets of size
+$t$, $1\le t<N$. Fix $(a,b)$ equal to any minimizer in
+Lemma~\ref{lem:interior}, and a sufficiently large power of two
+$L\le N$. Move $(a,b)$ a fraction $C_5/L$ of the way towards $(1,0)$,
+obtaining $(a',b')$ with $G_\xi(a',b')\ge\gamma+4/L$. Indeed on $K$
+we have $a\ge\gamma>\xi/(1+\xi)$ and
+$b\le1-\gamma<1/(1+\xi)$. The directional derivative towards
+$(1,0)$ is uniformly positive at the minimizers by
+Lemma~\ref{lem:interior}.
+
+For each partition in Lemma~\ref{lem:colour}, include a product
+family for each choice of local target sizes $t_j$ summing to $t$.
+Write $N_j$ for the block sizes and ignore empty blocks. In a block
+of size $m$ and target size $u$, let $k_1,k_0$ be roundings of
+$a'u,b'(m-u)$, respectively. A uniform word of weight $k_1+k_0$
+takes exactly $k_1$ target and $k_0$ other elements with probability
+\[
+ \frac{\binom{u}{k_1}\binom{m-u}{k_0}}{\binom{m}{k_1+k_0}}
+    =2^{-m J_{u/m}(a',b')+O(\log(m+1))}.
+\]
+Here $J_0=J_1=0$ by continuity. Rounding costs $O(\log(m+1))$
+in the exponent as in Corollary~\ref{lem:block}. Conditional on the
+counts, the word is uniform on a product of two slices. Apply
+Lemma~\ref{lem:hull} for each of the at most four rounding choices
+and interpolate between them. The resulting local list realizes the
+two inclusion probabilities $a',b'$ exactly for every local target.
+
+We need a guarantee relative to $f(A)$ even when $A$ is far from
+optimal. Include all singletons and $\varnothing$ as well. If
+$\opt(f)>N f(A)$, one of these tests exceeds $f(A)$, since
+$f(S)\le\sum_{i\in S}f(\{i\})$ for every nonempty $S$ by
+submodularity and $f(\varnothing)\ge0$. Otherwise the last error
+in \eqref{eq:performance} is at most $L N^{-9}f(A)$.
+In either case we obtain at least $(\gamma+1/L)f(A)$ for large $L$.
+To count tests, use
+concavity in the target density to get
+\[
+ \sum_j N_j J_{t_j/N_j}(a',b')\le N J_{t/N}(a',b').
+\]
+There are at most $(N+1)^L$ size vectors. On the compact region
+containing the original and perturbed rates the first partial
+derivatives of $J_\theta$ are $O(\theta)$ uniformly for
+$0\le\theta\le1$. Indeed they are
+$\theta(H_2'(p)-H_2'(a))$ and $(1-\theta)(H_2'(p)-H_2'(b))$,
+with $p=\theta a+(1-\theta)b$.
+The base-two logarithm of the family size is therefore at most
+\begin{equation}\label{eq:localcost}
+ N J_{t/N}(a,b)+O\left(t/L+L\log(N+1)\right).
+\end{equation}
+
+\begin{proof}[Completion of the upper bound in Theorem~\ref{thm:density}]
+For large $s$ choose $L=\Theta(\sqrt{s/\ln(s+1)})$ a power of two.
+If $n\le s^3$, use \eqref{eq:localcost} with $N=n$, $t=s$ and a
+minimizer of $J_{s/n}$. This gives the required upper bound.
+
+If $n>s^3$, put $N=s^3$. There is a list of $O(N\log(n+1))$ maps
+$\psi:V\to[N]$ on which every pair of distinct vertices collides
+with frequency at most $2/N$. To see this, take independent uniform
+maps. For a fixed pair the collision count $Z$ in $m$ maps satisfies
+$\E 2^Z=(1+1/N)^m$, so the probability of more than $2m/N$
+collisions is at most $\exp(-(2\ln2-1)m/N)$. Take
+$m=\lceil C_6 N\ln(n+1)\rceil$ for a sufficiently large constant
+$C_6$ and sum over pairs.
+For each $s$-set $A$, the set $\psi^{-1}(\psi(A))$ contains $A$,
+and any other element is included with probability at most $2s/N$
+under a uniform map from the list. By \eqref{eq:threshold} some
+map satisfies
+\[
+ f(\psi^{-1}(\psi(A)))\ge(1-2s/N)f(A).
+\]
+
+On $[N]$ take the union of the families in \eqref{eq:localcost} for
+$1\le t\le s$, always using the minimizer $(a_0,b_0)$ from
+Lemma~\ref{lem:tilt}. Pull the family back by every map on the list.
+The function $g(T)=f(\psi^{-1}(T))$ is submodular and satisfies
+$g(T^c)\ge\xi g(T)$. Apply the guarantee at $\psi(A)$ for the map
+just found. We obtain at least $(\gamma+1/L)(1-2s/N)f(A)$,
+which suffices for large $s$. By \eqref{eq:info} and
+Lemma~\ref{lem:interior},
+\[
+ N J_{t/N}(a_0,b_0)\le sR_{\xi,\gamma}
+           =n I_{s/n}+O(s^2/n).
+\]
+The base-two logarithm of the number of maps and size choices is
+at most $\log_2\ln n+O(\log(s+1))$. Inserting these estimates in
+\eqref{eq:localcost} proves the bound. For bounded $s$, use the
+same map argument with $N=\lceil4s/(1-\gamma)\rceil$ and take all
+subsets of $[N]$. This uses $O_{\xi,\gamma}(\ln n)$ tests for the
+bounded range in question.
+\end{proof}
+
+\section{Capturing the uniform expectation}\label{sec:uniform}
+
+The size question changes if the benchmark is the uniform expectation
+itself. Let $U(n,\eps)$ be the smallest size of a family $\cF$ for
+which
+\[
+ \max_{Q\in\cF} f(Q)\ge (1-\eps)\E f(R)
+\]
+for every nonnegative submodular $f$, with $R$ uniform on $2^V$.
+Theorem~\ref{thm:poly}(ii) supplies the same lower guarantee for
+a weighted average on a single family. Here we give lower bounds
+even when one can choose the best member separately for each $f$.
+
+\begin{theorem}\label{thm:uniform}
+For $n\ge2$ one has
+\begin{equation}\label{eq:uniform}
+ U(n,0)=2^{\lceil n/2\rceil}.
+\end{equation}
+For $0<\eps<1/4$ there are absolute constants $c,C>0$ such that
+\begin{equation}\label{eq:uniformrange}
+ c\min\{n,\eps^{-2}\}
+ \ \le\ \ln U(n,\eps)\
+ \le\ C\min\{n,\eps^{-2}\ln(n+1)\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of \eqref{eq:uniform}]
+Pair up the elements of $V$. Choose one element from each pair
+uniformly and independently, and use a fair coin on the remaining
+element if $n$ is odd. In a pair $\{i,j\}$, conditional on the set
+$S$ outside it, the change in expectation from two independent fair
+coins to this choice is
+\[
+ \frac{f(S\cup\{i\})+f(S\cup\{j\})-f(S)-f(S\cup\{i,j\})}{4}\ge0.
+\]
+Change one pair at a time to obtain the upper bound.
+
+For the lower bound, let $\cF$ have $m$ members. For each $Q\in\cF$
+use the event $E_Q=\{S:Q\subseteq S\}$ if $|Q|\ge n/2$ and the
+event $E_Q=\{S:S\subseteq Q\}$ otherwise. Both types of indicator
+are supermodular, as is seen by taking intersections and unions.
+Each event contains $Q$ and has uniform probability at most
+$2^{-\lceil n/2\rceil}$. The nonnegative submodular function
+\[
+ f(S)=m-\sum_{Q\in\cF}\ind_{E_Q}(S)
+\]
+is at most $m-1$ on the family. Its uniform expectation exceeds
+$m-1$ if $m<2^{\lceil n/2\rceil}$.
+\end{proof}
+
+The preceding witness gives only a small relative gap. To obtain
+\eqref{eq:uniformrange} we penalize agreement with the tests by a
+smooth maximum of linear functions. Its mixed derivatives can have
+either sign. A convex function of the size of the set corrects their
+signs. The cost of this correction is reduced by making it curved
+only near the middle layer.
+
+\begin{prop}\label{prop:smooth}
+Let $\cF$ consist of $m\ge1$ tests and put $\ell=\ln(4m)$. If
+$\ell\le n/40$, there is a symmetric nonnegative submodular function
+$f$, vanishing at the endpoints and with positive uniform expectation,
+such that
+\begin{equation}\label{eq:smooth}
+ \max_{Q\in\cF} f(Q)\ \le\
+ \left(1-\frac1{32\sqrt\ell}\right)\E f(R).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Represent $S$ by the sign vector $x=2\ind_S-\ind$ and put
+$q_Q=2\ind_Q-\ind$. For $x\in[-1,1]^n$ define
+\[
+ L(x)=\frac1{4\ell}\ln\left(
+ \frac1m\sum_{Q\in\cF}\cosh\left(\frac{4\ell}{n}\dotp{x}{q_Q}\right)
+ \right),\qquad
+ t=\frac{\sqrt\ell}{n}\sum_i x_i .
+\]
+Then $0\le L\le1$ and $L(q_Q)\ge1-\ln(2m)/(4\ell)\ge3/4$.
+For a uniform sign vector $X$, Jensen's inequality and
+$\cosh u\le e^{u^2/2}$ give
+\begin{equation}\label{eq:cosh}
+ \E L(X)\le\frac{n}{4\ell}\ln\cosh(4\ell/n)\le2\ell/n .
+\end{equation}
+Also $|\partial_i L|\le1/n$ and $|\partial_{ij} L|\le4\ell/n^2$.
+Indeed the first derivative is the mean of the $i$th sign divided
+by $n$ under the exponential weights on the $2m$ vectors $\pm q_Q$.
+The second derivative is the covariance of two signs times
+$4\ell/n^2$.
+
+Use the functions
+\[
+ \phi(t)=
+ \begin{cases}t^2/2&(|t|\le1),\\ |t|-1/2&(|t|\ge1),\end{cases}
+ \qquad \psi(t)=(1-t^2)_+^2,
+ \qquad H(x)=16\phi(t)+\psi(t)L(x).
+\]
+For $|t|<1$ we have $|\psi'|\le2$, $|\psi''|\le8$. Thus for
+$i\ne j$,
+\[
+ \partial_{ij}H\ \ge\
+ \frac{16\ell-8\ell-4\sqrt\ell-4\ell}{n^2}\ge0 .
+\]
+For $|t|>1$ the mixed derivatives are zero. The first derivatives
+are continuous across the two interfaces. Integrating along
+coordinate segments therefore shows that $H$ is supermodular on the
+sign vectors.
+
+Set $f(S)=16\phi(\sqrt\ell)-H(2\ind_S-\ind)$. This function is
+symmetric and submodular. It vanishes at the endpoints and is
+nonnegative, since for $|t|\le1$,
+$H(x)\le8t^2+(1-t^2)^2\le8$, and outside this interval
+$H(x)=16\phi(t)\le16\phi(\sqrt\ell)$.
+On every test, $H\ge3/4$, using $8t^2+(3/4)(1-t^2)^2\ge3/4$
+inside the interval. Yet by \eqref{eq:cosh} and $\phi(t)\le t^2/2$
+we have $\E H(X)\le10\ell/n\le1/4$. The additive gap is at least
+$1/2$ and $\E f(R)\le16\sqrt\ell$, proving \eqref{eq:smooth}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:uniformrange}]
+The upper bound follows from \eqref{eq:uniform} and
+Theorem~\ref{thm:poly}(ii). For the lower bound take
+$m=U(n,\eps)$. Necessarily $m\ge2$, since a single test can be
+avoided by a directed edge of positive uniform expectation. Either
+$\ln(4m)>n/40$ or Proposition~\ref{prop:smooth} forces
+$\ln(4m)\ge1/(1024\eps^2)$. Use $\ln(4m)\le3\ln m$.
+\end{proof}
+
+\section{From pair separation to a cut inequality}\label{sec:comparison}
+
+Write $x_S=\ind_S\in\R^V$. For a nontrivial
+cut $A\mid A^c$, let $\bd A$ denote the set of unordered pairs crossing
+it. We will compare two quantities
+\[
+ B_f(A)=f(A)+f(A^c)-f(\varnothing)-f(V),\qquad
+ \Delta_A=\min_{ij\in\bd A}\Pp(ij\in\bd Q).
+\]
+The first is nonnegative by submodularity. The second involves only
+pairs that the target cut separates.
+
+\begin{theorem}[A single cut]\label{thm:cut}
+Let $f:2^V\to\R$ be submodular. If $\Pp(i\in Q)=p$ for all $i\in V$,
+then for every nontrivial $A$,
+\begin{equation}\label{eq:cut}
+ \E f(Q)\ \ge\ (1-p)f(\varnothing)+p f(V)
+       +\frac{3\Delta_A}{16\sqrt{2\pi\ln n}}\, B_f(A).
+\end{equation}
+\end{theorem}
+
+A modular summand contributes only its endpoint interpolation to the
+expectation in \eqref{eq:cut}. We therefore work with
+\[
+ w(S)=f(S)-f(\varnothing)-\frac{|S|}{n}\bigl(f(V)-f(\varnothing)\bigr).
+\]
+The function $w$ is submodular and vanishes at the two endpoints.
+It may take negative values. In what follows we use only
+$w(A)+w(A^c)=B_f(A)$, which we abbreviate to $B$.
+
+\subsection{Moving one side of a cut through an ordering}
+For a permutation $\pi$ of $V$ let $S_j$ be its first $j$ elements.
+The greedy vector $v^\pi$ has coordinates
+$v^\pi_{\pi(j)}=w(S_j)-w(S_{j-1})$. We use the elementary inequalities
+\begin{equation}\label{eq:greedy}
+ \dotp{x_T}{v^\pi}\le w(T),\qquad
+ \dotp{\ind}{v^\pi}=0.
+\end{equation}
+Indeed, inserting the elements of $T$ in the order in which they
+occur in $\pi$ only increases their marginal gains, since the
+predecessors outside $T$ have been removed.
+
+Suppose $j,i$ are consecutive, preceded by a set $P$. On exchanging
+them to put $i$ first, the change in $v^\pi$ is
+\begin{equation}\label{eq:swap}
+ d(e_i-e_j),\qquad
+ d=w(P\cup\{i\})+w(P\cup\{j\})-w(P)-w(P\cup\{i,j\})\ge0 .
+\end{equation}
+In particular, sorting by decreasing coordinates of a score vector
+$z$ maximizes $\dotp{z}{v^\pi}$.
+
+Now give each element of $A$ a head start of $t$ and sort by
+$z+t x_A$. Write $v(t)$ for the resulting greedy vector and
+$C(t)=\dotp{z}{v(t)}$, so that the head start affects only the
+ordering. Take $z$ in general position. As $t$ increases from
+$-\infty$ to $\infty$, each $i\in A$ passes each $j\in A^c$
+once, at time $\tau_{ij}=z_j-z_i$. Let $d_{ij}$ denote the value
+in \eqref{eq:swap} at that exchange. The sum of the greedy coordinates
+in $A$ starts at $-w(A^c)$ and ends at $w(A)$. Thus
+\begin{equation}\label{eq:mass}
+ \sum_{i\in A,\,j\in A^c}d_{ij}=B,\qquad
+ C(\tau_{ij}+)-C(\tau_{ij}-)=-\tau_{ij}d_{ij}.
+\end{equation}
+The first identity gives a fixed total mass. The second tells us
+what it costs to place any part of that mass far from zero.
+
+For $u>0$ these two observations suggest weighting an exchange at time
+$t$ by $e^{-u|t|}$. Integrating the step function $C$ on either side of
+zero gives
+\begin{equation}\label{eq:step}
+ u\int_{\R}e^{-u|t|} C(t)\dd t
+   =2C(0)-\sum_{ij\in\bd A}d_{ij}|\tau_{ij}|e^{-u|\tau_{ij}|}.
+\end{equation}
+For instance, each jump at $\tau>0$ subtracts
+$\tau d\, u\int_\tau^\infty e^{-ut}\dd t$ from the integral on
+the positive half-line. The other half-line gives the same expression
+with $|\tau|$.
+
+\subsection{Random weights on the tests}
+Call weights $\lambda_S\ge0$ \emph{balanced} if
+$\sum_S\lambda_S x_S$ is constant on $V$. Give each set an independent
+gamma weight $G_S$ of shape $\lambda_S$ and rate one, taking $G_S=0$
+when $\lambda_S=0$. Use the scores and pair weights
+\[
+ z=\sum_S G_S x_S,\qquad
+ W_{ij}=\sum_{S:\,ij\in\bd S}G_S,\qquad
+ L=\min_{ij\in\bd A}W_{ij}.
+\]
+Varying the weight of \emph{any} test separating $i$ and $j$ reveals
+their exchange. Gamma weights are positive, as needed in
+\eqref{eq:greedy}, and integration by parts counts the exchange
+with weight $G_S$. Summing these weights gives $W_{ij}$.
+
+\begin{lemma}[Weighted exchanges]\label{lem:gamma}
+For balanced weights and $k>0$,
+\begin{equation}\label{eq:gamma}
+ \sum_S\lambda_S w(S)\ \ge\ \E C(0)\
+ \ge\ \frac{B}{\sqrt{2\pi k}}\,\E\min\{k,L\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from \eqref{eq:greedy} since all $G_S$
+are nonnegative. We first assume that every singleton has positive
+weight parameter. The scores then have a density and the exchanges
+in \eqref{eq:mass} occur at distinct times almost surely.
+
+We claim that, for every nonnegative bounded integrable function
+$h$ on $\R$,
+\begin{equation}\label{eq:cross}
+ \int_{\R}h(t)\E C(t)\dd t\ \ge\
+ \E\sum_{ij\in\bd A}d_{ij} W_{ij}h(\tau_{ij}).
+\end{equation}
+Balance and \eqref{eq:greedy} give the pointwise identity
+\[
+ C(t)=\sum_S (G_S-\lambda_S)\dotp{x_S}{v(t)} .
+\]
+Fix $S$ with $\lambda_S>0$, and condition on all weights except $G_S$.
+At a fixed time $t$, vary $G_S=s>0$. The step function
+$b(s)=\dotp{x_S}{v(t)}$ increases by $d$ whenever an element of $S$
+passes an element outside $S$, by \eqref{eq:swap}. The gamma density
+$p_\lambda(s)=s^{\lambda-1}e^{-s}/\Gamma(\lambda)$ satisfies
+$(sp_\lambda(s))'=(\lambda-s)p_\lambda(s)$. Integration on the
+intervals of constancy of $b$ gives, for $\lambda=\lambda_S$,
+\begin{equation}\label{eq:ibp}
+ \int_0^\infty(s-\lambda)b(s)p_\lambda(s)\dd s
+   =\sum_{s_*>0}s_*p_\lambda(s_*)\bigl(b(s_*+)-b(s_*-)\bigr).
+\end{equation}
+Here $s_*$ ranges over the jumps. The boundary terms vanish at both
+ends.
+
+\exchangefigure
+Keep only exchanges across $A$ on the right of \eqref{eq:ibp}. For
+one such pair $i\in A$, $j\in A^c$ separated by $S$, write
+$z'=z-G_S x_S$. The tie occurs on the line
+\begin{equation}\label{eq:tie}
+ t=z'_j-z'_i+s\bigl((x_S)_j-(x_S)_i\bigr).
+\end{equation}
+The slope in \eqref{eq:tie} is $1$ or $-1$. Hence in the integral against $h(t)\dd t$
+the substitution from $t$ to $s_*$ has unit absolute Jacobian,
+as illustrated in Figure~\ref{fig:exchange}. The predecessors $P$ at the tie are the same in either direction
+of traversal, so the jump size is exactly $d_{ij}$ in
+\eqref{eq:mass}. The contribution of this pair, after averaging
+the other weights, is therefore
+$\E[G_S d_{ij}h(\tau_{ij})]$. Summing over $S$ proves
+\eqref{eq:cross}. To justify the one-at-a-time description in
+\eqref{eq:ibp}, observe that for two distinct pairs separated by
+$S$, oriented from $S$ to $S^c$, equality of their jump locations
+is an equality of two score differences independent of $G_S$.
+It has probability zero by the density of $z$. All sums are finite,
+and bounded greedy coordinates and finite first moments justify the
+integrations.
+
+Taking $h(t)=u e^{-u|t|}$ in \eqref{eq:cross} and applying
+\eqref{eq:step} gives
+\begin{equation}\label{eq:kernel}
+ 2\E C(0)\ge
+ \E\sum_{ij\in\bd A}d_{ij}
+    \bigl(|\tau_{ij}|+u W_{ij}\bigr)e^{-u|\tau_{ij}|}.
+\end{equation}
+We can now remove the time of each exchange from the estimate.
+For $r,w_0\ge0$ we have
+\[
+ \int_0^\infty(r+u w_0)e^{-ur-ku^2/2}\dd u
+ \ \ge\ \min\{1,w_0/k\}
+ \int_0^\infty(r+uk)e^{-ur-ku^2/2}\dd u
+ =\min\{1,w_0/k\}.
+\]
+The last integrand is the negative derivative of the exponential.
+Multiply \eqref{eq:kernel} by $e^{-ku^2/2}$ and integrate over $u>0$.
+The left side becomes $\sqrt{2\pi/k}\,\E C(0)$. The right side is at
+least $B\,\E\min\{1,L/k\}$ by \eqref{eq:mass}.
+
+Finally, add a parameter $\delta>0$ at each singleton and then let
+$\delta\downarrow0$. This preserves balance. Under addition of
+independent gamma variables of shape $\delta$, all scores and pair
+weights converge in $L^1$ to their original values. The quantities
+$C(0)=\max_\pi\dotp{z}{v^\pi}$ and $\min\{k,L\}$ are Lipschitz in
+these variables. This removes the extra assumption.
+\end{proof}
+
+The numerical constant in the second inequality of \eqref{eq:gamma}
+cannot be increased. On two elements take $w$ equal to one on both
+singletons and zero elsewhere, with parameter $a$ on each singleton.
+For their independent weights $G_1,G_2$ we have
+$C(0)=|G_1-G_2|$ and $L=G_1+G_2$. Let $a$ tend to infinity through
+integers and take $k=2a$. By the central limit theorem and the bounded
+second moments of $(G_1-G_2)/\sqrt{2a}$,
+$\E C(0)\sim2\sqrt{a/\pi}$. Since $L/(2a)\to1$ in $L^1$ and $B=2$,
+the lower bound in \eqref{eq:gamma} has the same asymptotic value.
+The constants in Theorem~\ref{thm:pair} need not be sharp.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}]
+If $\Delta_A=0$, take any fixed greedy vector in \eqref{eq:greedy}.
+Then $\E w(Q)\ge\dotp{p\ind}{v^\pi}=0$.
+Otherwise take
+\[
+ r=4\ln n,\qquad k=r/4,\qquad
+ \lambda_S=\frac r{\Delta_A}\Pp(Q=S).
+\]
+The weights are balanced. Each crossing pair receives total gamma
+weight of shape at least $r$. If $Z$ has such a law, then
+\[
+ \Pp(Z<r/4)\le e^{3r/4}\E e^{-3Z}
+ \le e^{-r(\ln4-3/4)}\le n^{-2}.
+\]
+There are at most $n^2/4$ crossing pairs. A union bound gives
+$\E\min\{k,L\}\ge3k/4$. Substitute in \eqref{eq:gamma}, multiply
+by $\Delta_A/r$ and restore the endpoint terms.
+\end{proof}
+
+
+\subsection{The smaller side of the cut}\label{sec:smaller}
+In the last argument a union bound ran over all $|A||A^c|$ pairs.
+For nonnegative functions we can make it run over just the smaller
+side. The issue is that the exchange costs are random and may depend
+on which pairs receive little weight.
+
+\begin{theorem}\label{thm:small}
+If $f\ge0$ is submodular, the marginals of $Q$ are equal, and
+$s=\min\{|A|,|A^c|\}\ge1$, then
+\begin{equation}\label{eq:small}
+ \E f(Q)\ \ge\ \frac{3\Delta_A}{32\sqrt{2\pi\ln(2s)}}\,f(A).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We may suppose $s=|A|$ by replacing $f(S)$ by $f(S^c)$, $Q$ by
+$Q^c$ and $A$ by $A^c$ if necessary. Write $D=A^c$. Lower the two
+endpoint values of $f$ to zero, which preserves submodularity, and put
+\begin{equation}\label{eq:minor}
+ w(S)=\min\{f(T): S\cap A\subseteq T\subseteq A\cup(S\cap D)\}.
+\end{equation}
+The intersection and union of two minimizers are feasible for the
+intersection and union of the arguments, respectively. Hence $w$
+is submodular. We have $0\le w\le f$, $w(A)=f(A)$, and $w(S)=0$
+if $S\subseteq D$ or $D\subseteq S$, by using the corresponding
+endpoint in the minimum.
+
+Suppose $\Delta_A>0$. In Lemma~\ref{lem:gamma} use
+\[
+ r=4\ln(2s),\qquad k=r/4,\qquad
+ \lambda_S=\frac{2r}{\Delta_A}\Pp(Q=S).
+\]
+Add the same positive parameter to all singletons for now, so that
+the scores have a density. Keep the individual pair weights in
+\eqref{eq:kernel} when integrating. This gives
+\begin{equation}\label{eq:local}
+ \sum_S\lambda_S w(S)\ \ge\
+ \frac{1}{\sqrt{2\pi k}}\,\E\sum_{j\in D}\sum_{i\in A}
+       d_{ij}\min\{k,W_{ij}\}.
+\end{equation}
+
+For each $j\in D$, group the exchanges involving $j$ and count
+only tests containing $i$ and omitting $j$. Put
+\[
+ D_j^*=\sum_{i\in A}d_{ij},\qquad
+ L_j^+=\min_{i\in A}\sum_{S:\,i\in S,\,j\notin S}G_S.
+\]
+The coordinate of $j$ in the greedy vector starts at zero. After
+$A$ has moved to the front, the elements of $D$ preceding $j$
+are $P_j=\{\ell\in D:z_\ell>z_j\}$. Thus
+\begin{equation}\label{eq:mon}
+ D_j^*=w(A\cup P_j)-w(A\cup P_j\cup\{j\}).
+\end{equation}
+Increasing any $G_S$ with $j\notin S$ leaves $z_j$ fixed and can
+only enlarge $P_j$. By diminishing returns, $D_j^*$ is nondecreasing
+in all these variables. So is $\min\{k,L_j^+\}$, which depends on
+no other variables. Independence therefore gives
+\[
+ \E[D_j^*\min\{k,L_j^+\}]
+ \ \ge\ (\E D_j^*)\,\E\min\{k,L_j^+\}.
+\]
+For completeness, condition on all weights of sets containing $j$.
+For one independent variable the covariance of two increasing
+functions is half the expected product of their differences on two
+independent copies. Conditioning successively proves the assertion
+for a product law. The second factor is unchanged by the conditioning.
+
+Equal marginals give
+$\Pp(i\in Q,\,j\notin Q)=\Pp(ij\in\bd Q)/2$.
+Each sum defining $L_j^+$ has shape at least $r$, so the preceding
+tail estimate gives
+$\Pp(L_j^+<k)\le s(2s)^{-2}\le1/4$.
+Consequently the expectation in \eqref{eq:local} is at least
+$(3k/4)\sum_j\E D_j^*=(3k/4)f(A)$. Let the extra singleton
+parameters tend to zero on the left of \eqref{eq:local} and divide
+by $2r/\Delta_A$ to obtain \eqref{eq:small}.
+\end{proof}
+
+\section{Consequences for test families and graph cuts}\label{sec:consequences}
+
+\subsection{Balanced distributions and short families}
+Put $\cstar=3/(16\sqrt{2\pi})$. Suppose $f\ge0$, the marginals of
+$Q$ are all $p$, and every pair is separated with probability
+at least $\Delta$. Set $b=\cstar\Delta/\sqrt{\ln n}$. Since
+$\Delta\le2\min(p,1-p)$, both $p$ and $1-p$ are at least $b$.
+If $A$ is a nontrivial maximizer, Theorem~\ref{thm:cut} gives
+\begin{equation}\label{eq:balanced}
+ \E f(Q)\ \ge\
+ b\bigl(f(A)+f(A^c)\bigr)+(1-p-b)f(\varnothing)+(p-b)f(V)
+ \ \ge\ b\opt(f).
+\end{equation}
+For an endpoint maximizer the same conclusion follows from the
+endpoint interpolation alone. Pairwise independence with unbiased
+marginals gives $p=\Delta=1/2$, proving \eqref{eq:pair}.
+With the same choice of $\Delta$, Theorem~\ref{thm:small} gives the
+smaller-side bound of Theorem~\ref{thm:pair}.
+
+For a short deterministic family take $n$ binary words of length
+$\ell=\lceil8\ln n\rceil$ with mutual Hamming distances at least
+$\ell/4$. Such words can be chosen greedily. The fraction of words
+closer than $\ell/4$ to any fixed word is at most $e^{-\ell/8}\le1/n$
+by Hoeffding's inequality \cite{Hoeffding}. Index the words by $V$
+and take the $\ell$ columns and their complements as sets. A uniform
+choice from this list has $p=1/2$ and $\Delta\ge1/4$. Thus
+$2\lceil8\ln n\rceil$ sets give guarantee
+$\cstar/(4\sqrt{\ln n})$. This improves the order $1/\log n$ for
+logarithmic-size families in \cite[Theorem 1.2]{CUV}.
+
+The same estimate gives a lower bound for the random samples in
+Theorem~\ref{thm:sample}, even without adjoining complements. The
+following observation explains how accurately one needs to balance
+the marginals.
+
+\begin{cor}\label{cor:imbalance}
+Suppose a distribution separates each pair with probability at least
+$\Delta$ and the range of its marginal probabilities has length $h$.
+For nonnegative submodular $f$,
+\[
+ \E f(Q)\ \ge\
+ \left(\frac{\cstar\Delta}{\sqrt{\ln n}}-h\right)\opt(f).
+\]
+In particular, for $m\ge C(\ln n)^2$ independent uniform sets, with
+probability tending to one their empirical mean is at least
+$c\,\opt(f)/\sqrt{\ln n}$ simultaneously for all such $f$. Here
+$C,c>0$ are absolute constants.
+\end{cor}
+
+\begin{proof}
+If $h>0$, add a measure of mass $h$ to the law of $Q$, giving element
+$i$ additional mass $\max_j\Pp(j\in Q)-\Pp(i\in Q)$. A product law
+scaled by $h$ realizes these marginals. After normalization the law
+is balanced and separates pairs with probability at least
+$\Delta/(1+h)$. Apply \eqref{eq:balanced} and charge the added mass
+at most $h\opt(f)$. For the empirical law, Hoeffding's inequality
+and a union bound over elements and pairs give
+$h\le 4\sqrt{(\ln n)/m}$ and $\Delta\ge1/4$ with high probability
+in the stated range. Choose $C$ sufficiently large.
+\end{proof}
+
+\subsection{The Reed--Muller obstruction}\label{sec:rm}
+We recall the example of \cite[Theorem 2.12]{CUV}, since we will
+also need its smallest instance. For $d\ge1$ take the $N=2^{2d+1}$
+points of $\F_2^{2d+1}$ as columns, with one row for each square-free
+monomial of degree at most $d$, evaluated at these points. Let
+$\rho(S)$ be the binary rank of the columns indexed by $S$. By the
+dimension formula for subspaces, $\rho$ is submodular. The connectivity
+function $w(S)=\rho(S)+\rho(S^c)-\rho(V)$ is symmetric and satisfies
+\begin{equation}\label{eq:rm}
+ \max_A w(A)=N/2,\qquad
+ w(H)=\binom{2d}{d}\quad\text{for every affine hyperplane }H.
+\end{equation}
+Indeed, let $A$ consist of the points of Hamming weight at most $d$.
+The submatrix on $A$ is triangular with diagonal ones when both
+indices are ordered by increasing size of their supports. Affine
+changes of variables preserve the row space, since substitution and
+the relations $x_i^2=x_i$ do not increase degree. Translation by the
+all-ones vector exchanges $A$ and $A^c$, so both have full rank $N/2$.
+On a coordinate hyperplane the same triangular argument gives rank
+$\sum_{j=0}^d\binom{2d}{j}$, and all affine hyperplanes are equivalent.
+This proves \eqref{eq:rm}.
+
+A uniformly random affine function has independent fair values at
+any two distinct points. Its set of ones is an affine hyperplane
+unless it is constant. Thus the largest value on the support,
+divided by the optimum, is asymptotic to $1/\sqrt{\pi d}$ by
+Stirling's formula. For $4\le s\le n/2$, choose the largest
+$2^{2d}\le s$ and add dummy elements to the two sides of the cut
+to give it sizes $s,n-s$. Let the function ignore the new elements
+and give them independent fair bits. Since $2^{2d}>s/4$, this proves
+the asserted order in $s$. Taking $s=\lfloor n/2\rfloor$ gives the
+order in $n$ as well.
+
+\subsection{What pair separation certifies}\label{sec:graphs}
+
+For a symmetric submodular $w$ with $w(\varnothing)=0$, let
+$\Gamma_w(A)$ be the largest number $c$ such that
+\begin{equation}\label{eq:cert}
+ \E w(Q)\ge c\,\Delta_A
+ \qquad\text{for every law of }Q.
+\end{equation}
+Here $A$ is a nontrivial cut. Symmetry and submodularity give
+$2w(S)\ge w(\varnothing)+w(V)=0$. A simple way to certify \eqref{eq:cert} is to find
+nonnegative edge weights $z$ on the pairs across $A$ with
+$g_z(S)=\sum_{ij\in\bd S}z_{ij}\le w(S)$ for every $S$. The
+sum of the weights gives a valid $c$.
+
+This certificate is exact by linear programming duality. Indeed,
+as in \cite[Proposition 3]{Cohen},
+\begin{align}
+ \Gamma_w(A)
+ &=\min\left\{\sum_S y_S w(S):
+ y_S\ge0,\ \sum_{S:\,ij\in\bd S}y_S\ge1\ (ij\in\bd A)\right\}\notag\\
+ &=\max\{g_z(A):z\ge0,\ g_z(S)\le w(S)\text{ for all }S\}.
+ \label{eq:dual}
+\end{align}
+For the first equality, divide a law with $\Delta_A>0$ by
+$\Delta_A$ or normalize a feasible $y$ by its total mass. The two
+linear programs are feasible and the maximum is bounded by $w(A)$.
+A different graph may be used for each cut. For approximation by
+one graph on all cuts see \cite{DDSSS}.
+
+\begin{theorem}\label{thm:graphs}
+For symmetric submodular functions $w$ on $n$ elements with zero
+endpoints, and cuts $A$ with $w(A)>0$ and smaller side of size $s$,
+\[
+ \sup_{w,A}\frac{w(A)}{\Gamma_w(A)}=\Theta(\sqrt{\ln(2s)}).
+\]
+The lower bound holds for connectivity functions of binary matroids.
+\end{theorem}
+
+\begin{proof}
+Average any law of $Q$ with the law of $Q^c$. This preserves the
+expectation and $\Delta_A$, and gives marginal $1/2$ at every
+element. Theorem~\ref{thm:small} then gives the upper bound on
+the ratio.
+
+For the reverse bound, Deng \cite[Theorem 2]{Deng} used the
+Reed--Muller family to bound the weight carried by a graph chosen
+for a single cut. Equivalently, take the law in Section~\ref{sec:rm}.
+It has $\Delta_A=1/2$ and $\E w(Q)/w(A)=O(1/\sqrt{\ln(2s)})$
+after padding. Apply \eqref{eq:cert}. For $s<4$ a single edge
+crossing the cut gives ratio one.
+\end{proof}
+
+\subsection{The sharp small-side threshold}\label{sec:exact}
+
+The quarter guarantee for a uniform set has an exact counterpart
+for laws invariant under complements when one side of the optimum
+is small. We prove this by constructing the certificate in
+\eqref{eq:dual} one row at a time.
+
+\begin{theorem}\label{thm:three}
+If $s\le3$, then $\Gamma_w(A)=w(A)$ for every $w$ as above.
+Consequently, for every nonnegative submodular $f$ with a maximizer
+whose smaller side has size at most three, an unbiased pairwise
+independent law invariant under complements satisfies
+$\E f(Q)\ge\opt(f)/4$. Both conclusions can fail at $s=4$.
+\end{theorem}
+
+\begin{proof}
+Let $A$ be the smaller side, put
+$D=A^c$, $s=|A|$ and $W=w(A)$. By symmetry and submodularity $w\ge0$,
+so we may assume $W>0$.
+
+\smallskip\noindent
+\emph{Choosing degrees.}
+Choose nonnegative weights $r_i$ on $A$ and $p_j$ on $D$ with
+$r(A)=p(D)=W$ and
+\[
+ r(I)\le w(I),\qquad p(Y)\le w(Y)
+ \qquad(I\subseteq A,\ Y\subseteq D),
+\]
+where a vector evaluated on a set denotes its sum there.
+For $r$ use a greedy vector of
+$\min_{I\subseteq T\subseteq A}w(T)$ as a function of $I$. This
+function is increasing and submodular by intersection and union
+of minimizers. The same argument gives $p$. For $S=I\cup Y$,
+submodularity with $A$ implies
+\[
+ w(S)\ge w(I)+w(A\cup Y)-W
+      \ge r(I)+p(D\setminus Y)-W=r(I)-p(Y).
+\]
+Using $D$ in place of $A$ gives the opposite difference.
+
+Combine $r,p$ into a weight vector $d$ on $V$. Set
+\[
+ h(S)=\min_{T\subseteq V}\{w(T)+d(S\triangle T)\}.
+\]
+This function is symmetric and submodular. Indeed intersect and
+unite two minimizing sets and use the fact that sorting two bits
+in each pair cannot increase the sum of the weighted distances.
+Also $h\le w$, and the lower bound
+$w(I\cup Y)\ge|r(I)-p(Y)|$ shows that $h(I)=r(I)$ and $h(Y)=p(Y)$
+on the two sides separately. For instance,
+$w(T)+d(I\triangle T)\ge r(T\cap A)-p(T\cap D)+d(I\triangle T)
+\ge r(I)$, and $T=\varnothing$ attains equality.
+
+\smallskip\noindent
+\emph{Filling the rows.}
+For $i\in A$ put $h_i(Y)=h(\{i\}\cup Y)-r_i$ on $D$.
+These functions are submodular and vanish at the empty set. For
+each $Y\subseteq D$, repeated submodularity gives
+\begin{align*}
+ \sum_{i\in A}h_i(Y)
+ &\ge h(A\cup Y)+(s-1)h(Y)-W\\
+ &=p(D\setminus Y)+(s-1)p(Y)-W=(s-2)p(Y).
+\end{align*}
+There is equality at $D$. We claim that there are real row vectors
+$y_i$ on $D$ with
+\[
+ \sum_{i\in A}y_i=(s-2)p,\qquad
+ y_i(Y)\le h_i(Y)\text{ for all }Y,\qquad y_i(D)=h_i(D).
+\]
+Indeed, for a submodular $u$ with $u(\varnothing)=0$ the vectors
+$x$ satisfying $x(Y)\le u(Y)$ and $x(D)=u(D)$ form the convex
+hull of its greedy vectors. To see this, order the coordinates by
+decreasing coefficients of any linear functional. Summation by
+parts shows that the corresponding greedy vector maximizes it,
+by tightness on every prefix. Separation gives the assertion.
+Apply it to $u=\sum_i h_i$ and $x=(s-2)p$. Every greedy vector of
+the sum is the sum of the greedy vectors in the same order, giving
+the desired rows.
+
+Put $z_{ij}=(p_j-y_i(\{j\}))/2$. These weights are nonnegative
+since $h_i(\{j\})\le h(\{j\})=p_j$. Their column sums are $p_j$,
+and their row sums are $r_i$ since $h_i(D)=W-2r_i$. Thus
+$g_z(A)=W$, and
+\[
+ g_z(Y)=p(Y),\qquad
+ g_z(\{i\}\cup Y)=r_i+y_i(Y)\le h(\{i\}\cup Y).
+\]
+If $s\le3$, every set or its complement contains at most one row.
+It follows that $g_z\le h\le w$ everywhere, proving the first
+assertion.
+
+For the sampling assertion take
+$w(S)=f(S)+f(S^c)-f(\varnothing)-f(V)$. If $A$ is a nontrivial
+maximizer as in the statement, \eqref{eq:cert} gives
+\[
+ 2\E f(Q)\ge f(\varnothing)+f(V)+w(A)/2\ge f(A)/2 .
+\]
+Endpoint maximizers are immediate from \eqref{eq:threshold}.
+
+Finally take $d=1$ in \eqref{eq:rm}, with $w$ the connectivity of
+the binary columns $(1,x)$, $x\in\F_2^3$. The sets
+$A=\{0,e_1,e_2,e_3\}$ and $A^c$ are both bases. Here $w(A)=4$ and
+Deng \cite[Theorem 1]{Deng} proved $\Gamma_w(A)=7/2$. The upper
+bound alone follows from \eqref{eq:cert} by averaging over the
+sixteen affine functions. For the sampling assertion put
+\[
+ f(S)=w(S)+|S\cap A|-|S\cap A^c|.
+\]
+Each subset of either basis has $w$-value equal to its cardinality.
+The degree argument with all degrees one therefore gives
+$w(S)\ge |S\cap A^c|-|S\cap A|$. Thus $f$ is nonnegative and
+$f(A)=\opt(f)=8$. Under the uniform law on the sixteen affine
+functions, the modular part has mean zero and the fourteen
+nonconstant functions each give $w$-value two. Hence
+$\E f(Q)/\opt(f)=7/32$ under a complement-invariant, pairwise
+independent law.
+\end{proof}
+
+\section{Low values on many tests}\label{sec:centres}
+
+We turn to the upper bound for an independent sample. For the moment
+the sets $Q_1,\ldots,Q_m$ are fixed. Write
+$\mu(S)=|S|/n$ and $d(S,T)=\mu(S\triangle T)$. The construction
+will depend only on the joint frequencies of a bounded number of
+tests at a time.
+
+\subsection{A criterion for submodularity}
+Let $\cL$ be a finite list of sets $L$ with assigned costs $c_L$.
+A set may occur more than once with different labels. Define
+\begin{equation}\label{eq:distance}
+ g(S)=\min_{L\in\cL}\{c_L+d(S,L)\}.
+\end{equation}
+It is convenient to measure the reduction from the cost $\mu(S)$.
+Write $b_L=\mu(L)-c_L$ for the assigned reduction and
+\begin{equation}\label{eq:reduction}
+ b(S)=\mu(S)-g(S)=
+ \max_{L\in\cL}\{b_L-2\mu(L\setminus S)\}.
+\end{equation}
+Thus $b$ is increasing, and $b(S)\ge b_L$ whenever $L\subseteq S$.
+The value $b(L)$ may exceed $b_L$.
+
+\begin{lemma}\label{lem:centres}
+The function $g$ is submodular if and only if, for every pair of
+labels $L,M$,
+\begin{equation}\label{eq:centre}
+ b(L\cap M)+b(L\cup M)\ge b_L+b_M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By modularity of $\mu$, \eqref{eq:centre} says
+$g(L\cap M)+g(L\cup M)\le c_L+c_M$. This is necessary since
+$g(L)\le c_L$. Conversely, take minimizing labels for $S,T$.
+The function $g$ is $1$-Lipschitz for $d$. Sorting two bits into
+increasing order in both pairs never increases the sum of their
+Hamming distances, so
+\[
+ d(S\cap T,L\cap M)+d(S\cup T,L\cup M)\le d(S,L)+d(T,M).
+\]
+Add this to the cost inequality and use the Lipschitz bound.
+\end{proof}
+
+The choice of the first two reductions can be read off from two fair
+independent tests. Always give $\varnothing,V$ cost zero. With just
+these and the individual tests as centres, two tests of cost $c$
+near $1/4$ have intersection and union of cost $1/4$ each in the
+ideal product model. Thus $2c\ge1/2$. To decrease $c$ by $s$, the
+intersection must absorb a reduction of $2s$ if the union keeps
+cost $1/4$. This suggests reductions
+\[
+ \alpha_0=1/4+s\quad\text{on a test},\qquad
+ \beta_0=2s\quad\text{on an intersection}.
+\]
+Now consider three intersections with a common test
+(Figure~\ref{fig:star}). Their union
+misses a fraction $1/16$ of that test, so \eqref{eq:reduction} gives
+a reduction of at least $\alpha_0-1/8$. To pay for all three edges
+this way we want $\alpha_0-1/8\ge3\beta_0$. The largest $s$ consistent
+with this choice is $1/40$. We next show that the other unions can
+all be accommodated at this value.
+
+\starfigure
+
+\subsection{The list of centres}\label{sec:centrelist}
+Choose $0\le\eta\le1/1000$. Assume that for a uniformly chosen element
+of $V$ the membership bits at any choice of at most sixteen distinct
+test indices have joint law within total variation distance $\eta$
+of the uniform law.
+We refer to this assumption as \emph{local uniformity}. A literal
+is one of the $2m$ labels $+j,-j$, representing $D_{+j}=Q_j$ and
+$D_{-j}=Q_j^c$. The opposite of $i$ is denoted by $\bar i$.
+
+All graphs below are simple graphs on literals without an edge
+$i\bar i$. Isolated vertices are suppressed. Write
+\[
+ U_G=\bigcup_{ij\in E(G)}(D_i\cap D_j),\qquad e(G)=|E(G)|.
+\]
+Set
+\begin{equation}\label{eq:ab}
+ \alpha=\frac{11}{40}-2\eta,\qquad \beta=\frac1{20}-2\eta .
+\end{equation}
+Besides $\varnothing,V$ of cost zero, include the following centres
+with the indicated reductions. A distinguished literal $i$ in the
+last row is not incident to an edge of $J$.
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lll@{}}
+\hline
+Centre $L$ & Allowed graph & $b_L$\\
+\hline
+$U_G$ & $1\le e(G)\le4$, maximum degree at most two & $e(G)\beta$\\
+$D_i\cup U_J$ & $e(J)\le1$ & $\alpha+e(J)\beta$\\
+\hline
+\end{tabular}
+\end{center}
+The graph with no edges gives $U_\varnothing=\varnothing$.
+All costs in the table are positive. The first row costs at least
+$1/4-\eta-4\beta$ and the second at least
+$1/2-\eta-\alpha-\beta$. In particular both costs exceed $1/25$.
+The two zero-cost centres give the useful bounds
+\begin{equation}\label{eq:trivial}
+ b(S)\ge\max\{0,2\mu(S)-1\},\qquad
+ g(S)\le\min\{\mu(S),1-\mu(S)\}.
+\end{equation}
+\subsection{Probabilities of unions of intersections}
+Let $p(G)$ be the probability that a random subset of the vertices
+of $G$, chosen by independent fair bits, contains an edge. Here even
+opposite literals are temporarily independent.
+
+\begin{lemma}\label{lem:literals}
+For a union of single literals and two-literal intersections as above,
+involving at most sixteen underlying tests, its measure is at least
+its probability with independent fair bits on the literals, minus
+$\eta$. If $i$ has $d$ distinct neighbours in $G$, then
+\[
+ \mu(D_i\setminus U_G)\le 2^{-d-1}+\eta
+\]
+provided these $d+1$ literals involve at most sixteen tests.
+\end{lemma}
+
+\begin{proof}
+Begin with all literal bits independent and impose the complementary
+relations one pair at a time. Conditional on the other bits, the
+event is a constant, one of the two bits, or their disjunction.
+The conjunction of opposite literals is excluded by the definition
+of the graphs. Making the bits opposite therefore never reduces the
+probability. Local uniformity gives the first assertion. For the
+second, the bit at $i$ must be one and all its neighbours must be zero.
+This is impossible if two neighbours are opposite, and otherwise its
+product probability is $2^{-d-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:graphs}
+For a graph with $k$ edges,
+\begin{equation}\label{eq:star}
+ p(G)\ge \frac{1-2^{-k}}{2}.
+\end{equation}
+If the maximum degree is at most three and $k\ge4$, then
+$p(G)\ge9/16$. If the maximum degree is at most two, then
+$1-p(G)\le(41/50)^k$.
+\end{lemma}
+
+\begin{proof}
+Choose a vertex of degree $d\ge1$ and condition on its bit. With bit
+one, a neighbour suffices. With bit zero, only the remaining $k-d$
+edges matter. By induction, starting at $k=0$,
+\[
+ p(G)\ge\frac{1-2^{-d}}2+\frac{1-2^{-(k-d)}}4.
+\]
+The excess over \eqref{eq:star} is
+$(1-2^{1-d})(1-2^{-(k-d)})/4\ge0$.
+
+For maximum degree two, each component is a path or a cycle.
+Let $a_j$ be the probability of containing no edge in a path of
+$j$ edges. Conditioning at the end of the path gives
+$a_0=1$, $a_1=3/4$ and $a_j=a_{j-1}/2+a_{j-2}/4$ for $j\ge2$.
+For a cycle of $j$ edges the corresponding probabilities start at
+$1/2,7/16$ for $j=3,4$ and satisfy the same recursion for $j\ge5$.
+Indeed, the numbers of independent sets in a cycle of length $j$
+are the traces of the $j$th powers of
+$\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$, by reading
+the bits cyclically. Since $r=41/50$ satisfies $r^2\ge r/2+1/4$,
+the initial values give the bound $r^j$ in both cases. Multiply
+over components.
+
+For the remaining assertion it suffices to keep four edges. If a
+vertex has degree three, the preceding conditional estimate gives
+$7/16+1/8=9/16$. Otherwise the largest probabilities of containing
+no edge for the five partitions of four edges into component sizes
+are
+\[
+\begin{array}{c|ccccc}
+ \text{sizes}&4&3+1&2+2&2+1+1&1+1+1+1\\ \hline
+ \text{probability}&7/16&3/8&25/64&45/128&81/256 .
+\end{array}
+\]
+Their maximum is $7/16$, as required.
+\end{proof}
+
+\subsection{Paying for unions}
+The following two bounds give exactly the extensions of the table
+needed for checking pairs of centres.
+
+\begin{lemma}\label{lem:unions}
+For the function $b$ in \eqref{eq:reduction} the following hold.
+\begin{enumerate}
+\item[\rm (i)] If $H$ has maximum degree at most four and
+$k=e(H)\le8$, then $b(U_H)\ge k\beta$.
+\item[\rm (ii)] If $E$ has maximum degree at most three,
+$e=e(E)\le5$ and no edge incident to $i$, then
+$b(D_i\cup U_E)\ge\alpha+e\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), first suppose the maximum degree is at most two. Up to
+four edges the result follows from the table. For $5\le k\le8$,
+Lemmas~\ref{lem:literals} and~\ref{lem:graphs} give
+\[
+ b(U_H)\ge 1-2(41/50)^k-2\eta\ge k\beta.
+\]
+Indeed $1-2(41/50)^k-k/20$ is concave in $k$ and positive at
+$5$ and $8$.
+
+Otherwise choose a vertex $i$ of maximum degree $d\in\{3,4\}$.
+Removing its incident edges leaves a graph $E$ of $e=k-d$ edges.
+If $e\le1$, the centre $D_i\cup U_E$ can exceed $U_H$ only on
+$D_i\setminus U_H$. Thus
+\[
+ b(U_H)\ge\alpha+e\beta-2^{-d}-2\eta\ge k\beta.
+\]
+For the last step use $11/40-2^{-d}\ge d/20$, with equality at $d=3$.
+
+If $e\ge2$, conditioning on the bit at $i$ in the independent
+literal model gives
+$p(H)\ge(1-2^{-d}+p(E))/2$. We may now use the centre $V$, obtaining
+\begin{equation}\label{eq:large}
+ b(U_H)\ge p(E)-2^{-d}-2\eta .
+\end{equation}
+For use in \eqref{eq:large}, the following are lower bounds on
+$p(E)$ from Lemma~\ref{lem:graphs}. The dash marks an impossible
+case since $d+e\le8$.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lcccc@{}}
+\hline
+Maximum degree of $E$ & $e=2$ & $e=3$ & $e=4$ & $e=5$\\
+\hline
+At most $d=3$ & $3/8$ & $7/16$ & $9/16$ & $9/16$\\
+At most $d=4$ & $3/8$ & $7/16$ & $15/32$ & ---\\
+\hline
+\end{tabular}
+\end{center}
+Each entry in row $d$ is at least $2^{-d}+(d+e)/20$, proving (i).
+
+For (ii) the cases $e\le1$ are in the list of centres. Otherwise
+the independent literal probability is $(1+p(E))/2$ since $i$
+is absent from the edges. Consequently
+\[
+ b(D_i\cup U_E)\ge p(E)-2\eta\ge\alpha+e\beta,
+\]
+where the first row of the same table gives $p(E)\ge11/40+e/20$.
+\end{proof}
+\begin{prop}\label{prop:g}
+Under local uniformity, \eqref{eq:distance} with the centres of
+Section~\ref{sec:centrelist} defines a nonnegative submodular function.
+\end{prop}
+
+\begin{proof}
+All assigned costs are nonnegative. By Lemma~\ref{lem:centres}, it
+remains to verify \eqref{eq:centre}.
+Pairs involving $\varnothing$ or $V$ are immediate from
+$b(L)\ge b_L$. For the other pairs we keep track of which edges
+can be paid for at the intersection.
+
+\smallskip\noindent
+\emph{Two graphs.}
+For $U_G,U_H$, the intersection contains all the terms from common
+edges. These form a subgraph of $G$ and are covered by the table.
+The union is $U_{G\cup H}$, covered by Lemma~\ref{lem:unions}(i).
+Counting the common edges twice gives precisely
+$(e(G)+e(H))\beta$.
+
+\smallskip\noindent
+\emph{One distinguished literal.}
+For $D_i\cup U_J$ and $U_G$, keep at the intersection the edges
+of $G$ incident to $i$ and the edges common to $G,J$. These two
+groups are disjoint and form a subgraph of $G$. The union consists
+of $D_i$ together with the remaining distinct edges outside $i$,
+including any common edge once. Their number is at most five and
+their maximum degree is at most three. Lemma~\ref{lem:unions}(ii)
+pays for this union. If both centres have the same distinguished
+literal, keep it in the intersection together with any common edge
+and use (ii) on the union.
+
+\smallskip\noindent
+\emph{Two distinct distinguished literals.}
+Consider $D_i\cup U_J$ and $D_j\cup U_K$. If $j=\bar i$ the union
+is $V$, and $1\ge2\alpha+2\beta$ suffices. Otherwise the intersection
+contains the edge $ij$. Also keep an edge of $J$ incident to $j$,
+an edge of $K$ incident to $i$, and any common edge. A common edge
+avoids both $i,j$ and then exhausts both $J,K$. In all cases the
+edges kept form a graph of at most three edges and maximum degree
+at most two.
+
+If every extra edge is incident to a distinguished literal, all
+these edges have been paid for at the intersection. The union has
+measure at least $3/4-\eta$, so \eqref{eq:trivial} and
+$\beta+1/2-2\eta=2\alpha$ suffice. If an edge avoids both $i,j$,
+the independent literal probability of the union is at least
+$3/4+(1/4)(1/4)=13/16$. Even keeping only $ij$ at the intersection
+gives
+\[
+ b(L\cap M)+b(L\cup M)\ge \beta+5/8-2\eta\ge2\alpha+2\beta .
+\]
+All applications of Lemma~\ref{lem:literals} involve at most sixteen
+underlying tests. This proves \eqref{eq:centre} in all cases.
+\end{proof}
+
+\section{A maximizer outside the sample}\label{sec:finish}
+
+The preceding construction gives low costs on the tests. We still
+need to compare these costs with the maximum. A typical set is at
+distance close to $1/2$ from every centre. We use such a set to
+define a modular function that almost vanishes at all the centres
+and attains $1/2$ at that set.
+
+\begin{lemma}\label{lem:sign}
+Let $n$ be even and let $g$ be given by \eqref{eq:distance}, with
+$\varnothing,V$ of cost zero. Suppose $Y\subseteq V$ has size $n/2$
+and
+\[
+ \sigma(S)=\frac{|S\cap Y|-|S\setminus Y|}{n},\qquad
+ |\sigma(L)|\le c_L\quad(L\in\cL).
+\]
+Then $f=g+\sigma$ is nonnegative, has zero endpoints, and satisfies
+$f(Y)=\opt(f)=1$. It is submodular if $g$ is.
+\end{lemma}
+
+\begin{proof}
+Since $|\sigma(S)-\sigma(L)|\le d(S,L)$, taking the minimum over
+$L$ gives $|\sigma(S)|\le g(S)$. Also $g(S)\le1/2$ by the endpoint
+centres. As $\sigma(Y)=1/2$, equality holds in both bounds at $Y$.
+Finally $\sigma$ is modular.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sample}]
+Suppose first that $n$ is even. Take $0<\eta\le1/1000$ with
+$\eta=o(1)$ and $n\eta^2/(\ln(m+1)+1)\to\infty$. For any choice of
+at most sixteen tests and any event on their bits, the empirical
+frequency on $V$ is the average of $n$ independent indicators.
+There are only a constant number of events per choice of tests.
+Hoeffding's inequality and a union bound give local uniformity
+except with probability at most
+\begin{equation}\label{eq:prob}
+ C_1(m+1)^{16}e^{-2n\eta^2}
+\end{equation}
+for an absolute $C_1$. Fix a sample with this property. There are
+at most $C_2(m+1)^8$ labelled centres. Proposition~\ref{prop:g}
+applies.
+
+Partition $V$ into pairs and put one member of each pair in $Y$,
+independently and uniformly. For each fixed centre, $n\sigma(L)$
+is a sum of at most $n/2$ independent fair signs, one for each
+pair it separates. Hence
+\[
+ \Pp\bigl(|\sigma(L)|>\eta\bigr)\le2e^{-n\eta^2}.
+\]
+There exists a choice of $Y$ with all these absolute values at most
+$\eta$. The endpoint values are exactly zero, and the other costs
+exceed $1/25$. Lemma~\ref{lem:sign} now gives a nonnegative
+submodular $f$ with maximum one. On every literal we have
+\begin{equation}\label{eq:nine}
+ f(D_i)\le\mu(D_i)-\alpha+\eta
+ \le \frac9{40}+4\eta .
+\end{equation}
+
+For an independent uniform set $R$, every $n\,d(R,L)$ has distribution
+$\operatorname{Bin}(n,1/2)$ with the centres held fixed. A union
+bound gives $d(R,L)\ge1/2-\eta$ for all $L$ except with probability
+at most $C_2(m+1)^8 e^{-2n\eta^2}$. Thus $\E_R g(R)=1/2-o(1)$.
+Since $\sigma(V)=0$, we have $\E_R\sigma(R)=0$.
+For odd $n$, apply the construction after deleting one element
+and let $f$ ignore this element. All the conclusions are unchanged.
+\end{proof}
+
+Two variants follow directly. First, fixing $\eta$ in \eqref{eq:prob}
+and \eqref{eq:nine} shows that for every $\gamma>9/40$ there is
+$c_\gamma>0$ such that even $m\le\exp(c_\gamma n)$ independent
+uniform tests fail to give guarantee $\gamma$ with probability
+tending to one. Second, the symmetric function
+$g_{\rm s}(S)=(g(S)+g(S^c))/2$ has maximum $1/2$, attained at $Y$,
+and has uniform expectation $1/2-o(1)$. Its value on each test is
+at most $9/40+o(1)$. Thus the $9/20+o(1)$ obstruction relative to
+the uniform expectation holds even under symmetry.
+
+\section{Further questions}\label{sec:questions}
+
+Is $M(n,1/4)$ polynomial in $n$? Theorem~\ref{thm:poly} gives a
+polynomial bound at every fixed level below $1/4$, whereas
+Theorem~\ref{thm:rate} gives only a subexponential bound at the
+endpoint. The same question arises at $1/2$ under symmetry. For
+the uniform expectation, it would be useful to determine whether
+the factor $\ln(n+1)$ in the upper bound of
+\eqref{eq:uniformrange} is necessary.
+
+For independent uniform tests the first open issue is whether
+polynomially many tests give any fixed positive simultaneous
+guarantee with high probability. Corollary~\ref{cor:imbalance}
+gives order $1/\sqrt{\ln n}$, and Theorem~\ref{thm:sample} rules
+out every constant above $9/40$. The latter value comes from the
+three-edge star in Figure~\ref{fig:star}. We do not know whether
+this constraint reflects the best possible obstruction.
+
+\begin{thebibliography}{10}
+\small\raggedright\setlength{\itemsep}{4pt}
+\bibitem{AUV}
+M.~Adamczyk, R.~Ueltzen and J.~Vondr\'ak.
+Optimal universal sets for submodular functions.
+\href{https://arxiv.org/abs/2611.23637v1}{arXiv:2611.23637v1} (2026).
+
+\bibitem{CUV}
+C.~Chekuri, R.~Ueltzen and J.~Vondr\'ak.
+Universal set families for maximization of nonnegative submodular
+and XOS functions.
+\href{https://arxiv.org/abs/2609.19528v1}{arXiv:2609.19528v1} (2026).
+
+\bibitem{Cohen}
+O.~I.~Cohen.
+The five-party Schmidt-rank cone and four-party R\'enyi-0 inequalities.
+\href{https://arxiv.org/abs/2612.33726v2}{arXiv:2612.33726v2} (2026).
+
+\bibitem{DDSSS}
+N.~R.~Devanur, S.~Dughmi, R.~Schwartz, A.~Sharma and M.~Singh.
+On the approximation of submodular functions.
+\href{https://arxiv.org/abs/1304.4948v1}{arXiv:1304.4948v1} (2013).
+
+\bibitem{Deng}
+F.~Deng.
+A counterexample to the entanglement pair function conjecture.
+\href{https://doi.org/10.83249/9sk1-7185}{doi:10.83249/9sk1-7185} (2026).
+
+\bibitem{FMV}
+U.~Feige, V.~S.~Mirrokni and J.~Vondr\'ak.
+\href{https://doi.org/10.1137/090779346}{Maximizing non-monotone submodular functions.}
+\emph{SIAM J. Comput.} \textbf{40} (2011), 1133--1153.
+
+\bibitem{Hoeffding}
+W.~Hoeffding.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables.}
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\end{thebibliography}
+\end{document}

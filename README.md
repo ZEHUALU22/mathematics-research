@@ -70,6 +70,16 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 ## Extremal combinatorics
 
+### [The Size of Universal Families for Submodular Maximization](extremal-combinatorics/submodular-testing.tex)
+
+How many subsets of an $n$-element set suffice to capture a fraction $\gamma$ of the maximum of every nonnegative submodular function? For fixed $1/4<\gamma<1$, the paper determines the exponential rate of the minimum family size $M(n,\gamma)$, where $H_2$ denotes binary entropy.
+
+$$\log_2 M(n,\gamma)=n\bigl(1-H_2(\sqrt{\gamma})\bigr)+O(\sqrt{n}\log n).$$
+
+For every fixed $0<\varepsilon<1/4$, a polynomial-size family achieves $1/4-\varepsilon$.
+
+2026-12-30 · 29 pages · [TeX source](extremal-combinatorics/submodular-testing.tex)
+
 ### [A Square-Root Transition in the Typical Structure of Clique-Free Graphs](extremal-combinatorics/growing-cliques/cliques.pdf)
 
 When does a typical labelled $K_r$-free graph stop being $(r-1)$-partite? The paper locates the transition within $O(\log\log N)$ of $2\log_2 N-2\sqrt{\log_2 N/\ln 2}$. On the multipartite side, the proper partition is typically unique up to permutation, giving a relative enumeration formula.
