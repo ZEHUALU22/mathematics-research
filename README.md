@@ -70,6 +70,12 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 ## Extremal combinatorics
 
+### [An exponential gap between random and deterministic online Ramsey numbers](extremal-combinatorics/online-ramsey/online.pdf)
+
+For all sufficiently large $k$, forcing a monochromatic clique of order $k$ takes more than $2^{(2/3+\eta)k}$ queries for some absolute $\eta>0$. Against independent replies, even with an optimized bias, the median budget is $2^{2k/3+O(\log k)}$. Painter creates this exponential gap by adjusting the color probabilities when large common neighborhoods appear.
+
+2026-12-31 · 17 pages · [PDF](extremal-combinatorics/online-ramsey/online.pdf) · [LaTeX source](extremal-combinatorics/online-ramsey/Online_Ramsey_TeX.zip) · [Research archive with verification code and notes](extremal-combinatorics/online-ramsey/Online_Ramsey_Research.zip)
+
 ### [The Size of Universal Families for Submodular Maximization](extremal-combinatorics/submodular-testing.tex)
 
 How many subsets of an $n$-element set suffice to capture a fraction $\gamma$ of the maximum of every nonnegative submodular function? For fixed $1/4<\gamma<1$, the paper determines the exponential rate of the minimum family size $M(n,\gamma)$, where $H_2$ denotes binary entropy.
