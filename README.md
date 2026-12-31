@@ -74,7 +74,7 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 For all sufficiently large $k$, forcing a monochromatic clique of order $k$ takes more than $2^{(2/3+\eta)k}$ queries for some absolute $\eta>0$. Against independent replies, even with an optimized bias, the median budget is $2^{2k/3+O(\log k)}$. Painter creates this exponential gap by adjusting the color probabilities when large common neighborhoods appear.
 
-2026-12-31 · 17 pages · [PDF](extremal-combinatorics/online-ramsey/online.pdf) · [LaTeX source](extremal-combinatorics/online-ramsey/Online_Ramsey_TeX.zip) · [Research archive with verification code and notes](extremal-combinatorics/online-ramsey/Online_Ramsey_Research.zip)
+2026-12-31 · 17 pages · [PDF](extremal-combinatorics/online-ramsey/online.pdf) · [LaTeX source](extremal-combinatorics/online-ramsey/Online_Ramsey_TeX.zip) · [Research archive with verification code and notes](extremal-combinatorics/online-ramsey/Online_Ramsey_Research.zip) · [DOI 10.5281/zenodo.25829007](https://doi.org/10.5281/zenodo.25829007)
 
 ### [The Size of Universal Families for Submodular Maximization](extremal-combinatorics/submodular-testing.tex)
 
