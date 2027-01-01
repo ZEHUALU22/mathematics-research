@@ -39,6 +39,12 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [Algebraic relations among Hurwitz zeta derivatives at integers](number-theory/hurwitz-derivatives/)
+
+The results are **conditional on the comparison and rank theorems of Paper XXIX** of OpenAI’s *The arithmetic tensor curve*. Under the stated hypotheses, differentiated distribution relations determine all algebraic relations on complete denominator grids. For first derivatives, the paper derives Conjectures 1 and 6 of Muñoz and Pérez-Marco and answers their joint independence question.
+
+2027-01-02 · 23 pages · [PDF](number-theory/hurwitz-derivatives/hurwitz-derivatives.pdf) · [LaTeX](number-theory/hurwitz-derivatives/hurwitz-derivatives.tex) · [Source, PDF and five checks](number-theory/hurwitz-derivatives/hurwitz-derivatives-v1.zip)
+
 ### [The least prime missing from a short product: A logarithmic exceptional set and the structure of extremal clusters](number-theory/Erdos1181.pdf)
 
 2026-12-23 · [PDF](number-theory/Erdos1181.pdf) · [DOI 10.5281/zenodo.25556706](https://doi.org/10.5281/zenodo.25556706)
