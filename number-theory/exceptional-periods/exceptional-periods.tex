@@ -1,0 +1,2068 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=155mm,textheight=235mm,centering,headheight=15pt,headsep=7mm]{geometry}
+\ifdefined\XeTeXversion
+ \usepackage[no-math]{fontspec}
+ \setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+ \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183D54}
+\definecolor{deep}{HTML}{00685F}
+\hypersetup{linkcolor=navy,citecolor=deep,urlcolor=deep,pdfauthor={ZeHua LU},
+pdftitle={The least exceptional period and two counting laws for Erdős's periodic harmonic series}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ga}{\gamma_{\mathrm E}}
+\newcommand{\Er}{\text{Erd\H{o}s}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{navy}ZeHua LU\hfil\itshape Exceptional periods in Erd\H{o}s's problem\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries The least exceptional period and two counting laws\\[4pt] for Erd\H{o}s's periodic harmonic series\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+Call a period $N>1$ exceptional if a periodic function taking the
+values $\pm1$ off the multiples of $N$ and zero on them has vanishing
+harmonic series. We prove that the least such period is $11025=105^2$
+and give a witness using three quadratic characters.
+The number of exceptional periods up to
+$x$ has order $\sqrt x/(\log x)^{\lambda_2}$, with
+$\lambda_2=0.4191927354003981\ldots$, the exponent in Weingartner's
+sieve for quadratic growth. Requiring the function to depend only on
+the gcd with $N$ changes the order to $\sqrt x/\log x$. Thus almost
+every exceptional period requires variation within a gcd class.
+Both orders already occur for squares of squarefree integers.
+For each family we determine the sharp upper limit for the largest
+prime factor and the joint range of any fixed number of large
+prime factors. The proof combines an integral parity
+obstruction, quadratic characters and a counting argument in which
+both the permitted primes and the obstruction depend on the preceding
+factors.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11N25. Secondary 11M06, 11J72, 11N36.\\
+\textit{Keywords.} Periodic harmonic series, quadratic characters,
+prime factors, divisor distribution.}
+
+\section{Two counting laws}\label{s:intro}
+
+For an integer $N>1$, let $f$ range over the $N$-periodic functions
+satisfying
+\begin{equation}\label{sign}
+ f(m)=0\quad(N\mid m),\qquad f(m)\in\{-1,1\}\quad(N\nmid m).
+\end{equation}
+Call $N$ \emph{exceptional} if some such $f$ has
+\[
+                  \lim_{Y\to\infty}\sum_{m\le Y} f(m)/m=0.
+\]
+We call $f$ a witness. The zero set forces its least positive period
+to be $N$. An exceptional period admitting a witness of the form
+$f(m)=h(\gcd(m,N))$ will be called \emph{symmetric}. We count periods
+once, irrespective of the number of witnesses. Write $E(x)$ and
+$G(x)$ for the counts of exceptional and symmetric periods,
+respectively, in $(1,x]$.
+
+The question of Erd\H{o}s, recorded by Livingston \cite[p.~430]{L},
+was whether $E$ vanishes identically. Our companion paper \cite{Lu}
+gives a symmetric example of period $(3\cdot5\cdot7\cdots79)^2$,
+where the product runs over primes. It also proves that every
+exceptional period is an odd square and obtains
+$E(x)\gg\sqrt{x}/(\log x)^{447/128}$. There the lower bound is
+obtained entirely with symmetric witnesses. This leaves open both
+the order of the count and the extent to which this symmetry can
+be imposed.
+
+Our first result settles the minimum over all functions in
+\eqref{sign}, with no imposed symmetry.
+
+\begin{theorem}\label{min}
+The least exceptional period is $11025=3^2\cdot5^2\cdot7^2$.
+It admits no symmetric witness.
+\end{theorem}
+
+Let $\ga$ denote Euler's constant and put
+\[
+ \Phi(v)=\exp\int_0^v \frac{\e^{-w}-1}{w}\dd w,\qquad
+ g_\alpha(z)=\int_0^\infty
+   \left(1-\frac{\e^{-zv}}{\Phi(v)}\right)\frac{\dd v}{v^{1+\alpha}}
+ \qquad (z>0,\ 0<\alpha<1).
+\]
+We write $\lambda$ for the unique solution of $g_\lambda(1/2)=0$
+in $(0,1)$. In Section~\ref{s:clock} we identify it with
+$\lambda_2$ of Weingartner \cite[Theorem~3]{W}.
+An enclosure is given in Appendix~\ref{s:num}.
+
+\begin{theorem}\label{main}
+As $x\to\infty$,
+\[
+        E(x)\asymp\frac{\sqrt{x}}{(\log x)^\lambda},\qquad
+        G(x)\asymp\frac{\sqrt{x}}{\log x}.
+\]
+Both estimates still hold if we count only $N$ for which $\sqrt N$
+is squarefree. In particular $G(x)/E(x)\asymp(\log x)^{\lambda-1}\to0$.
+\end{theorem}
+
+Write $\EE=\{n:n^2\text{ is exceptional}\}$,
+$\GG=\{n:n^2\text{ is symmetric}\}$ and $P(n)$ for the largest
+prime factor of $n$.
+
+\begin{theorem}\label{largest}
+Put $\kappa=2\e^{2\ga}/\pi^2$. Then
+\[
+ \limsup_{\substack{n\to\infty\\ n\in\EE}}
+       \frac{P(n)}{(n\log\log n)^{2/3}}=\kappa^{1/3}.
+\]
+If the multiplicities of all prime factors of $n$ are bounded by
+a fixed integer $k\ge1$, the corresponding limit superior is
+$\kappa_k^{1/3}$, where
+\[
+     \kappa_k=\kappa\prod_{q\ \mathrm{odd\ prime}}
+                 \left(1-\frac{2}{q^{2k}(q+1)}\right).
+\]
+For $n\in\GG$ one has $n\equiv1\bmod4$ and $P(n)\le\sqrt n$,
+and the bound on $P(n)$ is asymptotically sharp:
+\[
+        \limsup_{\substack{n\to\infty,\ n\in\GG\\
+                             n\ \mathrm{squarefree}}}
+                         \frac{P(n)}{\sqrt n}=1 .
+\]
+\end{theorem}
+
+There is a joint version of the power bounds. List prime factors
+of $n$ in decreasing order with multiplicity as $p_1(n),p_2(n),\ldots$,
+padding by 1. For fixed $k\ge1$ let
+\[
+         V_k(n)=\frac1{\log n}(\log p_1(n),\ldots,\log p_k(n)).
+\]
+Use the following parameter triples throughout:
+\[
+   (\mathcal H,\rho,\nu)=(\EE,1/2,\lambda)\quad\text{or}\quad
+                         (\GG,1,1).
+\]
+\begin{theorem}\label{profile}
+The set of limit points of $V_k(n)$ as $n\to\infty$ in
+$\mathcal H$ is the polytope
+\begin{equation}\label{poly}
+ \beta_1\ge\cdots\ge\beta_k\ge0,\qquad
+    \sum_{i=1}^j\beta_i+\rho\beta_j\le1
+                        \quad(1\le j\le k).
+\end{equation}
+For every open set $O\subset\R^k$ meeting this polytope,
+\[
+ \#\{X/2<n\le X:n\in\mathcal H,\ V_k(n)\in O\}
+             \asymp_{k,O} X/(\log X)^\nu .
+\]
+The same conclusions hold with $n$ restricted to squarefree integers.
+\end{theorem}
+
+In particular every fixed open interval in $(1/2,2/3)$ captures
+a positive proportion, in the sense of a positive lower limit,
+of all exceptional roots by the size of $\log P(n)/\log n$.
+It captures no symmetric roots.
+
+\paragraph{Why two exponents occur.}
+Cut an exceptional root $n=ab$ between two consecutive prime
+factors, with their full powers on their respective sides.
+A parity argument bounds the sum of the reciprocals of the
+remaining primes from below. Up to a slowly growing factor the
+threshold is $a^{-2}$. For a symmetric witness a first moment
+vanishes in each prime direction. This removes the contribution of
+exactly one occurrence of a remaining prime and raises the threshold
+to order $a^{-1}$. In the other direction, a quadratic character
+gives a way to adjoin primes up to a constant times $a^2$ to an
+existing root $a$. A different construction, with simultaneous
+integer conditions on the first moments, reaches the linear scale.
+
+For comparison, Weingartner \cite{W} counts integers for which the
+\emph{next} prime after a prefix $a$ is at most $\theta(a)$.
+He obtains a positive asymptotic constant for
+$\theta(a)\asymp a^b$, $b\ge1$. Our necessary condition concerns
+a sum over an entire suffix. The sufficient condition in the
+quadratic case includes residue classes that change with the prefix.
+We give a direct argument for these two constraints. The resulting
+estimates concern orders of magnitude. We do not determine a
+leading constant in Theorem~\ref{main}.
+
+\paragraph{Dependencies and related work.}
+We use the integral distribution theorem from \cite[Section~3]{Lu},
+which uses Baker's theorem and Dirichlet nonvanishing.
+The initial two-factor construction in \cite[Section~4]{Lu}
+is recalled with its proof so that the freedom in its choice of
+signs is explicit. Okada's criterion \cite{O} supplies a classical
+form of the unit equations. For background on the original problem
+and nonvanishing results, see \cite{CM,Bh,P}.
+The public metadata of an earlier restricted record by Anand
+\cite{An} mention counterexamples. The text was unavailable for
+comparison. We make no priority claim. All arguments here use
+established results or the indicated proofs in the companion paper.
+
+\section{What every factorization must satisfy}\label{s:cut}
+
+For a positive integer $a$ write $\Sset(a)$ for the positive
+integers supported on its prime divisors, including $1$.
+Write $(T_d g)(m)=g(m/d)$ when $d\mid m$, and zero otherwise.
+
+\subsection{Unit equations and a parity argument}
+
+We recall the precise input from \cite[Theorem~3.1]{Lu}.
+For an integral $N$-periodic function $F$ of mean zero, if its
+harmonic sum is a rational linear combination of logarithms of
+algebraic numbers, then
+\begin{equation}\label{integer}
+              F=\sum_{p\mid N}(I-pT_p)g_p
+\end{equation}
+with integral $g_p$ of period $N/p$. Here and below $p,q,r$
+in prime sums and products denote primes. The harmonic sum of the
+$p$-th term in \eqref{integer} is $\overline{g_p}\log p$ by
+telescoping, with $\overline{g_p}\in(p/N)\Z$ the mean.
+
+In particular an exceptional period $N$ is odd, by the mean-zero
+condition. Apply \eqref{integer} to $(1-N\one_{N\mid m}-f(m))/2$,
+whose sum is $(\log N)/2$. Uniqueness of the rational coefficients of
+the prime logarithms gives $v_p(N)/2\in(p/N)\Z$, forcing every
+$v_p(N)$ to be even. We may thus write $N=n^2$.
+Applying \eqref{integer} to $f$ itself gives
+\begin{equation}\label{units}
+               \sum_{d\in\Sset(n)} f(ud)/d=0 \quad ((u,n)=1).
+\end{equation}
+Indeed the series is absolutely convergent, and the two parts for
+each $p$ cancel after replacing $d$ by $pd$ in the second.
+This use of \eqref{integer} explains the input needed for arbitrary
+witnesses.
+
+\begin{proposition}\label{cuts}
+Let $n\in\EE$, $n=ab$, $(a,b)=1$, $b>1$. Put
+$B=\sum_{q\mid b}1/q$ and $C(a)=\prod_{p\mid a}(p+1)/(p-1)$. Then
+\[
+ B\ge\frac{1}{1+a^2 C(a)}.
+\]
+If $n\in\GG$, then $B>1/(a+1)$.
+\end{proposition}
+
+\begin{proof}[Proof of the first assertion]
+Set $A=a^2$. For $p\mid a$ write $p^{m_p}\parallel A$.
+Take a unit $z_p$ modulo $N$ congruent to 1 modulo $p^{m_p}$
+and to $p$ modulo $N/p^{m_p}$. Let $U_p$ send a function of $v$
+to its value at $z_pv$. The $U_p$ commute. Apply
+$A\prod_{p\mid a}(1-U_p/p)$ to \eqref{units} in the unit variable.
+For $k\ge m_p$ we have $p^{k+1}\equiv z_pp^k\bmod N$.
+Consequently the result is
+\[
+ \sum_{d\in\Sset(b)}H(ud)/d=0,\quad
+ H(v)=\sum_{0\le k_p\le m_p}
+ \left(\prod_{\substack{p\mid a\\ k_p<m_p}}
+     p^{m_p-k_p-1}(p-U_p)\right)
+ f\left(v\prod_{p\mid a}p^{k_p}\right).
+\]
+The remaining term at $k_p=m_p$ has coefficient 1.
+At a unit $u$ all evaluations of $f$ have odd values, since
+$b>1$. A factor $p-U_p$ kills such a function modulo 2.
+Thus $H(u)\equiv f(uA)\equiv1\bmod2$, whereas
+\[
+ \|H\|_\infty\le
+   \prod_{p\mid a}\left(1+(p+1)\frac{p^{m_p}-1}{p-1}\right)
+      \le A C(a).
+\]
+It follows that $1\le AC(a)(\prod_{q\mid b}(1-1/q)^{-1}-1)$.
+Use $1-\prod_{q\mid b}(1-1/q)\le B$ to conclude.
+\end{proof}
+
+\subsection{First moments for gcd classes}\label{s:moments}
+
+On a gcd class use the index $d=N/(m,N)$.
+Allow a value $e\in\{0,1,-1\}$ on the zero class $d=1$,
+and signs $\epsilon_d$ on the other classes. Put $\epsilon_1=e$,
+and define integers
+\begin{equation}\label{jets}
+ S=\sum_{d\mid N}\varphi(d)\epsilon_d,\qquad
+ J_p=\frac1p\sum_{\substack{d\mid N\\p\mid d}}\varphi(d)
+           \left(v_p(d)+\frac1{p-1}\right)\epsilon_d .
+\end{equation}
+For $p^k\parallel d$ with $k>0$ the local factor in the second sum
+including the division by $p$ is
+$p^{k-2}(k(p-1)+1)$, equal to 1 for $k=1$.
+Writing $m=(N/d)v$ and imposing $(v,d)=1$ by inclusion-exclusion
+gives
+\[
+ N\sum_{m\le Y}\frac{f(m)}m
+   =S(\log Y+\ga-\log N)+\sum_{p\mid N}pJ_p\log p+O_N(Y^{-1}).
+\]
+Indeed the contribution of class $d$, divided by its signed size,
+has the additional terms $\log d+\sum_{p\mid d}(\log p)/(p-1)$
+when its sign is nonzero. Thus a witness of this form is equivalent
+to $e=S=0$ and $J_p=0$ for all $p$.
+
+For an odd square $N$, write $r(N)=\sum_{p\equiv3\bmod4}v_p(N)/2$.
+We will also need the congruences
+\begin{equation}\label{mod8}
+ J_p\equiv0\bmod2,\qquad
+ S\equiv e+4r(N)+2\sum_{\substack{p\mid N\\p\equiv3\bmod4}}J_p
+                                                   \pmod8 .
+\end{equation}
+To see this, start with every nonzero class positive. Then
+$S=e+N-1$ and $J_p=v_p(N)N/p$ by summing the local factors.
+Flipping one sign preserves the asserted relations. For a mixed
+divisor its totient is divisible by 4 and all its $J_p$ coefficients
+are even. For a pure power $p^k$ the local coefficient is odd and
+$\varphi(p^k)\equiv p-1\bmod4$. This proves \eqref{mod8}.
+In particular $n\in\GG$ implies $n\equiv1\bmod4$.
+
+When $N=n^2$ and $n$ is squarefree we need one further congruence.
+Write $\mathcal R_N=\{q\text{ prime}:q\mid N,\ q\equiv3\bmod4\}$. We claim
+\begin{equation}\label{extra}
+    \left(4\mid J_q\text{ for every }q\in\mathcal R_N\right)
+      \quad\Longrightarrow\quad
+       \sum_{q\in\mathcal R_N}J_q\equiv4r(N)\pmod8 .
+\end{equation}
+Start again with all signs positive off the zero class.
+For $q\in\mathcal R_N$ the initial $J_q/2$ equals $N/q$ and
+is odd. To make it even, exactly one of the two indices $q,q^2$
+must be flipped, since only these have odd coefficients in $J_q$.
+Their coefficients $1,2q-1$ are both 1 modulo 4. For an index
+involving at least three primes all coefficients are zero modulo 4.
+For two primes, a nonzero contribution modulo 4 to the sum of
+the coefficients over $\mathcal R_N$ can only come from a pair
+in $\mathcal R_N$. Such a pair contributes $2+2$ modulo 4.
+Consequently the sum of the final $J_q/2$ over $\mathcal R_N$ is
+congruent to $\sum_{q\in\mathcal R_N}(N/q-1)\equiv2r(N)\bmod4$,
+as claimed.
+
+\begin{proof}[Proof of the second assertion of Proposition~\ref{cuts}]
+For $q\mid n$ take independent $K_q$ with
+$\PP(K_q=i)=(1-1/q)q^{-i}$, $i\ge0$. Put
+$F=f(\prod q^{K_q})$ for a symmetric witness.
+Truncation at $v_q(N)$ gives the valuations of a uniform residue
+modulo $N$. Hence $\E F=0$ and
+\[
+ \E[K_qF]=\left(v_q(N)+\frac1{q-1}\right)\E F-\frac{qJ_q}N=0 .
+\]
+This follows directly from \eqref{jets}. On the last valuation
+class the conditional mean of $K_q$ is $v_q(N)+1/(q-1)$.
+
+Set $T=\sum_{q\mid b}K_q$. In $\E[(1-T)F]=0$ the term $T=1$
+disappears. Conditional on $T=0$, the mean of $F$ averages
+$a^2$ signs, one for each residue modulo $a^2$. No term can be zero,
+so its absolute value is at least $1/a^2$. The ratio
+$\PP(T=j)/\PP(T=0)$ is the complete homogeneous polynomial of
+degree $j$ in $(1/q)_{q\mid b}$, at most $B^j$.
+If $B<1$, we obtain
+\[
+       1/a^2\le\sum_{j\ge2}(j-1)B^j=B^2/(1-B)^2 .
+\]
+Equality requires just one prime $q\mid b$, by the degree-two
+terms, and then $q=a+1$, impossible by parity. The case $B\ge1$
+is immediate.
+\end{proof}
+
+Taking $b=p^j$ with $p=P(n)$ gives $p\le a$ for $n\in\GG$.
+In the general case it gives $p\le1+a^2 C(a)$. By Mertens' product
+theorem,
+\begin{equation}\label{product}
+ \prod_{3\le q\le y}\frac{q+1}{q-1}
+       \sim\frac{\e^{2\ga}}{3\zeta(2)}(\log y)^2
+       =\kappa(\log y)^2 .
+\end{equation}
+For a fixed number of distinct factors the product is largest on
+the first odd primes. Their last member is $\le(1+o(1))\log n$
+by the prime number theorem when the number of factors grows.
+Boundedly many factors contribute $O(1)$. Thus
+$p^3/n^2\le p/a^2\le(\kappa+o(1))(\log\log n)^2$.
+For the refinement with multiplicities at most $k$, retain the
+first product in the bound for $\|H\|_\infty$. At $b=p^j$ it yields
+\[
+  \frac{p-1}{a^2}\le
+    \prod_{q^h\parallel a}\left(1+2\sum_{i=1}^{2h}q^{-i}\right)
+    \le\prod_{q\mid a}
+       \frac{q+1}{q-1}\left(1-\frac{2}{q^{2k}(q+1)}\right).
+\]
+The last local factors are decreasing in $q$ by the finite sum
+formula with $h=k$. The same argument therefore gives
+$\kappa_k$ in place of $\kappa$. This proves the upper bounds.
+It also gives a rigidity statement. Along a sequence tending to
+the unrestricted upper limit, the multiplicity of every fixed odd
+prime must tend to infinity. With the cap $k$ it must eventually
+equal $k$. Otherwise the local factor loses a fixed positive
+proportion along a subsequence. If the prime is missing, first
+insert it in the bounding product, with its maximal factor, and
+charge the reciprocal of that factor. This changes the bound
+on the product of distinct primes by at most a fixed multiplier.
+
+\begin{proposition}\label{manyprimes}
+A symmetric period has at least eleven distinct prime factors.
+\end{proposition}
+\begin{proof}
+Use the preceding geometric variables for all primes of $n$ and
+put $T=\sum K_p$. The sign at $T=0$ is fixed. From
+$\E[(1-T/2)F]=0$ it follows that
+\[
+ \PP(T=0)\le\tfrac12\PP(T=1)+\tfrac12\E[(T-2)_+] .
+\]
+Use $\E[(T-2)_+]=\E T-2+2\PP(T=0)+\PP(T=1)$ and cancel
+$\PP(T=0)$ on the two sides. We obtain
+\[
+ 1\le \tfrac12\sum_{p\mid n}\frac1{p-1}
+          +\prod_{p\mid n}(1-1/p)\sum_{p\mid n}\frac1p .
+\]
+For at most ten odd primes the right side is largest on the
+first ten. Indeed, order $x_i=1/p_i$ decreasingly and pad with
+zeros. In the coordinate box bounded above by the reciprocals
+of the first ten odd primes, $\sum x_i<1.066$ and $x_i\le1/3$.
+The partial derivative is
+\[
+ \frac1{2(1-x_i)^2}+
+       \prod_{j\ne i}(1-x_j)\left(1-x_i-\sum_jx_j\right)>0 .
+\]
+At the upper corner the right side of the necessary inequality
+is less than $.993$, a contradiction.
+\end{proof}
+
+\section{The least period}\label{s:least}
+
+The unit equation \eqref{units} with $u=1$ implies
+\[
+ 1\le\sum_{\substack{d\in\Sset(n)\\d>1}}1/d
+    =\prod_{p\mid n}(1-1/p)^{-1}-1 .
+\]
+If the odd root $n$ had at most two distinct prime factors,
+the product would be at most $15/8$. Thus $n\ge105$.
+We give the witness at the endpoint in full.
+
+\subsection{The signs}
+
+Let $N=11025$, and for the argument $m$ write
+\[
+ h=\gcd(m,N),\quad d=N/h,\quad u=m/h,\quad
+ X=(u/3),\qquad Y=(u/5),\qquad Z=(u/7),
+\]
+where the last three symbols are Legendre symbols.
+Only use a symbol in a row where its prime divides $d$.
+Define $f$ by Table~\ref{tab:min}. Each displayed symbol used
+in a row takes the values $\pm1$. The five expressions with
+denominator 2 also take signs, as one sees from the four possible
+inputs. On replacing $m$ by $m+N$ the new $u$ is $u+d$.
+The table covers all 27 divisors of $N$ and gives \eqref{sign}.
+
+\begin{table}[ht]
+\centering
+\caption{A witness of least possible period. Use $u=m/h$ for each character.}
+\label{tab:min}
+\begin{tabular}{rl@{\hspace{8mm}}rl}
+\toprule
+$d$ & $f(m)$ & $d$ & $f(m)$\\
+\midrule
+$1$ & $0$ & $21$ &$(-1-X-Z+XZ)/2$\\
+$3,9$ &$1$ & $45$ &$(1-X-Y-XY)/2$\\
+$5$ &$Y$ & $63$ &$(-1+X+Z+XZ)/2$\\
+$25$ &$-Y$ & $75$ &$(-1+X+Y+XY)/2$\\
+$7,49$ &$Z$ & $105$ &$(1-X-Z-XZ)/2$\\
+$15$ &$-XY$ & $147,525$ &$X$\\
+$11025$ &$YZ$ & $225,441$ &$-X$\\
+\midrule
+\multicolumn{3}{r}{$35,175,245,315,735,1225,1575,2205,3675$}&$-YZ$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cancellation for ordinary partial sums}
+
+For $r\mid105$ write $\chi_r(u)=\prod_{p\mid r}(u/p)$,
+with $\chi_1=1$. Let $a_{d,r}$ be the coefficient of $\chi_r$
+in row $d$ of the table. Each $r$ used divides $d$.
+For $r>1$ the character is nonprincipal. On the class of index
+$d$, substitute $m=(N/d)u$ and use inclusion-exclusion on
+$(u,d)=1$. In the ordinary partial sum multiplied by $N$, the
+term tends to
+\begin{equation}\label{minL}
+    a_{d,r}d\prod_{\substack{p\mid d\\p\nmid r}}
+           (1-\chi_r(p)/p)\,L(1,\chi_r).
+\end{equation}
+For $r=1$ we use the harmonic-number expansion from
+Section~\ref{s:moments}. Here are all contributions with
+$a_{d,1}\ne0$, ordered by $d$. The first line multiplies
+$\log Y_0+\ga-\log N$ for cutoff $Y_0$.
+\[
+\begin{array}{c|rrrrrrr|r}
+ d&3&9&21&45&63&75&105&\text{sum}\\\hline
+ a_{d,1}\varphi(d)&2&6&-6&12&-18&-20&24&0\\
+ \log 3&3&15&-9&30&-45&-30&36&0\\
+ \log 5&0&0&0&15&0&-45&30&0\\
+ \log 7&0&0&-7&0&-21&0&28&0
+\end{array}
+\]
+For each $r>1$, the nonzero coefficients in \eqref{minL}, read
+in increasing order of $d$, sum as follows.
+\[
+\begin{array}{r|l}
+ r&\text{coefficient of }L(1,\chi_r)\\\hline
+ 3&-9-27+27+45-54+126-270-378+540=0\\
+ 5&5-25-30+50=0\\
+ 7&7-14+49+42-84=0\\
+ 15&-15-45/2+75/2=0\\
+ 21&21/2+63/2-42=0\\
+ 35&-35-175-245-210-490-1225-1050-1470-2450+7350=0\\
+ 105&0
+\end{array}
+\]
+For example $\chi_{35}(3)=1$, giving the factors $2/3$ at the
+indices divisible by 3 in that row. This proves vanishing without
+any independence assertion about character values.
+Proposition~\ref{manyprimes} rules out every symmetric witness at
+this period, completing the proof of Theorem~\ref{min}.
+The calculation can also be reproduced by \texttt{check-minimum.cjs}.
+
+\paragraph{How the small table was found.}
+Equation~\eqref{units} severely constrains the top classes. With
+$n=105$, any $d>1$ in $\Sset(105)$ having $1/d>3/32$ must satisfy
+$f(du)=-f(u)$ for every unit $u$. In fact a term of the same sign
+would cost $2/d$ out of the excess
+$\prod_{p\mid105}(1-1/p)^{-1}-2=3/16$.
+We allowed a separate Boolean function of the visible quadratic
+symbols on each gcd class. Its expansion in products of symbols
+reduces the search to simultaneous cancellation of four principal
+coefficients and seven character coefficients. The table supplies
+the entire certificate independently of that search.
+
+\section{A quadratic character permits a larger prime}\label{s:char}
+
+Suppose $M$ is exceptional and $p\nmid M$ is an odd prime.
+Put $\chi=(\,\cdot\,/p)$. For a function $h$ taking signs on
+\emph{all} gcd classes modulo $M$, including the zero class, let
+$\epsilon_d$ have index $d=M/(m,M)$. Then
+\begin{equation}\label{twist}
+ \sum_{m\ge1}\frac{\chi(m)h(m)}{m}
+  =\frac{L(1,\chi)}{M}\sum_{d\mid M}
+    \epsilon_d\chi(M/d) w_d,\qquad
+ w_d=\prod_{q^i\parallel d}q^{i-1}(q-\chi(q)).
+\end{equation}
+Indeed, on substituting $m=(M/d)v$, inclusion-exclusion for
+$(v,d)=1$ gives the factors $1-\chi(q)/q$. All limits are
+ordinary limits, since the partial sums of $\chi$ are bounded.
+The factors $\chi(M/d)$ can be absorbed independently into the signs.
+
+\begin{lemma}\label{twistlift}
+If the signed sums of $(w_d)_{d\mid M}$ contain $t$ and $-pt$ for
+some integer $t$, then $Mp^2$ is exceptional.
+\end{lemma}
+\begin{proof}
+Choose $h_0,h_1$ for these two values in \eqref{twist}, and a
+witness $f_0$ at $M$. Set
+\begin{equation}\label{adjoin}
+             f=\chi h_0+T_p(\chi h_1)+T_{p^2}f_0 .
+\end{equation}
+The three terms occupy the disjoint layers $p\nmid m$,
+$p\parallel m$, $p^2\mid m$. This gives \eqref{sign} at $Mp^2$.
+The first two sums add to $(L(1,\chi)/M)(t-pt/p)=0$, and the
+last vanishes. In the first layer one can vary the sign by varying
+a unit modulo $p$ with the residue modulo $M$ fixed.
+\end{proof}
+
+\subsection{An exact test for this construction}
+
+Start at $m_c=3\cdot5\cdot7$. We say that a squarefree odd
+integer $m=m_c\prod_{r\in R}r$ has an \emph{allowed ordering}
+if its additional primes can be taken in an order such that
+\begin{equation}\label{order}
+                    r\le m_{\rm old}^2/5
+\end{equation}
+at each step. The integer $m_{\rm old}$ is the product at that
+point, before inserting $r$. No exceptional-period condition is
+imposed on the intermediate products.
+
+\begin{proposition}\label{quadratic}
+Suppose $m\in\EE$ has an allowed ordering, $p\nmid m$ is an odd
+prime and $p\le m^2/5$. At $M=m^2$ the construction
+\eqref{adjoin}, with $h_0,h_1$ gcd sign functions on all classes,
+gives a witness for some such $h_0,h_1$ if and only if
+\begin{equation}\label{tests}
+     p\equiv\pm1\bmod8\qquad\text{or}\qquad
+     q-\chi(q)\not\equiv0\bmod4\quad\text{for some prime }q\mid m .
+\end{equation}
+When \eqref{tests} holds we may use some $t\in\{1,3\}$ in
+Lemma~\ref{twistlift}, and $mp\in\EE$ has an allowed ordering.
+\end{proposition}
+
+\begin{proof}
+Write $W=\sum_{d\mid M}w_d=\prod_{q\mid m}(1+(q+1)(q-\chi(q)))$,
+an odd integer at least $M$. By \eqref{twist} and
+$L(1,\chi)\ne0$ the two signed sums must be $t,-pt$.
+If every $q-\chi(q)$ is divisible by 4, all $w_d$ with $d>1$
+are divisible by 4 and $W\equiv1\bmod8$. Changing signs on these
+weights does not change their sum modulo 8. The two sums are
+therefore each $\pm1\bmod8$, forcing $p\equiv\pm1\bmod8$.
+
+For sufficiency consider first the 27 weights at $m_c^2$.
+Set aside $w_1$ and, in the two rows with $g=6$ in
+Table~\ref{tab:w}, also $w_3$. Write $\mathcal A$ for the
+remaining multiset and $H$ for its total. Its weights are
+multiples of $g$, and its subset sums include
+\begin{equation}\label{pack}
+       [h,H-h]\cap g\Z
+           \quad\text{and have successive gaps at most }D.
+\end{equation}
+These assertions follow directly from the table. In each row
+check the indicated initial weights, with at most 16 subset sums.
+For each subsequent weight $w$ in increasing order, with previous
+total $S$, the last column gives the minimum of $S-2h+g-w$.
+Its nonnegativity ensures that the two progressions meet or are
+adjacent on $g\Z$. The end gaps retain their bound by using the
+old sums and their translates. The totals and minima can also be
+checked by \texttt{check-weights.cjs}.
+
+\begin{table}[ht]
+\centering
+\caption{Initial weights, with signs in the order $\chi(3),\chi(5),\chi(7)$.}
+\label{tab:w}
+\begin{tabular}{crrrrrr}
+\toprule
+Signs & $g$ & $h$ & $H$ & $D$ & Initial weights & Minimum\\
+\midrule
+$---$ &2&4&40884&4&$4,6,8$&0\\
+$+--$ &2&6&21644&4&$2,6,6,8$&0\\
+$-+-$ &4&0&27624&4&$4$&4\\
+$++-$ &2&0&14624&2&$2$&0\\
+$--+$ &6&0&30816&6&$6$&6\\
+$+-+$ &6&0&16314&6&$6$&6\\
+$-++$ &2&4&20824&4&$4,4,6,12$&4\\
+$+++$ &2&0&11024&2&$2$&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Keep the character of the final prime $p$ fixed while building the
+weights for $m$. On inserting $r$ put $b=r-\chi(r)$ and replace
+$\mathcal A$ by
+$\mathcal A\sqcup b\mathcal A\sqcup rb\mathcal A$.
+The index 1, the reserved 3 if present, and all individual
+indices $r\in R$ remain outside. Both $H$ and $W$ acquire the
+factor $1+b+rb\ge r^2$. Thus $H>.999W$ and
+$5H-Dm_{\rm old}^2\ge100$ hold at each stage before the insertion,
+by the initial table. By \eqref{order} we have
+\[
+       Db\le H-2h+g,\qquad Drb\le(1+b)H-2h+g .
+\]
+Indeed $Dr\le H-20$, $b\le r+1$ and $h,D\le6$.
+Translate the first progression by the subset sums of $b\mathcal A$
+and then the resulting progression by those of $rb\mathcal A$.
+The inequalities ensure overlap or adjacency, and the end gaps
+are bounded as before. This proves \eqref{pack} inductively.
+
+For each $z=t,-pt$ we require positive signs on a subset of weight
+$K=(W+z)/2$. Since $|z|\le3M/5$, removing any subset of the
+reserved weights leaves a target in $[h,H-h]$. It remains to get
+the residue modulo $g$ right.
+\begin{itemize}
+\item If $g=2$, take $t=1$ and use $w_1=1$ for parity.
+\item If $g=4$, take $t=1$. A weight $q-\chi(q)\equiv2\bmod4$
+must come from $q\in R$ in this row. Together with 1 it suffices.
+If there is no such weight, $W\equiv1\bmod8$ and \eqref{tests}
+gives $K\equiv0,1\bmod4$ for both targets.
+\item If $g=6$, take $t=3$. The weights $1$ and
+$a=3-\chi(3)\in\{2,4\}$, together with any $w_r\equiv2,4\bmod6$
+from $R$, give all residues. Otherwise $W\equiv1+a\bmod6$.
+Since $z\equiv3\bmod6$, the two possible residues of $K$ are
+$0,3$ for $a=2$ and $1,4$ for $a=4$. In each case $1,a$ suffice.
+\end{itemize}
+Use \eqref{pack} and absorb $\chi(M/d)$ into each sign. This proves
+sufficiency. The test concerns precisely the stated construction.
+It need not be necessary for other witnesses at the same period.
+\end{proof}
+
+\begin{corollary}\label{initial}
+For every $y\ge7$ the product $m=\prod_{3\le q\le y}q$
+belongs to $\EE$ and has an allowed ordering.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{min} starts the induction. At the next prime $p\ge11$
+the size condition holds, initially by inspection and thereafter
+by Bertrand's postulate. If $q-\chi(q)\equiv0\bmod4$ for every
+previous odd prime $q$, then $\chi(u)=(-1)^{(u-1)/2}$ for every
+positive odd $u<p$ by multiplicativity. In particular
+$\chi(p-2)=\chi(p-6)$, whereas $\chi(p-6)=\chi(3)\chi(p-2)$
+and $\chi(3)=-1$. This contradiction proves \eqref{tests}.
+\end{proof}
+
+\begin{example}\label{examples}
+At $m=105$ the test fails for $p=101$. For $p=103$ it succeeds,
+but $t=1$ fails: $W=30821$, and all weights other than 1 and 4
+are multiples of 6 whose total is divisible by 12. Thus $1$
+is not a signed sum. The freedom to take $t=3$ matters.
+
+For a large prime example put $m=\prod_{3\le q\le79}q
+=1608822383670336453949542277065$ and take
+\[
+           p=193\cdot2^{100}+1=244656565844048274488863718637569 .
+\]
+Here $3^{(p-1)/2}\equiv-1\bmod p$. Each prime divisor is therefore
+1 modulo $2^{100}$ and exceeds $\sqrt p$, proving primality.
+Since $p\equiv1\bmod8$ and $m<p\le m^2/5$, we obtain
+$mp\in\EE$ but $p>\sqrt{mp}$ rules out $\GG$.
+Also $83m\in\EE$ by Corollary~\ref{initial}, and $83m\equiv3\bmod4$
+rules out $\GG$. See \texttt{check-extreme.cjs}.
+\end{example}
+\section{A starting modulus with prescribed signs}\label{s:seed}
+
+For the symmetric count we need a witness that allows a large
+collection of signs to be chosen in advance. The argument through Lemma~\ref{pair} is the two-factor
+construction of \cite[Section~4]{Lu}, included to make explicit
+the common input and the choice of signs.
+
+\subsection{Two coprime factors}
+
+For odd $m>1$ define multisets, retaining multiplicities,
+\[
+ \mathcal F_m=(\varphi(d):1<d\mid m),\qquad
+ \mathcal H_m=(\varphi(d):d\mid m^2,\ d\nmid m).
+\]
+Say that a multiset of even positive integers of total $W$ is
+\emph{complete in the middle} if $W\ge2400$ and all even integers
+in $[1200,W-1200]$ are subset sums. Call $m$ admissible
+if both multisets have this property.
+
+The starting integers, in the order needed here, are
+\[
+\begin{aligned}
+ U&=3\cdot11\cdot17\cdot23\cdot53\cdot61\cdot67\cdot71\cdot73\cdot79,\\
+ V&=5\cdot7\cdot13\cdot19\cdot29\cdot31\cdot37\cdot41\cdot43\cdot47\cdot59 .
+\end{aligned}
+\]
+Both are admissible and $1\bmod4$. We need the additional fact
+that deleting the weight for $d=3$ from $\mathcal F_U$ still gives
+completeness in the middle. Table~\ref{tab:seed} records the checks.
+Sort the weights increasingly. For the shortest prefix with sum
+$S\ge12000$, start at the integer 1 and for each weight $w$ take
+the bitwise union with the shift by $w$. Check all even positions
+in $[1200,S-1200]$. The last column is the minimum over subsequent
+weights $w$ of the preceding total minus $2398+w$.
+Nonnegativity extends the interval by overlap. The calculations
+are in \texttt{check-seed.cjs}.
+
+\begin{table}[ht]
+\centering
+\caption{Initial intervals, including the deletion test.}
+\label{tab:seed}
+\begin{tabular}{lrrrr}
+\toprule
+Weights & Size & Prefix size & $S$ & Minimum\\
+\midrule
+$\mathcal F_U$ &1023&36&12524&8982\\
+$\mathcal H_U$ &58025&22&13790&8972\\
+$\mathcal F_U$ without $d=3$ &1022&35&12522&8980\\
+$\mathcal F_V$ &2047&47&12300&9074\\
+$\mathcal H_V$ &175099&22&12450&8876\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If $m$ is admissible and $p\nmid m$ is an odd prime with
+$p\le m/2400$, then $mp$ is admissible. Indeed
+\[
+\begin{aligned}
+ \mathcal F_{mp}&=\mathcal F_m\sqcup(p-1)(\mathcal F_m\sqcup\{1\}),\\
+ \mathcal H_{mp}&=\mathcal H_m\sqcup(p-1)\mathcal H_m
+       \sqcup p(p-1)(\mathcal H_m\sqcup\mathcal F_m\sqcup\{1\}).
+\end{aligned}
+\]
+The unscaled multisets used for translation have subset-sum gaps
+at most 1200, since this holds for each constituent, including
+the two end gaps. A union preserves the gap bound by first taking
+one set of sums and then the other translated by the full total
+of the first. The scaled gaps fit the current central interval,
+whose total before the last addition is $p(m^2-m)$.
+All translating amounts are even.
+
+Write $\delta_a(m)=\one_{a\mid m}$. For $g$ depending on the
+gcd modulo $m_0$, expand $g=\sum_{d\mid m_0}a_d\delta_d$ by
+M\"obius inversion and put $D_g(z)=\sum a_dd^{-z}$.
+Then $D_g(1)$ is the mean. If it vanishes, the ordinary harmonic
+sum is $D'_g(1)$ by the harmonic-number asymptotic. The polynomials
+multiply on products with coprime moduli, and $D_{T_a g}=a^{-z}D_g$.
+
+\begin{lemma}\label{pair}
+Let $A,B$ be coprime admissible integers, both $1\bmod4$, with
+\begin{equation}\label{pairsize}
+              A^2-A\ge B+2401,\qquad B^2-B\ge A+2401.
+\end{equation}
+Then $AB\in\GG$. Any balanced gcd sign function $h$ modulo $A$,
+zero on its zero class, can be used in the construction below.
+\end{lemma}
+\begin{proof}
+Choose such $h$ and its analogue $k$ modulo $B$ by taking
+half the total of $\mathcal F_A$ and $\mathcal F_B$ for the
+positive signs. Choose a gcd function $\beta$ modulo $B^2$
+taking signs on $B\nmid m$, the value $-1$ on $B^2\mid m$,
+and zero elsewhere, with total $-A$. Choose $w$ modulo $A^2$
+taking signs everywhere, with total $-B$. On the nonzero classes
+where $A\mid m$ use balanced signs for $w$ and take $-1$ on
+the zero class. The positive weights needed from $\mathcal H_B$
+and $\mathcal H_A$ are respectively
+$(B^2-B-A+1)/2$ and $(A^2-A-B+1)/2$.
+Both are even and lie in the required intervals.
+
+Put
+\begin{equation}\label{seedfunction}
+ f=h(k+\delta_{B^2})+(T_Ah)\beta+\delta_{A^2}k+wT_Bk .
+\end{equation}
+Index rows by $A\nmid m$, $A\mid m$ but $A^2\nmid m$, and
+$A^2\mid m$, and columns similarly for $B$. The indices of the
+unique nonzero terms, with 0 for no term, are
+$\left(\begin{smallmatrix}1&4&1\\2&4&2\\3&4&0\end{smallmatrix}\right)$.
+Moreover
+\[
+ D_f=D_h(D_k+B^{-2z}+A^{-z}D_\beta)+D_k(A^{-2z}+B^{-z}D_w).
+\]
+Each product has both factors zero at 1. Thus $f$ is a witness.
+\end{proof}
+
+\subsection{Keeping a collection of signs free}
+
+Take the first 84 pairs of twin primes with smaller member at least
+107, ending at $(3467,3469)$. Let $l$ be the product of the 168
+primes, with an extra factor 83 if needed to make
+$A=Ul\equiv1\bmod4$. Here the adjustment is unnecessary.
+Starting at $V$, multiply by unused primes from 107 in increasing
+order until the product first reaches $A$. If necessary multiply
+by 103 to make the result $B\equiv1\bmod4$.
+The checks in \texttt{check-seed.cjs} give 534 and 536 decimal
+digits for $A,B$, respectively. The primes are at most 3469,
+and admissibility, coprimality and \eqref{pairsize} hold.
+
+We may prescribe $h$ in Lemma~\ref{pair} arbitrarily at all
+indices $1<d\mid3l$. In fact, the remaining weights
+$\varphi(d)$ with $d\mid Ul$, $d\nmid3l$, are obtained from
+the deletion row of Table~\ref{tab:seed} by repeated replacements
+$H\mapsto H\sqcup(p-1)H$ for $p\mid l$. The same overlap test
+applies, starting with total $U-3$. The signed total $R$
+prescribed above satisfies $|R|\le3l-1$ and
+$R\equiv3l-1\bmod4$. In the remainder the required positive
+weight $((U-3)l-R)/2$ is even and lies in the central interval.
+
+Set $D=(AB)^2$. At each index $1<d\mid3l$ modulo $D$,
+\eqref{seedfunction} takes the negative of the prescribed sign
+of $h$ at index $d$ modulo $A$. Indeed only the second term
+is present and $\beta=-1$.
+\section{Simultaneous control of the first moments}\label{s:lift}
+
+Keep the fixed $D$ of Section~\ref{s:seed} and write $M_0=D$,
+$L_0=2^{54}$. We use the additional values $e=\pm1$ allowed in
+\eqref{jets} only at intermediate stages.
+
+\begin{lemma}\label{free}
+For any $e\in\{0,\pm1\}$ and integers $s,j$ with
+\[
+       |s|,|j|\le L_0,\quad j\equiv0,2,6\bmod8,\quad
+       s\equiv e+2j\bmod8 ,
+\]
+there are signs at modulus $M_0$ with $\epsilon_1=e$, $S=s$,
+$J_3=j$, and $J_q=0$ for all other primes.
+\end{lemma}
+
+\begin{proof}
+Here $r(M_0)$ is even. The omitted residue $4$ is forbidden by
+\eqref{extra}. Begin with the witness above and change its zero-class value
+to $e$. Initially $S=e$ and all $J_q=0$. We show how to specify the
+reserved signs before choosing any target.
+
+Take the sign of $h$ at index 3 to be positive. The signs at
+$3,9$ of this witness are respectively $-,+$ by \eqref{seedfunction}. For a desired value of $j$
+modulo 8, the following flips give the changes $(u,v)$ to
+$(S,J_3)$. No other moment changes.
+\[
+\begin{array}{c|rrr}
+ j\bmod8&0&2&6\\\hline
+ \text{indices flipped}&\varnothing&3&9\\
+ (u,v)&(0,0)&(4,2)&(-12,-10)
+\end{array}
+\]
+
+For a twin pair $(p,p+2)$ use the linear form $X_{p+2}-X_p$.
+At $X_q=q-1$ this form equals 2. Arrange the pairs in 28 triples.
+For the three forms $a,b,c$ in triple $i$ put
+\[
+                         F_i=ab+bc+ca-abc.
+\]
+At the specified point $F_i=4$ and all its first derivatives
+vanish. For a nonempty set $I$ of triples the product
+$F_I=\prod_{i\in I}F_i$ has value $4^{|I|}$ and the same vanishing.
+All monomials are squarefree with coefficients $\pm1$.
+Their prime indices determine exactly the triples used, so distinct
+sets $I$ give disjoint supports.
+
+For $d$ squarefree the value of $\prod_{q\mid d}X_q$ is
+$\varphi(d)$ and its partial derivative in $X_p$ is the
+coefficient of $\epsilon_d$ in $J_p$. We may prescribe the initial
+sign at each index of $F_I$ to be the negative of its coefficient,
+so that flipping this whole collection contributes
+$(2\cdot4^{|I|},0)$ to $(S,J_3)$. Opposite initial signs give the
+negative change. The disjoint collection $X_3F_I$ similarly gives
+$\pm(4\cdot4^{|I|},2\cdot4^{|I|})$. All of these indices divide
+$3l$ and are distinct from the pure powers of 3.
+
+For each $k=1,\ldots,27$ use six different $k$-subsets of the
+28 triples, three for each direction, in both collections.
+For instance take cyclic intervals starting at six consecutive
+points. This fixes all the required initial signs simultaneously.
+Using base 4, the changes $2\cdot4^k$ in either collection can
+supply every multiple of 8 of absolute value at most
+$8(4^{27}-1)=2^{57}-8$. Use the second collection for $j-v$,
+then the first for $s-e-u-2(j-v)$. Both are divisible by 8.
+Their absolute values are at most $L_0+10$ and $3L_0+9$,
+respectively. This proves the lemma.
+\end{proof}
+
+\subsection{Adjoining a square of a prime}
+
+Starting at $a=1$, append distinct odd primes $p\nmid M_0$ under
+the rule
+\begin{equation}\label{linear}
+     p\le \sqrt L/8=2^{24}\varphi(a),\qquad L=L_0\varphi(a)^2 .
+\end{equation}
+The order need not be increasing. At a given stage put $N=M_0 a^2$
+and $\mathcal P=\{3\}\cup\{q:q\mid a\}$. Define
+\[
+       c_3=0,\quad d_3=1,\qquad
+       c_q=\frac{2q-1}{q(q-1)},\quad d_q=q^2\quad(q\mid a).
+\]
+
+\begin{proposition}\label{tilted}
+For each chosen $e\in\{0,\pm1\}$ the following integer data
+are realizable by signs at modulus $N$ with $\epsilon_1=e$,
+$S=s$, $J_q=j_q$ for $q\in\mathcal P$ and all other moments zero,
+provided the additional congruence \eqref{extra} holds for these
+prescribed moments:
+\begin{equation}\label{target}
+\begin{aligned}
+ & |s|\le L,\qquad |j_q-c_qs|\le L/d_q,\qquad j_q\in2\Z,\\
+ & s\equiv e+4r(N)+
+     2\sum_{\substack{q\in\mathcal P\\q\equiv3\bmod4}} j_q \pmod8 .
+\end{aligned}
+\end{equation}
+In particular $\sqrt{M_0}\,a\in\GG$ when $a\equiv1\bmod4$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{free} starts the induction. Throughout we have
+$d_q\le\sqrt L/4$, since for a newly appended $p$,
+$p^2\le(p-1)\sqrt L/4$. For the step at $p$ set
+$L'=L(p-1)^2$. Then $L\ge64p^2$ and $L/d_q\ge32p$ for each
+old $q$.
+
+Take a target at $Np^2$. Use three copies of the old sign
+problem indexed by $p\nmid m$, $p\parallel m$, $p^2\mid m$,
+in that order. Use the old gcd classes of $m$ in each.
+The first two copies must also have signs at their old zero
+classes. By \eqref{jets} the equations on their three sets of
+data are
+\begin{equation}\label{tri}
+\begin{aligned}
+ s&=p(p-1)s_0+(p-1)s_1+s_2,\\
+ j_p&=(2p-1)s_0+s_1,\\
+ j_q&=p(p-1)j_{q,0}+(p-1)j_{q,1}+j_{q,2}
+                                      &&(q\in\mathcal P).
+\end{aligned}
+\end{equation}
+The coefficient $c_p$ in \eqref{target} eliminates $s_0$
+from $j_p-c_ps$. This allows the same tilted intervals to be
+used again after the step.
+
+Write $E=j_p-c_ps$ and choose an odd residue of $t$ modulo 4
+as specified below. Take $t$ in this class nearest to
+\[
+     t_*=\frac{(p-1)j_p-s}{(p-1)^2}
+           =\frac{s}{p(p-1)}+\frac E{p-1}.
+\]
+Set $s_0=t$, $s_1=j_p-(2p-1)t$,
+$s_2=s-(p-1)j_p+(p-1)^2t$. These solve the first two equations,
+and $s_0,s_1$ are odd. Since $|s|\le L'$ and $|E|\le L'/p^2$,
+\[
+ |t_*|\le(1-p^{-2})L,\quad
+ |j_p-(2p-1)t_*|=\frac p{p-1}|E|\le(1-p^{-1})L,\quad
+ |s_2|\le2(p-1)^2 .
+\]
+The rounding error is at most two. All three
+totals lie in $[-L,L]$ since $L\ge64p^2$.
+
+For $i=0,1$, prescribe $j_{q,i}\equiv0\bmod8$ at old $q\ne3$.
+Write $R=4r(N)$ and let $\xi$ be the quadratic character modulo 8
+with $\xi(\pm1)=1$ and $\xi(\pm3)=-1$.
+Choose $j_{3,i}\equiv R$ or $R+2\bmod8$.
+Together with $e_i=\pm1$ the four choices give all odd residues
+for $s_i$ in \eqref{target}, and each satisfies \eqref{extra}.
+Indeed $2j_{3,i}\equiv0$ or $4\bmod8$ respectively.
+Put $T_i=\sum_{q\in\mathcal R_N}j_{q,i}$. The choice implies
+\begin{equation}\label{total8}
+                (-1)^{T_i/2}=\xi(s_i-R)=\xi(s_i)\xi(1+R).
+\end{equation}
+
+For each old $q$ put $B=j_q-c_qs$, $B_i=j_{q,i}-c_qs_i$ and
+$H=L/d_q$. Take $j_{q,0}$ in its prescribed residue class
+so $B_0$ is within 4 of $B/(p(p-1))$. Then
+$|B_0|\le(p-1)H/p+4\le H$. Next take $j_{q,1}$ in its class
+so $B_1$ is within 4 of $(B-p(p-1)B_0)/(p-1)$.
+Thus $|B_1|\le4p+4\le H$. Solve the last equation of
+\eqref{tri} exactly for $j_{q,2}$. It is even and
+$|B_2|\le4(p-1)\le H$, by the first equation of \eqref{tri}.
+
+Finally $j_{q,2}\equiv j_q\bmod4$ for old $q$.
+Modulo 8 we have
+\[
+ (p-1)^2t\equiv4\one_{p\equiv3\bmod4},\qquad
+ (p-1)j_p\equiv2\one_{p\equiv3\bmod4}j_p.
+\]
+Substituting in $s_2$ proves its required congruence with $e_2=e$,
+since $r(Np^2)-r(N)=\one_{p\equiv3\bmod4}$.
+It remains to ensure \eqref{extra} for the last copy. Put
+$T=\sum_{q\in\mathcal R_N}j_q$, excluding the new prime.
+If any old $j_q$ with $q\in\mathcal R_N$ is $2\bmod4$,
+then so is $j_{q,2}$ and there is no condition. Otherwise
+$T\equiv0\bmod4$ and we must obtain $T_2\equiv R\bmod8$.
+For $p\equiv1\bmod4$ we already have $T_2\equiv T\equiv R\bmod8$
+by \eqref{tri} and the target condition. For $p\equiv3\bmod4$,
+\eqref{tri} and \eqref{total8} give
+\[
+   T_2\equiv T-4\one_{\{\xi(tj_p-5)=-1\}}\pmod8 ,
+\]
+since $s_0s_1\equiv tj_p-5\bmod8$. If $j_p\equiv0\bmod4$,
+the indicator is 1 for $j_p\equiv0\bmod8$ and 0 for
+$j_p\equiv4\bmod8$. In either case $T+j_p\equiv R+4\bmod8$
+by the target condition, giving $T_2\equiv R\bmod8$.
+If $j_p\equiv2\bmod4$, the two odd residues of $t$ modulo 4
+give opposite values of $\xi(tj_p-5)$. Choose the one giving
+$T_2\equiv R$. This determines the required rounding rule using
+only the target data. In all other cases either odd class works.
+The finite residue check in \texttt{check-congruences.cjs}
+reproduces this part of the argument.
+
+We can now choose the three old copies independently. They give
+the required function by \eqref{tri}. If $a\equiv1\bmod4$,
+the all-zero target is permitted with $e=0$, proving the last
+assertion.
+\end{proof}
+
+\section{Sharpness for the largest prime of a symmetric root}\label{s:symmetric}
+
+\subsection{Controlling every old prime}\label{s:allold}
+
+Proposition~\ref{tilted} leaves most moments of the starting
+modulus identically zero. To approach the largest possible prime
+we will need a separate adjustment in every direction. The next
+construction makes this possible without repeating any prime in
+the root.
+
+For $e=0,\pm1$ call an integer list $s,(j_q)_{q\mid d}$ compatible at
+$d^2$ if it satisfies \eqref{mod8} and \eqref{extra} with
+$S=s$, $J_q=j_q$ and $N=d^2$, and $8\mid j_q$ for $q\ne3$.
+Only odd squarefree $d$ divisible by 3 will be used.
+
+\begin{lemma}\label{allprime}
+There is a fixed odd squarefree integer $d_0\equiv1\bmod4$,
+divisible by 3 and with all prime factors below $10^6$, for which
+every such compatible list with
+$|s|,|j_q|\le2^{52}$ is realizable at $d_0^2$ with $\epsilon_1=e$.
+\end{lemma}
+\begin{proof}
+Let $Q_0$ be the set of prime factors of $AB$ except 3.
+It has $10+11+168+177-1=365$ elements.
+In the proof of Lemma~\ref{free}, the initial signs can be fixed
+once for all targets. None of the flips there uses a single
+index $q\in Q_0$. At a fixed such $q$ we may choose its sign
+either way while realizing a given target of size at most $2^{53}$.
+Indeed, to reverse it first realize the target $2e-s,-j$
+at the same $e$, then negate all signs except that at index 1.
+This preserves the required congruences and stays within $2^{54}$.
+We require this freedom at only one specified index per copy.
+
+Take the first $6570$ twin prime pairs above 3469, the last
+$(785501,785503)$, and let $b$ be the product of their members.
+These finite facts are verified by the sieve in
+\texttt{check-all-primes.cjs}. Put $d_0=ABb$. Each pair contributes
+one prime $3\bmod4$, so $d_0\equiv1\bmod4$. Divide the pairs into
+2190 triples and use the polynomials $F_I$ of Lemma~\ref{free}
+on these triples. For each $k=1,\ldots,27$ we can allocate six
+different $k$-subsets to each $q\in Q_0$, using cyclic intervals
+with distinct starting points. All these polynomials have disjoint
+monomial supports, including across sizes. Their indices $h$ divide
+$b$ and exceed 1.
+
+Fix the list in the assertion. Temporarily replace the $j_q$ for
+$q\in Q_0$ by zero and replace $s$ by
+\[
+                      s'=s-\sum_{q\in Q_0}(q-1)j_q .
+\]
+Apply Proposition~\ref{tilted} with $a=b$ and with the starting
+bound $2^{53}$ instead of $2^{54}$. The proof applies verbatim
+with threshold $2^{53/2}\varphi(a)/8$ at each insertion.
+All primes inserted are below $10^6$. The congruences are unchanged,
+and all size requirements hold: $|s'|<2^{74}$, each $d_q$ in
+\eqref{target} is at most $10^{12}$, and $\varphi(b)>2^{100}$.
+The recursive construction ends in independent copies of
+Lemma~\ref{free} indexed by divisors $h\mid b^2$, corresponding
+to the indices $hd$ with $d\mid M_0$. In each such copy the
+prescribed local total, zero-class sign and local moments must be
+retained when choosing the initial signs. In fact, if these data
+are $s_h,e_h,J_{q,h}$, the global quantities before the flips are
+\[
+\begin{aligned}
+  S&=\sum_h\varphi(h)s_h,\qquad
+  J_q=\sum_h\varphi(h)J_{q,h} &&(q\mid AB),\\
+  J_r&=\sum_{h:\,r\mid h}\frac{\varphi(h)}r
+      \left(v_r(h)+\frac1{r-1}\right)s_h &&(r\mid b).
+\end{aligned}
+\]
+Thus the choice between the two realizations in one copy has
+no effect on the other copies or on any of these sums.
+
+For an allocated monomial of index $h$ choose the initial sign
+at $hq$ using precisely the freedom in the first paragraph.
+Flipping all the signs for one allocated polynomial of degree
+parameter $k=|I|$ then changes $(S,J_q)$ by
+\[
+                 \pm 2\cdot4^k(q-1,1)
+\]
+and leaves all other moments unchanged. In fact the value and
+derivatives of $X_qF_I$ give these changes exactly as in
+Lemma~\ref{free}. Choose the two directions on three allocations
+each. Base 4 now gives every prescribed $j_q$ in $Q_0$ and
+simultaneously restores $s$. No index $h$ was asked to provide
+two independent choices in the same copy.
+\end{proof}
+
+Let $d=d_0a$ with $a$ obtained by appending distinct odd primes
+coprime to $d_0$ under $p\le 2^{23}\varphi(a_{\rm old})$.
+In Proposition~\ref{tilted} we may now take
+\[
+ M_0=d_0^2,\quad L_0=2^{52},\quad
+ \mathcal P=\{q:q\mid d\},\quad c_q=0,\quad d_q=1
+                                      \quad(q\mid d_0),
+\]
+with $c_q,d_q$ as before for $q\mid a$. Require also
+$8\mid j_q$ for $q\mid d_0$ other than 3. Indeed
+Lemma~\ref{allprime} is exactly the new base assertion. In the
+step \eqref{tri} these old coordinates have $j_{q,0},j_{q,1}$
+divisible by 8 by construction, hence so is $j_{q,2}$.
+The proof for every other coordinate is unchanged.
+
+\subsection{The sharp bound for symmetric roots}\label{s:glimit}
+
+Fix a prime $l>10^6$ with $l\equiv1\bmod8$. Choose successively
+one prime in each interval $(2^j,2^{j+1})$ for $j\ge20$,
+omitting the interval containing $l$. This is possible by
+Bertrand's postulate. Use the first $i$ choices for $a$, adjoining
+83 at the end if needed to make $d=d_0a\equiv1\bmod4$.
+The prime 83 is absent from $d_0$. The first new prime is below
+$2^{22}$ and subsequent choices grow by factors at most 8, so
+all insertions obey the preceding rule. As $i\to\infty$,
+\[
+ \varphi(a)\asymp a,\quad
+ \log d\asymp i^2,\quad
+ \max_{q\mid d} q=d^{o(1)} .
+\]
+In particular the allowable width for each moment at $d^2$
+is at least $d^{2-o(1)}$ and the allowable total is comparable to $d^2$. Since $l$ is fixed,
+it can also be appended for large $i$ and the same estimates
+hold at $(ld)^2$.
+
+Take a prime $p\equiv1\bmod8$ with
+$p\sim d\sqrt{l(l-1)}$ by the prime number theorem in progressions.
+We will realize $n=ldp\in\GG$. For the three layers at $p$ use
+\eqref{tri} with
+\[
+             s_0=1,\qquad s_1=-(2p-1),\qquad s_2=(p-1)^2 .
+\]
+These give total and $p$-moment zero. We build the last layer
+first. It has modulus $(ld)^2$, and its total is close to the
+contribution of an all-positive first layer at $l$.
+
+Use the following three layers at $l$, each of modulus $d^2$.
+\begin{enumerate}
+\item In the first take all signs positive, of total $d^2$ with
+moments $2d^2/q$ for $q\mid d$.
+\item In the middle take total $v$ nearest to zero subject to
+$v\equiv-(2l-1)d^2\bmod 8(p-1)$, with every moment zero and
+zero-class sign $-1$. This is possible by the extended proposition:
+$v\equiv-1\bmod8$, $|v|\le4(p-1)=O_l(d)$ and
+$d\equiv1\bmod4$.
+\item In the last take zero-class value 0 and total
+\[
+           w=(p-1)^2-l(l-1)d^2-(l-1)v=o_l(d^2).
+\]
+For each $q\mid d$, choose the moment $u_q$ nearest to $c_q w$
+subject to
+\[
+                 u_q\equiv-l(l-1)2d^2/q\pmod{8(p-1)} .
+\]
+Here $8\mid w$ and $8\mid u_q$ for every $q$.
+The error in each choice is at most $4(p-1)$, within the
+available widths. Thus the list is realizable.
+\end{enumerate}
+
+The total is $s_2$ as required. Its moments $J_{q,2}$, now
+for all $q\mid ld$, are
+\[
+    J_{l,2}=(2l-1)d^2+v,\qquad
+    J_{q,2}=l(l-1)2d^2/q+u_q \quad (q\mid d).
+\]
+They are $O_l(d^2)$ and divisible by $8(p-1)$. In the first two
+layers at $p$ choose zero-class signs $1,-1$ respectively and set
+\[
+              j_{q,0}=0,\qquad j_{q,1}=-J_{q,2}/(p-1)
+                        \qquad(q\mid ld).
+\]
+These choices satisfy the congruences since $ld\equiv1\bmod4$,
+$s_0\equiv1\bmod8$, $s_1\equiv-1\bmod8$ and every moment is
+a multiple of 8. All entries and tilted errors are $O_l(d)$.
+The extended proposition at $(ld)^2$ therefore supplies both
+layers. Substitution in \eqref{tri} gives the desired symmetric
+witness. The size restriction on adjoining a prime was used
+only up to $ld$. The step at $p$ used the identities
+\eqref{tri} directly. Finally $P(n)=p$ and
+\[
+                 \frac{P(n)}{\sqrt n}
+              =\sqrt{\frac{p}{ld}}\longrightarrow(1-1/l)^{1/4}.
+\]
+Letting the fixed prime $l$ tend to infinity proves the sharp
+symmetric assertion of Theorem~\ref{largest}.
+
+\begin{remark}
+One can approach this bound faster than every negative power
+of $\log n$. Use the classical fixed-modulus prime number theorem
+with error $O(x\exp(-c\sqrt{\log x}))$ in $\pi(x;8,1)$.
+First choose $d$ as above without omitting any interval.
+Take $Y=\exp(\eta\sqrt{\log d})$, where $0<\eta<c/4$.
+There is a prime $l\equiv1\bmod8$ in $[Y,2Y]$ not dividing $d$,
+as $d$ has $O(\log d)$ prime factors. We can append it since
+$l=d^{o(1)}$. For $X=d\sqrt{l(l-1)}$ the same prime number theorem
+supplies $p\equiv1\bmod8$ with
+$0<p-X\le X\exp(-c\sqrt{\log X}/2)$.
+In the preceding construction the total in the last layer at $l$
+now satisfies
+\[
+ |w|\ll d^2l^2\exp(-c\sqrt{\log X}/2)+dl^2=o(d^2).
+\]
+All rounding errors are $O(dl)$, the moments of the assembled
+last layer at $p$ are $O(d^2l^2)$, and after division by $p-1$
+the required entries have size $O(dl)=d^{1+o(1)}$.
+The available widths are still at least $d^{2-o(1)}$.
+Thus along these squarefree symmetric roots
+\[
+       0<1-P(n)/\sqrt n\sim 1/(4l)
+           \le \exp(-c'\sqrt{\log n})
+\]
+for some $c'>0$, since $\log n\sim2\log d$.
+\end{remark}
+\section{The exponent and two prime processes}\label{s:clock}
+
+We now count roots. We use two critical lines $u=\rho t$, with
+\[
+           (\rho,\nu)=(1/2,\lambda)\quad\text{or}\quad(1,1).
+\]
+The first arises from the quadratic condition \eqref{order}, the
+second from \eqref{linear}. Our estimates will also allow a
+reciprocal sum in place of a bound on the next prime.
+
+\subsection{An integral defining the critical function}
+
+Recall $\Phi$ and $g_\alpha$ from Section~\ref{s:intro}.
+At zero the expression in parentheses in $g_\alpha(z)$ equals
+$(z-1)v+O_z(v^2)$. At infinity $1/\Phi(v)\ll1+v$.
+For $z=1/2$ the derivative of
+$\log(\e^{-v/2}/\Phi(v))$ is $(1-\e^{-v})/v-1/2$,
+strictly decreasing from $1/2$ to $-1/2$. Hence the integrand
+is negative and then positive, with one crossing at $v_*>0$.
+It follows that $v_*^\alpha g_\alpha(1/2)$ is strictly decreasing
+in $\alpha$. Its limits at 0 and 1 are $+\infty$ and $-\infty$,
+respectively. This proves existence and uniqueness of $\lambda$.
+
+Put $g=g_\lambda$. Differentiation under the integral gives
+$g'>0$, $g''<0$, and for $z\ge1/4$,
+\begin{equation}\label{gest}
+ |g(z)|\ll(1+z)^\lambda,\qquad
+ |g^{(j)}(z)|\ll(1+z)^{\lambda-j}\quad(j=1,2).
+\end{equation}
+In fact $g'(z)\ge\Gamma(1-\lambda)z^{\lambda-1}$, so
+$g(z)\gg z^\lambda$ for $z\ge2$.
+The function $h(z,v)=1-\e^{-zv}/\Phi(v)$ satisfies
+\[
+ -z h_z(z,v)+h(z+1,v)-h(z,v)=-v h_v(z,v).
+\]
+Integration by parts, with the two endpoint terms zero, gives
+\[
+           \lambda g(z)-z g'(z)+g(z+1)-g(z)=0 .
+\]
+For the respective pairs $(\rho,\nu)$ define
+\[
+ F(t,u)=t^\lambda g(u/t)\quad\text{or}\quad F(t,u)=u-t .
+\]
+In both cases $F$ is increasing in $u$, vanishes at $u=\rho t$
+and satisfies
+\begin{equation}\label{Feq}
+             tF_t(t,u)+F(t,u+t)-F(t,u)=0 .
+\end{equation}
+For $u\ge t/4$ all first and second derivatives are bounded by
+$O(t^{\nu-1})$ and $O(t^{\nu-2})$, respectively. For the
+$t$ derivatives use \eqref{Feq} and its derivatives together with
+\eqref{gest}. Also $F_+(t,u)\ll u^\nu$ for $u>0$ and
+$F(t,u)\gg_\delta t^\nu$ for $u\ge(\rho+\delta)t$.
+
+\subsection{Identification with the sieve exponent}
+
+Let $\omega$ be Buchstab's function, zero below 1. Its transform
+$W(v)=\int_1^\infty\omega(y)\e^{-vy}\dd y$ satisfies
+$-vW'(v)=\e^{-v}(1+W(v))$ by integrating
+$(y\omega(y))'=\omega(y-1)$ above 1 with the boundary term at 1.
+Consequently
+\[
+ 1+W(v)=\exp\int_v^\infty\frac{\e^{-z}}z\dd z,\qquad
+ \Phi(v)^{-1}=\e^{\ga}v(1+W(v)).
+\]
+The second identity follows by differentiation and the usual
+integral for Euler's constant. Split off the transform
+$\e^{-\ga-v}/v$ of the constant $\e^{-\ga}$ on $[1,\infty)$.
+The rapid decay of $\omega(y)-\e^{-\ga}$, as in
+\cite[Lemma~1]{W}, permits absolute interchange in the remainder.
+For $0<\alpha<1$ this gives
+\begin{align*}
+ \frac{g_\alpha(z)}{\Gamma(1-\alpha)}
+ =\frac{(z+1)^\alpha}{\alpha}
+ -\e^{\ga}\left(z^{\alpha-1}+
+   \int_1^\infty(\omega(y)-\e^{-\ga})(z+y)^{\alpha-1}\dd y\right).
+\end{align*}
+Setting $z=1/2$ and equating to zero gives exactly equation (7)
+of \cite[Theorem~3]{W} with $a=2$, $s=-\alpha$.
+This proves $\lambda=\lambda_2$ independently of our counts.
+
+\subsection{Time and prime selection}
+
+Use the odd primes successively, with an independent choice at
+each prime $p$. Write $\ell=\log p$.
+We use the following laws for an increment $X_p$.
+\begin{enumerate}
+\item In the squarefree model select $p$ with probability
+$1/(p+1)$, adding $\ell$ on selection and 0 otherwise.
+For the construction \eqref{linear} use the same choices and add
+$\log(p-1)$ in place of $\ell$.
+\item In the unrestricted model add $j\ell$ with probability
+$(1-1/p)p^{-j}$ for $j\ge0$.
+\end{enumerate}
+In a fixed prime range the probability of the resulting integer
+$a$ is $1/(aZ)$ with $Z=\prod(1+1/p)$ in the first case and
+$Z=\prod(1-1/p)^{-1}$ in the second. This remains true when the
+increments record $\log\varphi(a)$ instead of $\log a$.
+
+Time advances by $\Delta_p=\E X_p$ at $p$. Begin at a fixed
+$t_0>2$, and write $t_p^-=t_0+\sum_{q<p}\Delta_q$ and
+$t_p^+=t_p^-+\Delta_p$. We use only these grid times, rounding
+a prescribed endpoint within 1 when necessary. By Mertens'
+estimates \cite{T}, at $t=t_p^-$
+\begin{equation}\label{time}
+   \ell=t+O(1),\quad 0<\Delta_p<1,\quad
+   \E X_p^2\ll t\Delta_p,\quad Z_{\le p}\asymp t .
+\end{equation}
+Here $\Delta_p$ is $\ell/(p+1)$, $\log(p-1)/(p+1)$ or
+$\ell/(p-1)$, and each differs from $\ell/p$ by a summable
+quantity. The probability of no selection between times $s$ and $T$
+is $s/T+O(1/s)$ by the reciprocal prime sum with its
+$O(1/\log y)$ remainder. Increase $t_0$ if necessary so that
+$t_p^-\ge\ell$ at every step. This offset is fixed even if the
+random choices start much later.
+
+Start at a grid time $s$ and value $u\ge\rho s$ and put
+\begin{equation}\label{proc}
+       U_{t+\Delta_p}=U_t+X_p+b(t+\Delta_p)-b(t),\qquad U_s=u.
+\end{equation}
+Use $b=0$ or, only when $\rho=1/2$, $b(t)=\log(1+t)$.
+Let $A_T$ be the event $U_r\ge\rho r$ at every grid time
+$s\le r\le T$.
+
+\begin{lemma}\label{process}
+Uniformly in $T\ge s$ and $u\ge\rho s$, with
+$K=(1+u+s)^\nu$, we have
+\begin{align}
+ \E[F(T,U_T)\one_{A_T}]&=F(s,u)+O(s^{\nu-1}),\label{first}\\
+ \PP(A_T)&\ll K T^{-\nu},\qquad
+ \E[U_T^\nu\one_{A_T}]\ll K,\label{surv}\\
+ \E[U_T^2\one_{A_T}]&\ll u^2+K T^{2-\nu}.\label{second}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $\rho=1/2$, at a surviving step of length $\Delta=\Delta_p$
+the conditional expected change in $F$ has absolute value
+\begin{equation}\label{drift}
+                     O((\Delta+\Delta^2)t^{\nu-2}).
+\end{equation}
+Indeed first hold time fixed. Replace the expected jump by
+$\Delta(F(t,U_t+t)-F(t,U_t))/t$.
+For a single selection, the jump size differs from $t$ by $O(1)$,
+so the error including the change in its coefficient is
+$O(\Delta t^{\nu-2})$ by the first derivative bound. In the
+unrestricted model the terms with $j\ge2$ and their contribution
+to the mean cost $O(t^\nu/p^2)$ by the geometric tail.
+Now increase time by $\Delta$. The first term is
+$\Delta F_t(t,U_t)$ with error $O(\Delta^2t^{\nu-2})$, using the
+mixed derivative bound and $\E X_p=\Delta$.
+The change in $b$ costs at most $O(\Delta t^{\nu-2})$.
+The two first-order terms cancel by \eqref{Feq}. Even on crossing
+the line we stay in the range $U_{t+\Delta}\ge(t+\Delta)/4$.
+For $\rho=1$ the expected change is exactly zero by linearity.
+
+Stop at the first strict downcrossing. In the nonlinear case the
+sum of \eqref{drift} is $O(s^{\nu-1})$ because $\nu<1$.
+The value at a crossing is nonpositive and bounded in absolute
+value by $O(s^{\nu-1})$, since the distance below the line is
+less than 1. This also holds for the linear case. Summing the
+conditional changes up to the finite horizon proves \eqref{first}.
+
+For $T\le4s+20$ the probability estimate is immediate.
+For larger $T$, take a grid time $r=2T/3+O(1)$. The probability of
+any selection after $r$ up to $T$ is at most $.4$ for large $T$,
+independently of $A_r$. With no such selection, survival requires
+$U_r\ge\rho T-O(1)\ge(4\rho/3)r$. By \eqref{first} this part has
+probability $O(K T^{-\nu})$. Iterate
+$\PP(A_T)\le .4\PP(A_r)+O(KT^{-\nu})$, noting that
+$.4(T/r)^\nu<.7$ for large $T$. For the expectation in
+\eqref{surv} use the probability bound on $U_T\le2T$ and
+$F(T,U_T)\gg U_T^\nu$ above $2T$.
+
+Finally stop the sum of the centered increments $X_p-\Delta_p$
+at the same crossing. Its second moment is bounded by
+\[
+       \sum_{s\le t_p^-<T}\PP(A_{t_p^-})\E X_p^2
+                        \ll K T^{2-\nu}
+\]
+by orthogonality of the stopped increments and \eqref{surv}.
+On $A_T$ the difference between $U_T$ and this sum is
+$O(u+T)$. Using \eqref{surv} on the term with $T^2$ proves
+\eqref{second}.
+\end{proof}
+
+\section{Upper bounds from sums over the remaining primes}\label{s:upper}
+
+Use the unrestricted model of Section~\ref{s:clock} from the first
+odd prime. Write $U^0_t$ for the sum of the increments up to $t$
+and $U_t=U^0_t+b(t)$, where $b(t)=\log(1+t)$ for $\EE$ and
+$b(t)=0$ for $\GG$. Do not stop this process.
+
+\begin{lemma}\label{suffix}
+Let $T\le T'\le4T$ be grid times, and fix $c>0$ and $C_0\ge0$.
+Suppose an event $\mathcal B$ requires, at each grid time
+$s\le T$ such that $\rho s-U_s>h_0$,
+\begin{equation}\label{suffixeq}
+        \sum_{\substack{s<t_q^+\le T'\\X_q>0}}\frac1q
+                  \ge c\,\e^{-U_s/\rho}-C_0\e^{-T}.
+\end{equation}
+Here $h_0>t_0$ is a fixed integer with
+$C_0\e^{-h_0/\rho}\le c/2$. Then
+\[
+  \PP(\mathcal B)\ll T^{-\nu},\qquad
+  \E[(U^0_{T'})^2\one_{\mathcal B}]\ll T^{2-\nu}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $D=\max_{s\le T}(\rho s-U_s)$. When $D\le h_0$,
+raising the initial value by $h_0$ makes the whole path survive
+up to $T$. Lemma~\ref{process} gives both estimates, using also
+the independent increments after $T$, whose sum has second moment
+$O(T^2)$ by \eqref{time}.
+
+Otherwise take an integer $h\ge h_0$ and consider $h<D\le h+1$.
+Condition on the history up to the \emph{first} time $s\le T$
+at which $\rho s-U_s>h$. This is a stopping time even though
+the location of the maximum need not be. We keep the depth interval
+as an indicator inside the conditional expectation. Since the increments
+are nonnegative and time steps less than 1,
+\[
+             \rho s\le U_s+h+1\le\rho s+1 .
+\]
+The path shifted up by $h+1$ must survive from $s$ through $T$.
+Furthermore, on this event and $\mathcal B$, \eqref{suffixeq}
+requires
+\begin{equation}\label{cross}
+  1\le \frac2c\,\e^{s-h/\rho}
+       \sum_{s<t_q^+\le T'}\one_{\{X_q>0\}}/q .
+\end{equation}
+
+For a given future prime $q$ the selection probability is $1/q$.
+Conditionally on selection, the process has the law obtained by
+adding $\log q$ at $q$ to a fresh copy of the unrestricted future.
+Move this extra increment to time $s$. This can only enlarge the
+shifted survival event and does not change the terminal total.
+The enlarged process starts at $u=U_s+h+1+\log q\ll1+\log q$,
+as $s\le\log q+O(1)$. Its survival probability and second moment
+on survival at $T'$ (requiring survival only to $T$) are bounded by
+\[
+    O((1+\log q)^\nu T^{-\nu}),\qquad
+    O((1+\log q)^\nu T^{2-\nu}),
+\]
+respectively. Indeed apply Lemma~\ref{process} up to $T$, use
+$u\ll T$ to absorb $u^2$, and then use the independent increments
+up to $T'$. The shifted terminal value dominates $U^0_{T'}$.
+This argument includes the case $t_q^+>T$, because only the one
+extra copy of $\log q$ was moved.
+
+Multiply by the corresponding term of \eqref{cross} and the
+selection probability. The bound $\pi(x)\ll x/\log x$ gives
+\[
+        \e^s\sum_{t_q^+>s}\frac{(1+\log q)^\nu}{q^2}
+                             \ll(1+s)^{\nu-1}\ll1 .
+\]
+Both required estimates on this depth interval follow with an
+extra factor $O(\e^{-h/\rho})$. They are uniform in the history
+at the first crossing, so averaging introduces no factor for the
+possible times of crossing. Sum over $h$.
+\end{proof}
+
+\subsection{Removing one copy of the largest prime}
+
+Count $n\in\mathcal H$ in $X/2<n\le X$. Group these integers by
+their largest prime $p$, using
+\[
+          y<p\le y^2,\qquad y=X^{1/2^j},\quad j=1,2,\ldots
+\]
+as long as $y$ exceeds a fixed large constant. The remaining
+integers have prime factors in a fixed finite set and number
+$(1+\log X)^{O(1)}$. Put $m=n/p$, removing only one copy.
+Let $T,T'$ correspond to the cutoffs $y,y^2$, respectively,
+so $T=\log y+O(1)$ and $T'\le4T$.
+
+In the unrestricted model through $T'$ the integer $m$ has a
+unique path. At any time $s\le T$ let $a$ be its prefix, including
+all powers of the primes seen so far. Then $\log a=U_s^0$
+and $a$ is also a full prefix of $n$, with nonempty suffix since
+$p>y$. In Proposition~\ref{cuts} we have $C(a)\ll(1+s)^2$ by
+\eqref{product}. Removing $p$ decreases the reciprocal sum by
+at most $1/y$, including when $p$ still divides $m$. Thus
+\eqref{suffixeq} holds with fixed constants in both cases.
+
+By Lemma~\ref{suffix} and $Z\asymp T$, the possible $m$ satisfy
+\[
+         \sum_m\frac1m\ll T^{1-\nu},\qquad
+         \sum_m\frac{(\log m)^2}m\ll T^{3-\nu}.
+\]
+For fixed $m$ there are $O(X/(m\log y))$ choices for $p$,
+since $X/m>y$. The first group contributes
+$O(X/(\log X)^\nu)$. For $j\ge2$ we have $m>\sqrt X/2$,
+so the second estimate bounds the contribution of that group by
+\[
+               O\left(\frac{X(\log y)^{2-\nu}}{(\log X)^2}\right).
+\]
+Sum the geometric series and then sum over dyadic ranges to obtain
+both upper bounds in Theorem~\ref{main}.
+
+\subsection{Necessary inequalities for the largest factors}
+
+For $p_j(n)>1$ consider the cut just before all copies of $p_j(n)$.
+The suffix has at most $j$ distinct prime factors and reciprocal
+sum at most $j/p_j(n)$. Its complementary factor $a$ satisfies
+$a\le n/(p_1(n)\cdots p_j(n))$, even in the presence of ties.
+Proposition~\ref{cuts} gives
+\[
+   \rho\log p_j(n)\le \log a+O_j(1+\log\log n).
+\]
+After division by $\log n$ we obtain the inequalities
+\eqref{poly} for every limit point. If $p_j(n)=1$, the corresponding
+inequality already holds. This proves necessity in
+Theorem~\ref{profile}.
+\section{Lower bounds with prescribed large factors}\label{s:lower}
+
+We first produce many prefixes by Lemma~\ref{process}. The
+symmetric construction only needs the linear boundary. In the
+general construction we must also handle the character constraint
+\eqref{tests}, which depends on all previously chosen primes.
+
+\subsection{Two starting points}
+
+For $\EE$ begin with the product $m$ of the odd primes through
+$z$, as in Corollary~\ref{initial}. Use the squarefree model on
+subsequent primes, with $b=0$, adding $\log p$ on selection.
+The quantity tracked at every step is
+\[
+           U=\log m-\tfrac12\log5,
+\]
+where $m$ now denotes the current product. If $U\ge t/2$ just
+before selecting $p$, then $p\le \e^t\le m^2/5$. Discard a path
+permanently if a selected prime fails \eqref{tests} for its current
+product. On every surviving path the product belongs to $\EE$
+by Proposition~\ref{quadratic}.
+
+For $\GG$ begin by appending to $M_0$ the squares of all primes
+between 3469 (excluded) and $z$, as permitted by \eqref{linear}.
+Use the squarefree model on subsequent primes with $\log(p-1)$
+on selection and $b=0$. Track
+\[
+        U=\log(2^{24}\varphi(a)),\qquad m=\sqrt{M_0}\,a,
+\]
+where $a$ is the product of all appended primes, including those
+up to $z$. Now $U\ge t$ before selecting $p$ gives \eqref{linear}.
+We impose $a\equiv1\bmod4$ only on the final product. Until that
+point we use the entire conclusion \eqref{target}.
+
+In each case the initial time is $s=\log z+O(1)$ and the initial
+value $u\sim z$ by the prime number theorem. In particular the
+starting point can be taken arbitrarily late, with
+$F(s,u)\gg u^\nu$ and $K=(1+s+u)^\nu\asymp u^\nu$.
+The offset $t_0$ in \eqref{time} does not depend on $z$.
+
+\subsection{Cost of forbidden character patterns}
+
+Consider the $\EE$ process. At a grid time $S$ on a surviving
+path choose the first
+\[
+         k_0=\left\lfloor\log_3\frac{S}{8\log m_c}\right\rfloor
+\]
+primes appended to $m_c$, including those used in the initial
+product. These primes are available because the product after
+$j$ insertions has logarithm at most $3^j\log m_c$ by
+\eqref{order}, whereas the present logarithm is at least $S/2$.
+Their product $D$ satisfies $D\le\e^{S/8}$.
+
+For a new prime $p$ to fail \eqref{tests}, its symbols $(q/p)$
+at all $k_0$ primes must take one prescribed pattern. By quadratic
+reciprocity, after fixing $p\bmod4$ this imposes one prescribed
+Legendre symbol on $p$ modulo each $q$. The Chinese remainder
+theorem bounds the fraction of offending reduced classes modulo
+$4D$ by
+\[
+                   \eta(S)=2^{-k_0}\ll S^{-\log2/\log3}.
+\]
+These classes can be fixed from the history at $S$. The
+Brun--Titchmarsh inequality \cite{MV} bounds the number of primes
+in these classes in $(H,2H]$, for $H\ge\e^{3S/4}$, by
+$O(\eta(S) H/\log H)$, since $\log(4D)\le S/8+O(1)$.
+In particular the reciprocal sum of such primes at steps between
+$S$ and $2S+O(1)$ is $O(\eta(S))$. We have used only an upper
+bound for primes in specified residue classes.
+
+Split the time from $s$ onwards into successive intervals with
+endpoints $2^j s$ rounded to the grid. At the start $S$ of one
+interval, fix the history of a still surviving path. If a given
+prime $p$ in the interval is selected, its increment becomes
+deterministic and the expected sum of the other increments up
+to it is $O(S)$. Using $F_+(t,U)\ll U^\lambda$ and concavity,
+the conditional expected positive value at that step is
+$O(U_S^\lambda+S^\lambda)$, even if all intervening survival
+conditions are dropped. Multiplying by $1/(p+1)$ and summing over
+the prescribed classes bounds the cost of dropping paths at
+a failed test. Average over histories at $S$, using \eqref{surv}
+for paths surviving the boundary alone. The expected loss of
+$F$ in this interval is $O(K\eta(S))$.
+
+\subsection{Harmonic mass of the prefixes}
+
+Write $A_T^*$ for survival up to $T$ with all required tests.
+Summing the expected changes on the paths still present, deleting
+a negative value at a boundary crossing only improves a lower
+bound. Thus by \eqref{drift} and the preceding estimate,
+\[
+ \E[F(T,U_T)\one_{A_T^*}]
+ \ge F(s,u)-O(s^{\nu-1})
+       -O\left(K\sum_{j\ge0}\eta(2^j s)\right)
+\]
+in the general construction. In the symmetric construction the
+last term is absent and the drift is zero. The constants are
+uniform in $z$. Since the series tends to zero as $s\to\infty$,
+we can now fix $z$ sufficiently large to have a positive lower
+bound independent of $T$. By \eqref{second}, the part with
+$U_T>CT$ contributes at most
+\[
+          O\left(C^{\nu-2}(K+u^2T^{\nu-2})\right).
+\]
+Fixing a sufficiently large $C$, we conclude that
+\begin{equation}\label{mass}
+          \PP(A_T^*,\, \rho T\le U_T\le CT)\gg T^{-\nu}.
+\end{equation}
+
+For large $y$ stop at the first grid time $T\ge\log y$. Every
+choice gives a distinct product $m$ up to this point. By
+\eqref{mass} and $Z\asymp_s T$ their harmonic sum satisfies
+\begin{equation}\label{prefix}
+ \sum_m\frac1m\gg(\log y)^{1-\nu},\qquad m\le y^{C_1}
+\end{equation}
+for a fixed $C_1$. Here the fixed initial factor goes into the
+constant. We used $a/\varphi(a)\ll\log y$ for the symmetric
+case. All prime factors of $m$ are $O(y)$ by \eqref{time}.
+The bound on the next prime in \eqref{order} or \eqref{linear}
+is at least $y$ and is nondecreasing on further insertions.
+
+In the general case freeze the set of forbidden classes from the
+history at $T$ once and for all, and call primes outside these
+classes permitted. Every such prime coprime to the product satisfies
+\eqref{tests} at every subsequent step. For $H\ge y^{4/5}$,
+the prime number theorem and the preceding Brun--Titchmarsh
+bound give $\gg H/\log H$ permitted primes in $(H,2H]$.
+In the symmetric case we have the same estimate, even in either
+reduced class modulo 4. Consequently the reciprocal sum of
+permitted primes in any interval
+$[y^c,y^d]$ with fixed $4/5<c<d$ is bounded below by a positive
+constant depending on $c,d$. This follows by summing over dyadic
+intervals. Excluding any bounded number of primes leaves the
+conclusion unchanged.
+
+\subsection{Realizing a prescribed vector}
+
+Let $O$ be as in Theorem~\ref{profile}. Since the polytope in
+\eqref{poly} is convex with nonempty interior, choose a point
+$\boldsymbol\beta\in O$ with strictly decreasing positive
+coordinates and all inequalities strict. Set
+$\delta=1-\sum_{i=1}^k\beta_i>0$. We will prescribe the sizes
+of the last $k$ inserted primes, in increasing order. The strict
+inequalities give
+\begin{equation}\label{spare}
+      \rho\beta_j<\delta+\sum_{i>j}\beta_i\qquad(1\le j\le k).
+\end{equation}
+Choose $\epsilon>0$ so small that changing each $\beta_j$ and
+$\delta$ by at most $4k\epsilon$ preserves positivity, strict
+ordering of the $\beta_j$, membership in $O$ and \eqref{spare}.
+
+Choose a sufficiently large fixed integer $b$ and put $y=X^{1/b}$.
+Choose an integer $l$ nearest to $\delta b/.85$. We can ensure
+\[
+ \frac{C_1}b<\epsilon/4,\qquad \frac1b<\beta_k-4k\epsilon,\qquad
+                     .83<\frac{\delta b}l<.87 .
+\]
+For each prefix in \eqref{prefix} insert $l$ unused permitted
+primes from $[y^{c},y^{d}]$, with constants
+$.8<c<\delta b/l<d<.9$ so close to $\delta b/l$ that
+$l(d-c)/b<\epsilon/4$. These insertions obey the size condition
+because each prime is at most $y$. The order at this point need
+not be increasing. The resulting product $m_0$ satisfies
+\[
+              |\log m_0/\log X-\delta|<\epsilon .
+\]
+At each insertion the sum of reciprocal choices is $\gg1$,
+since a product bounded by a fixed power of $y$ has only a bounded
+number of factors above $y^{4/5}$.
+
+For all remaining insertions choose unused permitted primes.
+Next insert $p_k,\ldots,p_2$, in this order, with
+$X^{\beta_j-\epsilon}<p_j<X^{\beta_j+\epsilon}$. Write $m'$ for
+the product now obtained. Finally choose
+\[
+                         X/(2m')<p_1\le X/m' .
+\]
+In the symmetric case prescribe the residue of $p_1$ modulo 4
+so that the final $a$ is $1\bmod4$. The resulting root
+$n=m'p_1$ lies in $(X/2,X]$, and
+$|\log p_1/\log X-\beta_1|\le k\epsilon+o(1)$.
+Every insertion is allowed: the logarithm of the upper threshold
+at the current product $v$, divided by $\log X$, is
+\[
+             \rho^{-1}\log v/\log X+o(1)
+\]
+by \eqref{order} or \eqref{linear} and the bound
+$v/\varphi(v)\ll\log X$. Apply \eqref{spare} with the prescribed
+perturbations. All of these primes exceed the earlier factors
+for sufficiently large $X$. They are the $k$ largest prime
+factors, and $V_k(n)\in O$.
+
+The first $k-1$ of these insertions each have reciprocal sum
+$\gg1$, and the last offers $\gg X/(m'\log X)$ choices.
+By \eqref{prefix} the total number of ordered constructions is
+\[
+                \gg\frac{X}{\log X}(\log y)^{1-\nu}
+                    \gg_{k,O}\frac{X}{(\log X)^\nu}.
+\]
+All $l+k$ primes added after the prefix exceed $y^{4/5}$.
+Marking them in order recovers the prefix, and at most $5b/4$
+prime factors of $n$ can exceed this threshold. Thus the
+multiplicity is bounded independently of $X$. In both constructions
+all roots are squarefree, including the fixed factor $AB$ in the
+symmetric case. This proves the
+lower estimate in Theorem~\ref{profile} and hence the lower
+bounds in Theorem~\ref{main}. The previously established upper
+bounds and necessary inequalities complete both proofs.
+\section{Attaining the upper limit for the largest prime}\label{s:sharp}
+
+It remains to prove the lower bound for the limit superior in
+Theorem~\ref{largest}. We want the total weight in \eqref{twist}
+to approach the upper bound from the parity argument. For this
+purpose we allow larger even exponents and prescribe many symbols
+at once.
+
+\subsection{Signed sums near the endpoints}
+
+Let $k\ge1$, let $m$ be squarefree and odd, and put $M=m^{2k}$.
+Suppose $m$ contains all six primes in
+$Q=\{3,5,7,11,13,17\}$, with $\chi(q)=-1$ on $Q$.
+Suppose the other primes of $m$ can be inserted, starting with
+$Q$, under \eqref{order}. We claim that, with $W=\sum_{d\mid M}w_d$,
+\begin{equation}\label{ends}
+  \left\{\sum_{d\mid M}\pm w_d\right\}
+        \supseteq\{t\text{ odd}: |t|\le W-10\}.
+\end{equation}
+
+Set aside the single 1. It suffices that the other weights,
+of total $H=W-1$, have all even subset sums in $[4,H-4]$.
+Indeed use the 1 or omit it to make the remainder of $(W+t)/2$
+even. The interval property is preserved on adjoining a batch of
+even weights if its subset sums have gaps at most $H-6$.
+This follows by translating the old central interval.
+
+Start with exponent 2 on $Q$. The first three even weights are
+$4,6,8$ and give every even sum from 4 to 14. Each remaining one
+in increasing order is at most the previous total minus 6.
+For completeness, the 729 weights including 1 are obtained by
+multiplying one entry from each list $(1,q+1,q(q+1))$.
+The finite checks here and below are in \texttt{check-extreme.cjs}.
+
+Now increase the exponent of $q\in Q$ from $e$ to $e+1$ with
+$e\ge2$. Write
+\[
+ Z=1+\sum_{i=1}^e q^{i-1}(q+1),
+ \qquad H=ZV-1 ,
+\]
+where $V$ is the sum of the weights on the other five primes
+including 1. The new batch is their multiset scaled by $q^e(q+1)$.
+To bound its gaps, first restrict the other five exponents in
+the divisor to their two highest available values. The resulting
+32 weights are a common multiple of the list
+\[
+              \left(\prod_{r\in I}r:I\subseteq Q\setminus\{q\}\right).
+\]
+Let $D_q$ be the sum of this list. An upper bound $G_q$ on its
+subset-sum gaps is obtained by sorting it, starting at zero, and
+taking the maximum of each entry minus the preceding sum.
+Indeed adding $w$ to an existing list of total $S$ gives two
+copies of its subset sums, the second translated by $w$.
+For reference, the six pairs are
+\[
+\begin{array}{c|rrrrrr}
+ q & 3&5&7&11&13&17\\\hline
+ G_q & 25018&5334&354&2&2&2\\
+ D_q & 145152&96768&72576&48384&41472&32256
+\end{array}
+\]
+They satisfy $(q+1)G_q\le .70D_q$. Restoring the other weights
+cannot increase this gap bound since each is no larger than the
+largest retained weight. Thus the gap for the new batch is at
+most $.70q^e V\le H-6$. This permits all six exponents to be
+raised to $2k$.
+
+For each additional prime $r$, let $W_0$ denote the full weight
+before its insertion. Including the 1, the old subset sums have
+gaps at most 4. Insert the new layers one at a time, each a copy
+of these old weights multiplied by
+$w_i=r^{i-1}(r-\chi(r))$ for $1\le i\le2k$.
+At the first layer $4(r+1)\le W_0-7$, since
+$r\le m_{\rm old}^2/5$ and $W_0\ge m_{\rm old}^2$.
+At later layers the previous even total is at least
+$w_{i-1}W_0$ and $4w_i\le w_{i-1}W_0-6$.
+This proves \eqref{ends}.
+
+\subsection{Prescribing the character and adjusting the size}
+
+Fix $k\ge1$ and $\eps>0$. For large $y$ take a prime $p$ with
+\[
+ p\equiv1\bmod4,\qquad (p/q)=-1\quad(3\le q\le y),\qquad
+ p\equiv1\pmod{\prod_{y<q\le(2k+6)y}q}.
+\]
+Choose one nonresidue at each small prime and combine the
+conditions by the Chinese remainder theorem. The modulus has
+logarithm $O_k(y)$. Linnik's theorem \cite{Li} and the last
+congruence give a prime with
+\[
+              (2k+5+o(1))y\le\log p\ll_k y .
+\]
+By quadratic reciprocity $\chi(q)=-1$ at all the small odd primes.
+Put
+\[
+ \kappa_k=\kappa\prod_{q\ge3}
+     \left(1-\frac{2}{q^{2k}(q+1)}\right),\qquad
+ L=\left(\frac{(1+\eps)p}{\kappa_k(\log y)^2}\right)^{1/(2k)} .
+\]
+Thus $\log L\asymp_k y$ and $\log L>(1+1/k)y$ for large $y$.
+
+Let $b_0$ be the largest product of consecutive primes starting at
+3 with $b_0\le L$. Remove its last prime to obtain $b$. That last prime and its
+successor are both $\asymp_k y$ and exceed $y$ by the prime
+number theorem. Hence $y<L/b\ll_k y^2$, and $L/b$ exceeds every
+prime factor of $b$. Choose a prime
+$r\equiv1\bmod8$ with $r\ge L/b$ and $r\sim L/b$ by the prime
+number theorem for the fixed modulus 8. Then $m=br\sim L$ is
+squarefree, contains every odd prime through $y$, and belongs
+to $\EE$ by Corollary~\ref{initial} and Proposition~\ref{quadratic}
+since $r\le b^2/5$. It has the required ordering.
+If $f_0$ is a witness at $m^2$, the disjoint layers
+$\sum_{j=0}^{k-1}T_{m^{2j}}f_0$ give a witness at $M=m^{2k}$.
+
+For a prime $q\mid m$ the factor of $W/M$ is 1 when $\chi(q)=1$.
+For the negative symbols we obtain by \eqref{product}
+\[
+ \frac{W}{M}\ge\prod_{3\le q\le y}
+       \frac{q+1}{q-1}\left(1-\frac{2}{q^{2k}(q+1)}\right)
+              \sim\kappa_k(\log y)^2 .
+\]
+It follows that $W\ge(1+\eps+o(1))p$. By \eqref{ends} we can
+take the signed sums $1,-p$, so $n=m^k p\in\EE$ by
+Lemma~\ref{twistlift}, without a size restriction on $p$ in this
+last step. Here $P(n)=p$ and $\log\log n=\log y+O_k(1)$. Therefore
+\[
+        \frac{p^3}{n^2(\log\log n)^2}
+                  \longrightarrow\frac{\kappa_k}{1+\eps}.
+\]
+All prime multiplicities besides that of $p$ are exactly $k$.
+Letting $\eps$ tend to zero for fixed $k$ proves the bounded
+multiplicity assertion. Now let $k$ tend to infinity. Absolute
+convergence gives $\kappa_k\to\kappa$, completing the proof
+of Theorem~\ref{largest}.
+
+\paragraph{Remaining questions.}
+It would be interesting to decide whether the orders of magnitude
+in Theorem~\ref{main} admit asymptotic constants and to determine
+the least symmetric period. For the normalized vectors in
+Theorem~\ref{profile}, do the uniform distributions on roots in
+$(X/2,X]$ converge to a probability measure as $X\to\infty$?
+\appendix
+\section{An enclosure for the exponent}\label{s:num}
+
+The value used in the abstract is supported by the following
+bounds, independent of the arguments proving the counting laws.
+\[
+                  .41919273540039810<\lambda<.41919273540039811 .
+\]
+We detail the error estimates so that only integer operations are
+needed to check the two signs.
+
+Substitute $v=\e^x$ in $g_\alpha(1/2)$ and put
+\[
+ E_0(z)=\int_0^1(1-\e^{-tz})\frac{\dd t}t,\qquad
+ f_\alpha(x)=\e^{-\alpha x}
+     \big(1-\exp(E_0(\e^x)-\e^x/2)\big).
+\]
+For $.4\le\alpha\le.45$ shift $x$ into the strip $|\Im x|\le1$.
+Write $u=\Re x$ and $z=\e^x$. On this strip $\Re z>|z|/2$.
+If $u\le0$ then $|1-\e^{-tz}|\le t|z|$, so $|E_0(z)|\le|z|$
+and $|f_\alpha(x)|\le7\e^{.55u}$. For $u\ge0$ split the defining
+integral at $1/|z|$ to get $|E_0(z)|\le1+2u$. Thus
+$|f_\alpha(x)|\le25\e^{-.4u}$ since
+$\max_{r>0}\e r^2\e^{-r/4}=64/\e<24$.
+The integral of the absolute value on either boundary is below
+80. Shifting the Fourier integral gives
+$|\widehat f_\alpha(\xi)|\le80\e^{-2\pi|\xi|}$ in the
+$\e^{-2\pi\mathrm i x\xi}$ convention. Poisson summation therefore
+bounds the infinite trapezoidal error at spacing $.1$ by
+$160/(\e^{20\pi}-1)<10^{-24}$.
+
+Use $x=i/10$ for $-900\le i\le50$. The omitted left tail is
+less than $10^{-20}$ by the first geometric bound. In the right
+tail retain the geometric sum of $\e^{-\alpha x}$ exactly.
+On the real axis the remaining term is bounded by
+$\exp(1+2x-\e^x/2)$, below $\e^{-63}$ at 5 and decreasing by a
+factor at most $\e^{-7.2}$ per step thereafter. In total we
+allow $10^{-19}$ on each side in addition to rounding.
+
+In \texttt{check-exponent.cjs} all interval endpoints are integer
+multiples of $10^{-108}$, with outward rounding. Exponentials
+are evaluated after division of their arguments by 128, verifying
+absolute value at most 1, then using the Taylor polynomial of
+degree 100 and seven squarings. For $E_0(v)$, use the first 1024
+terms of $\sum_{j\ge1}(-1)^{j+1}v^j/(j\,j!)$ at $0\le v\le150$.
+The initial exponential error $\e/101!$ and the alternating tail
+bound $150^{1025}/1025!$ are each below one grid unit.
+At the two displayed endpoints, the resulting intervals for
+$10^{20}g_\alpha(1/2)$ lie in $[4785,4806]$ and $[-1101,-1080]$,
+respectively. The sign change proved in Section~\ref{s:clock}
+gives the claimed enclosure.
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{An}
+P. Anand, \emph{Erd\H{o}s Periodic Dirichlet Series},
+Zenodo record, 19 December 2026. \doi{10.5281/zenodo.25402539}.
+Restricted access, public metadata only.
+
+\bibitem{Bh}
+A. Bharadwaj, \emph{On primitivity and vanishing of Dirichlet series},
+Michigan Math. J. \textbf{75} (2025), 725--759.
+\doi{10.1307/mmj/20226269}. See also \arxiv{2204.03674}.
+
+\bibitem{CM}
+T. Chatterjee and M. R. Murty, \emph{On a conjecture of Erd\H{o}s
+and certain Dirichlet series}, Pacific J. Math. \textbf{275} (2015),
+103--113. \doi{10.2140/pjm.2015.275.103}.
+
+\bibitem{Li}
+Yu. V. Linnik, \emph{On the least prime in an arithmetic
+progression. I. The basic theorem}, Mat. Sb. (N.S.)
+\textbf{15(57)} (1944), 139--178.
+
+\bibitem{L}
+A. E. Livingston, \emph{The series $\sum_{n=1}^{\infty}f(n)/n$
+for periodic $f$}, Canad. Math. Bull. \textbf{8} (1965), 413--432.
+\doi{10.4153/CMB-1965-029-2}.
+
+\bibitem{Lu}
+Z. Lu, \emph{A counterexample to Erd\H{o}s's conjecture on periodic
+harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/443efa0b77c203b070a8d3b5ecd1327df0b4c7b0/number-theory/erdos-periodic-series}{Archived version with arithmetic checks}.
+
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\doi{10.1112/S0025579300004708}.
+
+\bibitem{O}
+T. Okada, \emph{On a certain infinite series for a periodic
+arithmetical function}, Acta Arith. \textbf{40} (1982), 143--153.
+\doi{10.4064/aa-40-2-143-153}.
+
+\bibitem{P}
+S. Pathak, \emph{Distribution and non-vanishing of special values of
+$L$-series attached to Erd\H{o}s functions}, Int. J. Number Theory
+\textbf{15} (2019), 1449--1462. \doi{10.1142/S1793042119500829}.
+See also \arxiv{1909.03972}.
+
+\bibitem{T}
+G. Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number
+Theory}, 3rd ed., Graduate Studies in Mathematics \textbf{163},
+American Mathematical Society, 2015.
+
+\bibitem{W}
+A. Weingartner, \emph{A sieve problem and its application},
+Mathematika \textbf{63} (2017), 213--229.
+\doi{10.1112/S002557931600022X}.
+Numbering as in \arxiv{1605.05204}.
+\end{thebibliography}
+\end{document}

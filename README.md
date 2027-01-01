@@ -39,6 +39,14 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [The least exceptional period and two counting laws for Erdős's periodic harmonic series](number-theory/exceptional-periods/)
+
+The least exceptional period is $11025=105^2$. No witness at this period depends only on the gcd with the period. Up to $x$, the number of exceptional periods has order $\sqrt{x}/(\log x)^{\lambda_2}$, where $\lambda_2=0.4191927354\ldots$. Those admitting a gcd-symmetric witness have order $\sqrt{x}/\log x$. The paper leaves the least symmetric period undetermined.
+
+The paper also determines a sharp limsup for the largest prime factor and the joint limit region for the largest $k$ prime factors. It uses Sections 3 and 4 of the [companion preprint](number-theory/erdos-periodic-series/). The [reading guide](number-theory/exceptional-periods/README.md) explains the shared proofs and discusses Prince Anand’s earlier restricted record.
+
+2027-01-02 · 27 pages · [PDF](number-theory/exceptional-periods/exceptional-periods.pdf) · [LaTeX](number-theory/exceptional-periods/exceptional-periods.tex) · [Source, PDF and seven checks](number-theory/exceptional-periods/exceptional-periods-v1.zip)
+
 ### [A counterexample to Erdős's conjecture on periodic harmonic series](number-theory/erdos-periodic-series/)
 
 The paper constructs a periodic function whose harmonic series sums to zero even though its values are signs off the zero residue class. It proves that every exceptional period is an odd square and that the number of distinct exceptional periods up to $x$ is $x^{1/2+o(1)}$. The argument uses no conjectural input. The [reading guide](number-theory/erdos-periodic-series/README.md) discusses the scope of the construction and the earlier restricted record by Prince Anand.
