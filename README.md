@@ -39,6 +39,12 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [A counterexample to Erdős's conjecture on periodic harmonic series](number-theory/erdos-periodic-series/)
+
+The paper constructs a periodic function whose harmonic series sums to zero even though its values are signs off the zero residue class. It proves that every exceptional period is an odd square and that the number of distinct exceptional periods up to $x$ is $x^{1/2+o(1)}$. The argument uses no conjectural input. The [reading guide](number-theory/erdos-periodic-series/README.md) discusses the scope of the construction and the earlier restricted record by Prince Anand.
+
+2027-01-02 · 15 pages · [PDF](number-theory/erdos-periodic-series/erdos-periodic-series.pdf) · [LaTeX](number-theory/erdos-periodic-series/erdos-periodic-series.tex) · [Source, PDF and four checks](number-theory/erdos-periodic-series/erdos-periodic-series-v1.zip)
+
 ### [Algebraic relations among Hurwitz zeta derivatives at integers](number-theory/hurwitz-derivatives/)
 
 The results are **conditional on the comparison and rank theorems of Paper XXIX** of OpenAI’s *The arithmetic tensor curve*. Under the stated hypotheses, differentiated distribution relations determine all algebraic relations on complete denominator grids. For first derivatives, the paper derives Conjectures 1 and 6 of Muñoz and Pérez-Marco and answers their joint independence question.

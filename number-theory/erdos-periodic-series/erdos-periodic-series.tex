@@ -1,0 +1,1142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=155mm,textheight=235mm,centering,headheight=15pt,headsep=7mm]{geometry}
+\ifdefined\XeTeXversion
+ \usepackage[no-math]{fontspec}
+ \setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+ \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183D54}
+\definecolor{deep}{HTML}{00685F}
+\hypersetup{linkcolor=navy,citecolor=deep,urlcolor=deep,pdfauthor={ZeHua LU},
+pdftitle={A counterexample to Erdős's conjecture on periodic harmonic series}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kb}{\overline{\mathbb Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\gcdlist}[2]{\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{$#1$}#2\par}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/#1/paper.pdf}{#2}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{navy}ZeHua LU\hfil\itshape Erd\H{o}s's conjecture on periodic harmonic series\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A counterexample to Erd\H{o}s's conjecture\\[4pt] on periodic harmonic series\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+Erd\H{o}s asked whether a convergent series $\sum_{n\ge1} f(n)/n$
+can vanish if $f$ has period $N$, vanishes on multiples of $N$ and
+takes the values $1$ and $-1$ elsewhere.
+We give an explicit counterexample of least period
+$(3\cdot5\cdot7\cdots79)^2$, with the product over the odd primes.
+Its verification uses five lists of divisors and the asymptotic
+formula for harmonic numbers.
+Conversely, every counterexample has odd square period.
+The key to this restriction is an integral form of the distribution
+relations for periodic functions. A second construction shows that
+the number of exceptional periods up to $x$ is at least a constant
+times $\sqrt{x}/(\log x)^{7/2}$. Thus its growth exponent is exactly
+$1/2$. The exponent $7/2$ in the lower bound can be reduced to $447/128$.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11M06. Secondary 11J72, 11N25, 11B75.\\
+\textit{Keywords.} Periodic functions, harmonic series, Erd\H{o}s's conjecture, distribution relations.}
+
+\section{Introduction}
+
+Fix an integer $N>1$. Call a function $f$ an \emph{Erd\H{o}s function}
+modulo $N$ if it is periodic of period $N$ and
+\begin{equation}\label{eq:sign}
+ f(n)\in\{-1,1\}\quad(N\nmid n),\qquad f(n)=0\quad(N\mid n).
+\end{equation}
+Write $L(1,f)=\sum_{n\ge1} f(n)/n$ when the ordinary partial sums
+converge. This happens precisely when $f$ has mean zero, by subtracting
+its mean and using partial summation. The conjecture communicated by
+Erd\H{o}s to Livingston \cite[\S5, p.~430]{L} asserts that
+$L(1,f)\ne0$ whenever it exists. In this formulation the modulus
+is an arbitrary positive integer and the signs are prescribed on
+\emph{all} nonzero residue classes. We exclude the identically zero
+case $N=1$ throughout.
+
+Let $E(x)$ count the integers $1<N\le x$ for which some such $f$
+has $L(1,f)=0$. We call these integers \emph{exceptional}.
+
+\begin{theorem}\label{thm:main}
+Put $P=\prod_{3\le p\le79}p$, where $p$ runs over primes.
+\begin{enumerate}
+\item The integer $Q=P^2$ is exceptional. There is a witness depending
+only on $\gcd(n,Q)$, and its least positive period is $Q$.
+\item Every exceptional integer is an odd square.
+\item For all sufficiently large $x$,
+\[
+  \frac{\sqrt{x}}{(\log x)^{7/2}}\ll E(x)\le \frac{\sqrt{x}}{2}.
+\]
+In particular, $\lim_{x\to\infty}\log E(x)/\log x=1/2$.
+\end{enumerate}
+\end{theorem}
+
+The example and the lower bound use only elementary arithmetic,
+together with classical prime estimates for the count.
+The converse applies to arbitrary sign patterns. It uses Dirichlet
+nonvanishing and Baker's theorem on logarithms of algebraic numbers.
+
+Baker, Birch and Wirsing \cite{BBW} proved nonvanishing under
+a support condition which, for~\eqref{eq:sign}, covers prime moduli.
+Okada's criterion \cite{O} yields a positive result when
+$2\varphi(N)+1>N$. Murty and Saradha \cite{MS} settled
+$N\equiv3\pmod4$. Chatterjee and Murty \cite[Theorem~1.1]{CM}
+proved that among integers $N\equiv1\pmod4$ the lower density of
+nonexceptional moduli is at least $0.82$.
+Pathak \cite[Theorem~1.3]{P} obtained a density-one theorem in which
+the objects counted are functions. Our count gives equal weight to
+each modulus. For additional vanishing criteria and the underlying
+rational spaces see \cite{MP,Bh}.
+
+\paragraph{Related record.}
+A Zenodo record of Prince Anand \cite{An} dated 19 December 2026
+is entitled \emph{Erd\H{o}s Periodic Dirichlet Series}. Its public
+metadata include a file name referring to counterexamples. Access to
+the text was restricted at the time of writing. We have been unable
+to compare the statements, examples or proofs and make no claim of
+priority.
+
+\paragraph{Plan.}
+Section~\ref{sec:example} contains a complete proof of part~(1).
+The construction pairs two functions of mean zero with two further
+factors that vanish at $s=1$. The supports of four products fit
+together so that the sum has exactly the required signs.
+Section~\ref{sec:integral} proves part~(2) by keeping track of the
+denominators of logarithmic coefficients. Sections~\ref{sec:many}
+and~\ref{sec:count} replace the numerical identity in the first example
+by two subset sums. This permits a count of distinct periods.
+
+\section{A counterexample specified by 66 list entries}\label{sec:example}
+
+\subsection{Two operations on periodic functions}
+
+Let $\delta_m(n)$ equal $1$ if $m\mid n$ and $0$ otherwise, and put
+\[
+ (T_m a)(n)=
+ \begin{cases}a(n/m)&m\mid n,\\ 0&m\nmid n.\end{cases}
+\]
+Write $S_m(a)=\sum_{n=1}^m a(n)$ when $m$ is a period.
+A \emph{gcd function modulo $m$} is one whose value at $n$ depends
+only on $\gcd(n,m)$. M\"obius inversion on the divisors of $m$ gives
+a unique expansion
+\[
+ a=\sum_{d\mid m}c_d\delta_d,\qquad
+ D_a(s)=\sum_{d\mid m} c_d d^{-s}.
+\]
+The polynomial $D_a$ is unchanged upon replacing $m$ by a multiple.
+Since $\delta_d$ has mean $1/d$, we have $D_a(1)=S_m(a)/m$.
+Writing $H_j=\sum_{i=1}^j1/i$ and $H_0=0$ gives, for fixed $a$,
+\begin{equation}\label{eq:harmonic}
+ \sum_{n\le Y}\frac{a(n)}n
+ =\sum_{d\mid m}\frac{c_d}{d}H_{\lfloor Y/d\rfloor}
+ =D_a(1)(\log Y+\gamma)+D'_a(1)+O_a(Y^{-1}).
+\end{equation}
+Thus a double zero of $D_a$ at $1$ suffices.
+
+We shall use two different product rules,
+\begin{equation}\label{eq:operations}
+ D_{T_r a}(s)=r^{-s}D_a(s),\qquad
+ D_{ab}(s)=D_a(s)D_b(s)
+ \quad\text{if the moduli of $a,b$ are coprime}.
+\end{equation}
+The first follows from $T_r\delta_d=\delta_{rd}$ and holds for
+every $r$. The second follows from
+$\delta_d\delta_e=\delta_{\operatorname{lcm}(d,e)}$.
+
+\subsection{Choosing the signs}
+
+We partition the odd primes up to $79$ as follows.
+\begin{align*}
+ A&=5\cdot7\cdot13\cdot19\cdot29\cdot31\cdot37\cdot41\cdot43\cdot47\cdot59
+   =1405816367229365,\\
+ B&=3\cdot11\cdot17\cdot23\cdot53\cdot61\cdot67\cdot71\cdot73\cdot79
+   =1144404362598981 .
+\end{align*}
+In particular $Q=(AB)^2$. The choice is made so that
+\begin{equation}\label{eq:bezout}
+  X=92418685429745,\qquad Z=-113529539786004,\qquad AX+BZ=1,
+\end{equation}
+with $X,Z$ realizable as sums of signs in the $B$ block and $-B$
+realizable in the $A$ block. The following lists specify the signs.
+
+For each row of Table~\ref{tab:cert}, set $a(n)=\eps$ if $m\mid n$.
+Otherwise, set $a(n)=1$ when $\gcd(n,m)$ is on the corresponding
+list, and $a(n)=-1$ when it is absent.
+The weight $W$ counts positive values \emph{outside} the zero class.
+For a list $\mathcal D$ of distinct proper divisors this gives
+\begin{equation}\label{eq:weights}
+ W=\sum_{d\in\mathcal D}\varphi(m/d)
+   =\sum_{d\in\mathcal D}\prod_{\substack{p\mid m\\ p\nmid d}}(p-1),
+ \qquad S_m(a)=2W-(m-1)+\eps ,
+\end{equation}
+where the product formula uses squarefreeness of $A$ and $B$.
+
+\begin{table}[htbp]
+\centering
+\caption{The five functions. The lists record $\gcd(n,m)$ directly.}\label{tab:cert}
+\smallskip
+\begin{tabular}{ccrrrc}
+\toprule
+ $a$ & $m$ & $\eps$ & $\#\mathcal D$ & $W$ & $S_m(a)$\\
+\midrule
+ $h$ & $A$ & $0$  & 9 & 702908183614682 & $0$\\
+ $v$ & $A$ & $-1$ &12 & 130706002315192 & $-B$\\
+ $k$ & $B$ & $0$  &11 & 572202181299490 & $0$\\
+ $g$ & $B$ & $0$  &21 & 515437411406488 & $Z$\\
+ $u$ & $B$ & $1$  &13 & 618411524014362 & $X$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.98\textwidth}
+\small\raggedright
+\gcdlist{h}{1, 3835, 689533, 435975995, 52367903417, 5982197307359, 73990335117335, 108139720556105, 281163273445873}
+\gcdlist{v}{7, 59, 533, 42253, 10278905, 1585903657, 109803668455, 14798067023467, 73990335117335, 108139720556105, 200830909604195, 281163273445873}
+\gcdlist{k}{1, 561, 1207, 42559, 2773331, 63548763, 14151335649, 1962957740307, 15676772090397, 67317903682293, 381468120866327}
+\gcdlist{g}{3, 11, 17, 23, 33, 51, 53, 61, 67, 69, 71, 73, 79, 3621, 63971, 5816533, 133780259, 21271061181, 742637483841, 18760727255721, 67317903682293}
+\gcdlist{u}{1, 17, 53, 561, 3869, 282003, 18954231, 1181480399, 256996263777, 4523337401577, 16585570472449, 67317903682293, 381468120866327}
+\end{minipage}
+\end{table}
+
+\subsection{Assembly and cancellation}
+
+Define the function by pointwise products,
+\begin{equation}\label{eq:f}
+ \boxed{\displaystyle
+ f=h\,T_Bu+(T_Ah)(g-\delta_{B^2})+
+        k(h+\delta_{A^2})+(T_Bk)(T_Av).}
+\end{equation}
+This is a gcd function modulo $Q$ by the same indicator expansions
+as in~\eqref{eq:operations}. To check the signs, use the three
+states $0,1,2$ of $m$ according as $m\nmid n$, $m\mid n$ but
+$m^2\nmid n$, or $m^2\mid n$. For the four summands in the order
+displayed, the following table records the index of the unique
+nonzero term. A dash denotes no term.
+\[
+\begin{array}{c|ccc}
+ A\backslash B&0&1&2\\ \hline
+ 0&3&1&1\\
+ 1&2&4&2\\
+ 2&3&4&-
+\end{array}
+\]
+For example, $T_Ah$ is supported on row $1$ and
+$g-\delta_{B^2}$ on columns $0,2$. In the bottom row $T_Av=-1$,
+and in the last column $T_Bu=1$. Every nonzero term in the table
+is a sign. The only zero class modulo $Q$ is therefore $0$,
+which also forces every period $r$ to satisfy $Q\mid r$
+by evaluation at $Q+r$.
+
+Suppressing the argument $s$, apply~\eqref{eq:operations} to get
+\begin{align}
+ D_f
+ &=D_h\big[B^{-s}D_u+A^{-s}(D_g-B^{-2s})\big]\notag\\
+ &\quad+D_k\big[D_h+A^{-2s}+(AB)^{-s}D_v\big].
+ \label{eq:factor}
+\end{align}
+At $s=1$ both $D_h$ and $D_k$ vanish.
+Using Table~\ref{tab:cert}, the two brackets at that point equal
+\[
+ \frac{X}{B^2}+\frac{Z}{AB}-\frac{1}{AB^2}
+  =\frac{AX+BZ-1}{AB^2}=0,\qquad
+ \frac{1}{A^2}+\frac{-B}{A^2B}=0 .
+\]
+Consequently $D_f(1)=D_f'(1)=0$.
+Formula~\eqref{eq:harmonic} proves convergence to zero in natural
+order. This completes the proof of Theorem~\ref{thm:main}(1).
+
+For any $\ell\ge1$ the function $\sum_{j=0}^{\ell-1}T_{Q^j}f$
+is a witness for $Q^\ell$. The supports are disjoint and each
+summand has harmonic sum zero. More generally, if $f_1,f_2$ are
+witnesses for $N_1,N_2$, respectively, then
+$f_1+T_{N_1}f_2$ is a witness for $N_1N_2$. This last argument
+does not require coprimality or dependence on gcds.
+
+\subsection{How the modulus was chosen}
+
+The two balanced functions $h,k$ provide the first zeros in
+\eqref{eq:factor}. The purpose of the four supports is to provide
+two further zeros without any coefficient of absolute value above
+one. Once these supports have been fixed, the first bracket asks
+for a B\'ezout identity with restricted coefficients and the second
+asks for the sum $-B$. One can split the primes, solve
+\eqref{eq:bezout} with $Z\equiv0\pmod4$ and test the five subset sums
+in~\eqref{eq:weights}. No search is needed to verify the answer.
+
+\begin{proposition}\label{prop:min}
+Suppose a construction uses coprime integers $A,B>1$ with
+$(AB)^2\mid N$ and a balanced gcd function satisfying \eqref{eq:sign}
+on each of $A,B$. Then $N\ge Q$.
+\end{proposition}
+\begin{proof}
+Each modulus $m$ must be odd and its $\varphi(m)$ units all have
+the same sign. Hence $\varphi(m)\le(m-1)/2$ and
+$\varphi(AB)/(AB)<1/4$. For at most twenty distinct odd primes
+this is impossible, since
+\[
+ 4\prod_{3\le p\le73}(p-1)-\prod_{3\le p\le73}p
+ =170580337011092323588538265>0
+\]
+and $(p-1)/p$ increases with $p$. Thus $AB$ has at least twenty-one
+distinct odd prime factors.
+\end{proof}
+
+This is a minimum under the hypotheses of Proposition~\ref{prop:min}.
+The least exceptional modulus without these hypotheses remains a
+separate question.
+
+\section{An integral restriction on the period}\label{sec:integral}
+
+The argument in this section allows arbitrary periodic functions.
+A rational description of the vanishing space alone does not retain
+the parity information we need. We first determine the lattice of possible
+coefficient vectors for the prime logarithms.
+
+Let $M_N$ be the abelian group of integer-valued $N$-periodic functions.
+For each $p\mid N$ prime, put
+\[
+ R_p g=g-pT_p g\quad (g\in M_{N/p}),\qquad
+ B_N=\sum_{p\mid N}R_p M_{N/p}.
+\]
+Here $g$ itself is viewed as a function of period $N$.
+Write $\mu(g)$ for its mean. Each $R_pg$ has mean zero and
+\begin{equation}\label{eq:telescope}
+ \sum_{n\le Y}\frac{R_p g(n)}n
+   =\sum_{Y/p<n\le Y}\frac{g(n)}n
+   \longrightarrow\mu(g)\log p .
+\end{equation}
+These are weighted distribution relations. In the ordinary distribution
+studied by Kubert \cite{K}, the coefficient of the point on the
+right of the distribution law is $1$. Here it is $p$.
+We give the integral argument for this weight.
+
+\begin{theorem}\label{thm:lattice}
+The quotient $M_N/B_N$ is free abelian of rank $\varphi(N)$.
+For $F\in M_N$ of mean zero, the following are equivalent.
+\begin{enumerate}
+\item $L(1,F)$ lies in the rational span of
+$\{z\in\C:\exp z\in\kb^\times\}$.
+\item $F=\sum_{p\mid N}R_pg_p$ for some $g_p\in M_{N/p}$.
+\end{enumerate}
+As $F$ varies, the values in assertion~(1) form the following
+additive subgroup of the reals, with real logarithms of the primes.
+\begin{equation}\label{eq:lattice}
+ \bigoplus_{p\mid N}\frac{p}{N}\Z\log p .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Integral generators.}
+Identify the indicator of $a\bmod N$ with the symbol $[a/N]$
+in the free abelian group on $\frac1N\Z/\Z$. A generator of $B_N$
+then has the form
+\begin{equation}\label{eq:rel}
+ \sum_{py=x}[y]-p[x],\qquad x\in\tfrac1{N/p}\Z/\Z,
+\end{equation}
+where the preimages are taken in $\frac1N\Z/\Z$.
+Group the symbols by their exact order $m\mid N$.
+Let $U_m=(\Z/m\Z)^\times$, with $U_1$ a singleton.
+For $p\mid m$ and $x=a/(m/p)$ of order $m/p$, the terms of
+order $m$ in~\eqref{eq:rel} are exactly
+\begin{equation}\label{eq:fiber}
+ \sum_{\substack{b\in U_m\\ b\equiv a\bmod m/p}}[b/m].
+\end{equation}
+All other terms have order $m/p$. Indeed a preimage of $x$ has
+order either $m/p$ or $m$.
+
+The free abelian group at order $m$ identifies by the Chinese remainder
+theorem with $\bigotimes_{p^e\parallel m}\Z[U_{p^e}]$.
+Inside each fiber of $U_{p^e}\to U_{p^{e-1}}$, replace one basis
+element by the sum of that fiber. This is a unimodular change of
+basis, including for $e=1$. Take the tensor product of the resulting
+bases. A tensor containing a fiber sum in any component can be
+replaced modulo $B_N$ by an integer combination of lower-order
+symbols. To see this, expand the other components in the original
+bases and apply~\eqref{eq:fiber} in that component.
+Descending in $m$ therefore leaves at most
+\begin{equation}\label{eq:rank}
+ \sum_{m\mid N}\ \prod_{p^e\parallel m}
+    \big(\varphi(p^e)-\varphi(p^{e-1})\big)=\varphi(N)
+\end{equation}
+generators. The equality follows by telescoping at each prime,
+including the empty product at $m=1$.
+
+\smallskip\noindent
+\emph{Rank and saturation.}
+For $u\in U_N$ let $F_u(n)=F(un)$.
+On the complex vector space of mean-zero functions consider the map
+\[
+ F\longmapsto (L(1,F_u))_{u\in U_N}
+        \bmod \C(1,\ldots,1).
+\]
+It kills $B_N$ by~\eqref{eq:telescope}, since the translations by
+units commute with $T_p$ and preserve the mean.
+For each nonprincipal Dirichlet character $\chi$ modulo $N$ the image
+is the class of $(\chi(u)L(1,\chi))_u$.
+Dirichlet nonvanishing and character orthogonality show that these
+images span the target. Together with the mean, this accounts for
+$\varphi(N)$ independent conditions.
+
+Thus the rank of $M_N/B_N$ is at least $\varphi(N)$.
+By~\eqref{eq:rank} it is a quotient of $\Z^{\varphi(N)}$ of the same
+rank. The kernel of that surjection is a subgroup of rank zero
+in a free abelian group and is trivial. In particular $B_N$ is saturated.
+The common complex kernel of the conditions just described is the
+complex span of $B_N$, by equality of dimensions. For an integral
+$F$ this gives
+\begin{equation}\label{eq:kernel}
+ F\in B_N\quad\Longleftrightarrow\quad
+ \mu(F)=0\ \text{ and all }\ L(1,F_u)\ \text{are equal}.
+\end{equation}
+
+\smallskip\noindent
+\emph{From a single value to the unit translates.}
+Let $\zeta=\exp(2\pi i/N)$ and
+$c_j=N^{-1}\sum_{n=1}^N F(n)\zeta^{-jn}$. Since $c_0=0$,
+Fourier inversion and Abel's theorem give
+\begin{equation}\label{eq:Fourier}
+ L(1,F)=-\sum_{j=1}^{N-1}c_j\log(1-\zeta^j).
+\end{equation}
+Here the logarithm uses the path $1-r\zeta^j$, $0\le r\le1$.
+Suppose this value is a rational linear combination as in assertion~(1).
+Hold each logarithm fixed and choose a basis over $\Q$ from the
+logarithms in this equality. By Baker's theorem \cite{B}, these basis elements are
+linearly independent over $\kb$. The coefficient of each one
+therefore vanishes. We can apply $\zeta\mapsto\zeta^u$ to the
+coefficients alone, keeping the logarithms fixed. This replaces
+$c_j$ by $c_{ju}$ in~\eqref{eq:Fourier} and preserves the rational
+coefficients on the other side. The transformed value is
+$L(1,F_{u^{-1}})$, so~\eqref{eq:kernel} proves assertion~(2).
+
+Conversely~\eqref{eq:telescope} gives
+$L(1,F)=\sum_{p\mid N}\mu(g_p)\log p$, where
+$\mu(g_p)\in(p/N)\Z$. The logarithms of distinct primes are
+rationally independent by unique factorization. Each coefficient
+can be prescribed independently by taking an integer multiple of
+one residue-class indicator modulo $N/p$. This proves~\eqref{eq:lattice}.
+\end{proof}
+
+\subsection{The square obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+If $f$ is a witness then $N$ is odd, since its $N-1$ signs sum to zero.
+Now
+\[
+ F=\frac{1-N\delta_N-f}{2}
+\]
+is integer-valued, including on the zero class. It has mean zero.
+The harmonic sum of $1-N\delta_N$ is $\log N$, by the same
+truncation as in~\eqref{eq:telescope}. Hence
+\[
+ L(1,F)=\tfrac12\log N,\qquad
+ \tfrac12 v_p(N)\in\tfrac{p}{N}\Z\quad (p\mid N)
+\]
+by Theorem~\ref{thm:lattice}. Since $N/p$ is odd, every $v_p(N)$
+is even. The number of odd squares greater than one up to $x\ge1$
+is $\lfloor(\sqrt x+1)/2\rfloor-1$, giving the asserted upper bound.
+\end{proof}
+
+More generally, let $r\ge1$ and $u$ be integers with $\gcd(u,r)=1$.
+Suppose $f\in M_N$ has mean zero, $L(1,f)=0$ and
+$f\equiv u(1-N\delta_N)\pmod r$.
+Applying~\eqref{eq:lattice} to $(u(1-N\delta_N)-f)/r$ gives
+$r\mid (N/p)v_p(N)$ for every $p\mid N$. In particular $N$ is an
+$r$th power if $\gcd(r,N)=1$.
+
+\begin{corollary}\label{cor:odd}
+If the signs in~\eqref{eq:sign} are replaced by arbitrary odd
+integers, the possible periods with vanishing sum are exactly the
+odd squares greater than one. For $N=p^{2j}$ with $p$ an odd prime
+and $j\ge1$, the least possible $\max_n|f(n)|$ in this variant is $p$.
+\end{corollary}
+\begin{proof}
+The obstruction just proved uses only parity and the zero class.
+For $N=m^2$ with $m$ odd take any balanced sign function $h$
+modulo $m$ with $h(0)=0$. Then $h-mT_mh$ has the required support
+and harmonic sum zero by~\eqref{eq:telescope} with $m$ in place of $p$.
+Its absolute values away from the zero class are $1$ and $m$.
+For $p^{2j}$ concatenate $j$ such examples of period $p^2$ using
+the disjoint-support rule after~\eqref{eq:factor}.
+Conversely Theorem~\ref{thm:lattice} gives $f=g-pT_pg$, with
+$g$ integral of period $N/p$. The zero class forces $g(0)=0$,
+so $f(N/p)=-p\,g(N/p^2)$ is a nonzero multiple of $p$.
+\end{proof}
+
+\section{A construction with variable moduli}\label{sec:many}
+
+The identity $AX+BZ=1$ is convenient for a short certificate.
+To count moduli we want to vary $A$ and $B$ without controlling
+the size of a modular inverse. We allow the auxiliary signs to
+depend on gcds with $A^2$ and $B^2$.
+
+\subsection{A sufficient condition on totient weights}
+
+For an odd $m>1$, consider the following multisets, retaining all
+multiplicities.
+\[
+ F_m=(\varphi(d):1<d\mid m),\qquad
+ G_m=(\varphi(d):d\mid m^2,\ d\nmid m).
+\]
+Their respective totals are $m-1$ and $m^2-m$.
+The index $d$ in these multisets is the quotient of the modulus
+by the gcd.
+In particular, for the modulus $m^2$, the weights in $G_m$ count the
+classes on which $m\nmid n$.
+
+Fix $c=1200$. For a multiset $U$ of positive even integers with
+total $W$ let $\mathcal C(U)$ mean that $W\ge 2c$ and its subset sums
+contain all even integers in $[c,W-c]$.
+We call $m$ admissible if $\mathcal C(F_m)$ and $\mathcal C(G_m)$
+both hold. Admissibility will be used even at intermediate steps
+where $m\equiv3\pmod4$.
+
+\begin{lemma}\label{lem:variable}
+Suppose $A,B$ are coprime admissible integers, both $1\bmod4$, and
+\begin{equation}\label{eq:size}
+ B^2-B\ge A+2c+1,\qquad A^2-A\ge B+2c+1.
+\end{equation}
+Then $(AB)^2$ is exceptional.
+\end{lemma}
+\begin{proof}
+Select half the weight of $F_A$ and $F_B$, respectively, to obtain
+balanced gcd functions $h,k$ as in Section~\ref{sec:example}.
+On the modulus $B^2$ set $\alpha=k+\delta_{B^2}$.
+Thus $S_{B^2}(\alpha)=1$.
+Choose a gcd function $\beta$ with the same support as $\alpha$,
+equal to $-1$ on the zero class and equal to signs elsewhere on the
+support, with $S_{B^2}(\beta)=-A$. This requires positive weight
+\[
+ (B^2-B-A+1)/2
+\]
+from $G_B$, an even integer in the required interval by~\eqref{eq:size}.
+On the modulus $A^2$ choose an everywhere nonzero sign function $w$
+depending on gcds with total $-B$. To do this, balance the $F_A$
+part, put $-1$ on the zero class and select positive weight
+$(A^2-A-B+1)/2$ from $G_A$.
+
+Set
+\begin{equation}\label{eq:second}
+ f=h\alpha+(T_Ah)\beta+\delta_{A^2} k+w\,T_Bk.
+\end{equation}
+With the same convention as in Section~\ref{sec:example}, the
+nonzero terms are given by
+\[
+ \begin{array}{c|ccc}
+ A\backslash B&0&1&2\\ \hline
+ 0&1&4&1\\
+ 1&2&4&2\\
+ 2&3&4&-
+ \end{array}.
+\]
+Every indicated value is a sign. Moreover,
+\[
+ D_f=D_h(D_\alpha+A^{-s}D_\beta)
+       +D_k(A^{-2s}+B^{-s}D_w).
+\]
+At $s=1$ the parentheses vanish by the prescribed sums, and
+$D_h,D_k$ vanish by balance. Equation~\eqref{eq:harmonic} finishes
+the proof.
+\end{proof}
+
+\subsection{Preserving the intervals of subset sums}
+
+The \emph{gap} of a finite multiset of positive integers is the
+largest difference between consecutive distinct subset sums, including
+zero and the total. If $\mathcal C(U)$ holds, its gap is at most $c$.
+The union of two multisets of gap at most $c$ also has gap at most
+$c$. Indeed one can follow the subset sums of the first up to its
+total and continue with those of the second translated by that total.
+
+Suppose $\mathcal C(U)$ holds with total $W$, $V$ has gap at most $c$,
+and $r$ is a positive integer such that $rV$ consists of even weights.
+Then
+\begin{equation}\label{eq:gap}
+ rc\le W-2c+2
+ \quad\Longrightarrow\quad \mathcal C(U\sqcup rV).
+\end{equation}
+To prove this, translate the interval of attainable even sums of
+$U$ by each subset sum of $rV$ in order. Consecutive translates
+leave no missing even integer between them.
+
+\begin{lemma}\label{lem:prime}
+If $m$ is admissible, so is $mp$ for every odd prime $p\nmid m$
+with $p\le m/2400$.
+\end{lemma}
+\begin{proof}
+Sorting the divisors by the exponent of $p$ gives
+\begin{align*}
+ F_{mp}&=F_m\sqcup(p-1)(F_m\sqcup\{1\}),\\
+ G_{mp}&=G_m\sqcup(p-1)G_m
+    \sqcup p(p-1)(G_m\sqcup F_m\sqcup\{1\}).
+\end{align*}
+For the first addition in each line use
+$c(p-1)\le m/2-c\le m-1-2c+2$.
+For the last addition the accumulated total is $p(m^2-m)$,
+and $cp(p-1)\le pm/2\le p(m^2-m)-2c+2$.
+Apply~\eqref{eq:gap} at each step.
+\end{proof}
+
+\begin{lemma}\label{lem:seeds}
+The moduli $A_0=1405816367229365$ and $B_0=1144404362598981$
+of Section~\ref{sec:example} are admissible.
+\end{lemma}
+\begin{proof}
+Here are the details of the finite calculation. For each multiset
+sort the weights in nondecreasing order. Stop at the first prefix
+of total $S\ge12000$. The initial subset sums can be computed as a
+bit set $P$, starting with bit zero set. The update for a weight $w$
+is $P\gets P\mathbin{\mathrm{OR}}(P\ll w)$, where the shift is by
+$w$ bits. All even bits from $1200$ through $S-1200$ are set.
+For each subsequent $w$ the margin $S-2398-w$ before adding $w$
+is nonnegative, so the attainable interval extends by $w$.
+The exact figures are
+\[
+\begin{array}{lrrrr}
+ \toprule
+ &\text{weights}&\text{prefix length}&\text{prefix total}&\text{least margin}\\
+ \midrule
+ F_{A_0}&2047&47&12300&9074\\
+ G_{A_0}&175099&22&12450&8876\\
+ F_{B_0}&1023&36&12524&8982\\
+ G_{B_0}&58025&22&13790&8972\\
+ \bottomrule
+\end{array}
+\]
+For clarity, the following pseudocode reproduces all tests. The two
+seeds are squarefree, so the three local weights at $p$ are exactly
+$1,p-1,p(p-1)$.
+{\small
+\begin{verbatim}
+for m in (A0, B0):
+    F, G = empty lists
+    for e in {0,1,2}^(number of primes dividing m):
+        w = product of (1, p-1, p*(p-1))[e[p]] over primes p | m
+        if max(e) == 1: append w to F
+        if max(e) == 2: append w to G
+    for U in (F,G):
+        S, P = 0, 1
+        for w in sorted(U):
+            if S < 12000:
+                P = P OR (P << w)
+                if S+w >= 12000:
+                    for j = 1200,1202,...,S+w-1200: assert bit(P,j) == 1
+            else:
+                assert S-2398-w >= 0
+            S = S+w
+\end{verbatim}
+}
+This verifies both intervals for each seed.
+\end{proof}
+
+\section{Counting distinct periods}\label{sec:count}
+
+We prove that the construction of Lemma~\ref{lem:variable} produces
+$\gg\sqrt x/(\log x)^{7/2}$ distinct moduli up to $x$.
+At a selected prime we multiply the smaller of two factors. This has
+two advantages. It keeps the factors close enough for
+\eqref{eq:size}, and the ordered list of selected primes uniquely
+specifies their allocation. The difficulty is to keep both factors
+large enough for Lemma~\ref{lem:prime} to continue to apply.
+
+\subsection{The weighted choices}
+
+Start with the pair $(A_0,B_0)$ and let $p_1<p_2<\cdots$ be all
+primes strictly above $103$. Use the abbreviations
+\[
+ \ell_i=\log p_i,\qquad \lambda_i=\frac1{p_i+1},\qquad
+ t_i=\sum_{j\le i}\lambda_j\ell_j-C,\qquad
+ \Delta_i=t_i-t_{i-1}=\lambda_i\ell_i .
+\]
+By Mertens' estimates for primes \cite{T} we may fix
+$C\ge1$ so that
+\begin{equation}\label{eq:time}
+ 0\le \ell_i-t_i\le 2C,\qquad 0<\Delta_i<1 .
+\end{equation}
+Indeed $\sum_{p\le y}(\log p)/p=\log y+O(1)$ and replacing $p$ by
+$p+1$ in the denominator makes a bounded difference.
+
+For a current pair $(A,B)$ let $u\le v$ be the two numbers
+$\log A-L,\log B-L$ in increasing order, where
+$L=2C+2+\log2400$. We will retain only states with $u\ge t_i$ after
+step $i$. At the beginning of step $i$, the condition $u\ge t_{i-1}$
+ensures that $p_i\le\min(A,B)/2400$. We may either skip this prime
+or multiply the smaller factor by it. Provided $v-u\le\ell_i$,
+the latter operation replaces $(u,v)$ by $(v,u+\ell_i)$.
+Both choices preserve the bound $v-u\le\ell_i$ on the resulting
+gap. The initial bound $|\log(A_0/B_0)|<\log107$ starts the induction.
+
+We shall start weighting at a large index $k$, with a single pair
+for which
+\begin{equation}\label{eq:initial}
+ t_k\longrightarrow\infty,\qquad u/t_k,\ v/t_k\longrightarrow3
+\end{equation}
+along a sequence of possible starts. To achieve this, first take all
+primes through $p_r$. The smaller side alternates, since the previous
+gap is strictly smaller than the next $\ell_i$. Each multiplication
+is allowed by Lemma~\ref{lem:prime}. This holds directly for the first
+two, and then $p_i<4p_{i-2}$ by Bertrand's postulate while the
+receiving factor is at least $\min(A_0,B_0)p_{i-2}$.
+As $r$ grows, $u/\ell_r$ tends to infinity by the prime number
+theorem and the gap bound. Skip primes until $t_k$ first reaches
+$u/3$. Now \eqref{eq:time} gives \eqref{eq:initial}.
+
+Give this initial state weight one and denote its product by $n_0$.
+At each step $i>k$ split the weight in the proportions
+$1-\lambda_i,\lambda_i$ between skipping and taking $p_i$.
+Then discard states with smaller coordinate below $t_i$.
+The retained weights sum to at most one.
+Each product $n=AB$ identifies the subset of chosen primes and hence
+the entire path. Its weight at step $i$ is
+\begin{equation}\label{eq:path}
+ \frac{n_0}{n Z_i},\qquad
+ Z_i=\prod_{k<j\le i}(1+1/p_j)\asymp_k t_i,
+\end{equation}
+by Mertens' product estimate. A fixed tie rule may be used throughout.
+
+\subsection{A function controlling the retained weight}
+
+For $z\ge1$ put
+\[
+ \psi(z)=
+ \begin{cases}
+ (z-\tfrac12)^{-3/5},&1\le z\le9,\\
+ \max\{0,\psi(9)+\psi'(9)(z-9)\},&z>9,
+ \end{cases}
+\]
+where the derivative in the second line is taken from the first.
+This nonincreasing convex function is zero for $z\ge K=139/6$.
+For $0<t\le u\le v$ define
+\begin{equation}\label{eq:potential}
+ W_t(u,v)=uv(u-t)(v-t)t^{-1/2}\psi(u/t).
+\end{equation}
+The exponent $7/2$ comes from the degree of this function under
+simultaneous scaling. The factors $u-t$ and $v-t$ make the loss
+at the moving boundary quadratic when both coordinates cross it.
+The cutoff bounds the size of products contributing a positive term
+to the weighted sum below.
+
+\begin{lemma}\label{lem:drift}
+There exists $\eta>0$ such that if $1\le h\le1+\eta$,
+$0<t\le u\le v$, $v-u\le ht$ and $u<Kt$, then
+\begin{equation}\label{eq:drift}
+ t\,\partial_t W_t(u,v)+
+       \frac{W_t(v,u+ht)-W_t(u,v)}h\ \ge\ 0.
+\end{equation}
+Here $u,v$ are fixed in the partial derivative, taken from the
+left at $u=t$.
+\end{lemma}
+\begin{proof}
+Set $a=u/t$, $b=v/t$, $d=b-a$, $\kappa=-\psi'(a)/\psi(a)$ and
+$R=1-\psi(a+d)/\psi(a)$, using the right derivative at $a=1$.
+Dividing the left side by $t^{7/2}ab\psi(a)$ gives
+\begin{align*}
+ d+\frac{(h-1)(b-1)}{a}
+  +(\kappa a-\tfrac12)(a-1)(b-1)
+  -R(b-1)\frac{(a+h)(a+h-1)}{ah}.
+\end{align*}
+Using $0\le R\le1$ and
+$(a+h)(a+h-1)/(ah)=2+(a-1)/h+(h-1)/a$,
+we obtain the lower bound
+\begin{equation}\label{eq:lower}
+ d+(b-1)\big[(\kappa a-\tfrac12)(a-1)-R(a+1)\big].
+\end{equation}
+
+For $a\ge7$ convexity gives $R\le\kappa d$. Also
+$\kappa\ge3/(5(a-1/2))$, since on the positive linear segment
+the logarithmic slope in absolute value increases. Hence
+\[
+ \left(a-\frac1{2\kappa}\right)\frac{a-1}{a+1}
+ \ge\left(\frac a6+\frac5{12}\right)\frac{a-1}{a+1}
+ \ge\frac{19}{16}.
+\]
+This proves the claim there for $h\le 11/10$.
+
+Suppose $1\le a\le7$ and $h\le11/10$. We are entirely in the
+first branch of $\psi$. For $d=0$ the result is immediate. For
+$d>0$ divide~\eqref{eq:lower} by $d$. The resulting expression
+is nonincreasing in $d$. Indeed $(a+d-1)/d$ is nonincreasing and
+$(a+d-1)R/d$ is nondecreasing. For the latter, put $z=a-1/2$.
+Differentiating $R=1-(1+d/z)^{-3/5}$ and using concavity gives
+\[
+ \frac{R}{R'}=\frac53(z+d)\big[(1+d/z)^{3/5}-1\big]
+ \le d(1+d/z),
+\]
+whence $(a-1)R\le d(a+d-1)R'$.
+
+At $d=1$, strict positivity of~\eqref{eq:lower} is equivalent to
+\[
+ \left(\frac{2a-1}{2a+1}\right)^{3/5}>
+ \frac{18a^3+7a^2-25a+10}{10a(a+1)(2a-1)} .
+\]
+Take fifth powers and clear denominators. The difference is
+\[
+ P(a)=[10a(a+1)]^5(2a-1)^8
+       -(2a+1)^3(18a^3+7a^2-25a+10)^5 .
+\]
+In $P(1+y)=\sum c_j y^j$ the only negative coefficients are
+$c_9=-2052428025$ and $c_{10}=-4987049057$.
+Both $c_8=8699929616$ and $c_{12}=14406021424$ exceed
+$|c_9|+|c_{10}|$. Thus $c_8y^8$ absorbs the negative terms on
+$[0,1]$ and $c_{12}y^{12}$ does so for $y\ge1$, with $c_0=500000$.
+This proves strict positivity at $d=1$. By compactness it persists
+for $1\le d\le1+\eta$ uniformly over $1\le a\le7$ for some
+$0<\eta\le1/10$. The monotonicity just proved covers smaller $d$.
+\end{proof}
+
+\subsection{Passing from the inequality to discrete steps}
+
+Denote the sum of $W_{t_i}$ over surviving states, with the weights
+in~\eqref{eq:path}, by $M_i$. We claim that, for all sufficiently
+large starts and all $i>k$,
+\begin{equation}\label{eq:error}
+ M_i\ge M_{i-1}-O(\lambda_i^2 t_{i-1}^{7/2}),
+\end{equation}
+with an absolute implied constant once $\psi$ is fixed.
+
+To see this, use $t=t_{i-1}$, $\Delta=\Delta_i$ and $h=\ell_i/t$,
+so that $\Delta=\lambda_i ht$. By~\eqref{eq:time},
+$1\le h\le1+O(1/t)$ and Lemma~\ref{lem:drift} applies for large $k$.
+We need only consider states with $W_t>0$. For these states
+$1\le u/t<K$ and $v/t\le K+2$. On the branch skipping the prime,
+before discarding any state, we have
+\[
+ W_{t+\Delta}(u,v)=W_t(u,v)+\Delta\partial_t W_t(u,v)
+                      +O(\Delta^2t^{3/2}).
+\]
+For this comparison only, keep the formula for $W$ below the new
+threshold, extending the first branch of $\psi$ down to $3/4$.
+For large $k$ we have $t/(t+\Delta)>3/4$.
+The argument $u/(t+\Delta)$ moves to the left and cannot cross
+$K$ from below. At $9$ the first derivative is continuous and the
+one-sided second derivatives are bounded. On the branch taking the
+prime we need only the Lipschitz estimate
+\[
+ W_{t+\Delta}(v,u+\ell_i)=W_t(v,u+\ell_i)+O(\Delta t^{5/2}),
+\]
+which holds even across $K$. If just one coordinate falls below
+$t+\Delta$, discarding the state removes a nonpositive term.
+If both do, each lies within $\Delta$ of the boundary, and the
+possible loss is $O(\Delta^2t^{3/2})$.
+
+Using $\Delta\partial_t W_t$ in place of
+$(1-\lambda_i)\Delta\partial_t W_t$ costs $O(\lambda_i^2 t^{7/2})$.
+Combining the two branches gives a change per unit of old weight
+bounded below by
+\[
+ \lambda_i h\left(t\partial_t W_t(u,v)+
+ \frac{W_t(v,u+\ell_i)-W_t(u,v)}h\right)
+ - O(\lambda_i^2 t^{7/2}).
+\]
+The expression in parentheses is nonnegative. The total old weight
+is at most one, proving~\eqref{eq:error}.
+
+By~\eqref{eq:initial} we can take $M_k\asymp t_k^{7/2}$ with
+$t_k$ arbitrarily large, whereas
+\[
+ \sum_{i>k}\lambda_i^2 t_{i-1}^{7/2}
+ \le \sum_{p>p_k}\frac{(\log p)^{7/2}}{p^2}=o(1)
+ \qquad (k\to\infty).
+\]
+Fix one such start with $M_i\ge M_k/2>0$ for all $i\ge k$.
+On the support of the sum, $u<Kt_i$ and $v\le u+\ell_i$.
+Thus each summand before weighting is $O(t_i^{7/2})$.
+If $\mathcal R_i$ is the set of surviving products with $W_{t_i}>0$,
+then~\eqref{eq:path} now gives
+\begin{equation}\label{eq:recip}
+ \sum_{n\in\mathcal R_i}\frac1n\gg t_i^{-5/2}.
+\end{equation}
+
+\subsection{Completing the products}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}(3)]
+Set $T=\sqrt{x}/(2\cdot83\cdot103)$ and $Y=T^{1/1000}$.
+Take the first $i\ge k$ with $t_i\ge\log Y$. All estimates below
+hold for sufficiently large $x$. We have $t_i=\log Y+O(1)$.
+For each $n=AB\in\mathcal R_i$,
+\begin{equation}\label{eq:startsize}
+ A,B\ge Y,\qquad n\le Y^{50},\qquad
+ |\log A-\log B|\le 2\log Y,
+\end{equation}
+since $\log n=u+v+2L\le (2K+1)t_i+O(1)$ and $2K+1<50$.
+
+Append a sequence of $1000$ distinct primes in
+$[Y^{4/5},Y^{9/10}]$ which do not yet divide the product.
+At each choice multiply the smaller side, again breaking ties
+by a fixed rule. Their order here is arbitrary.
+Each addition is allowed by Lemma~\ref{lem:prime}, since
+$Y^{9/10}\le Y/2400$. The logarithmic gap remains at most
+$2\log Y$, as the new gap is the absolute difference between the
+old gap and the logarithm of the prime. The resulting product $n'$
+satisfies
+\[
+ Y^{800}\le n'\le Y^{950}.
+\]
+The sum of reciprocals of available primes at any one choice tends
+uniformly to $\log(9/8)>0$ by Mertens' theorem. Indeed only a bounded
+number of primes of this size can already divide a product of size
+at most $Y^{950}$. Consequently the sum of $1/n'$ over these
+representations is $\gg(\log T)^{-5/2}$ by~\eqref{eq:recip}.
+
+Finally multiply the smaller side by a prime $q\in[T/n',2T/n']$ not yet used.
+There are $\gg T/(n'\log T)$ choices by the prime number theorem,
+uniformly since $T/n'\ge Y^{50}$. Before this step the smaller side
+is at least $Y^{399}$, so $q\le2Y^{200}$ is allowed.
+The resulting product is in $[T,2T]$ and its logarithmic gap is at
+most $201\log Y$.
+The number of representations of each such product is bounded
+independently of $T$. It has at most $1252$ prime divisors at least
+$Y^{4/5}$, and an ordered choice of the $1001$ appended primes
+recovers the initial $n$ by division. That $n$ determines its path,
+including the allocation to the two sides. Thus we have obtained
+$\gg T/(\log T)^{7/2}$ distinct products.
+
+For each product choose one representation. The two sides now both lie in $[Y^{399},Y^{602}]$.
+If needed, multiply the side originating at $A_0$ by $83$ and the
+one originating at $B_0$ by $103$ to make each $1\bmod4$.
+These primes are $3\bmod4$ and were reserved from the outset.
+They preserve admissibility, and removing them recovers the
+uncorrected product. The two corrected moduli are coprime,
+their product is at most $\sqrt x$, and~\eqref{eq:size} holds
+because $2\cdot399>602$. By Lemma~\ref{lem:variable} their
+squared products give the required distinct exceptional periods.
+\end{proof}
+
+\subsection{A refinement of the logarithmic exponent}
+
+\begin{corollary}\label{cor:refinement}
+One can replace $7/2$ in Theorem~\ref{thm:main}(3) by $447/128$.
+\end{corollary}
+\begin{proof}
+In~\eqref{eq:potential} replace $t^{-1/2}$ by $t^{-\beta}$ with
+$\beta=65/128$. The degree becomes $\sigma=4-\beta=447/128$.
+In~\eqref{eq:lower} the change is from $\kappa a-1/2$ to
+$\kappa a-\beta$. For $a\ge7$ the new estimate is
+\[
+ \left(a-\frac{\beta}{\kappa}\right)\frac{a-1}{a+1}
+ \ge \left(a-\frac{5\beta}3(a-1/2)\right)\frac{a-1}{a+1}
+ \ge \frac{19}{16}-\frac{65}{1024}>\frac{11}{10}.
+\]
+For $1\le a\le7$ we still have $\kappa a>\beta$, so the same
+monotonicity reduces the test to strict positivity at $d=1$.
+Clearing denominators after taking fifth powers gives the polynomial
+\begin{align*}
+ P_\beta(a)={}&[1280a(a+1)]^5(2a-1)^8\\
+ &-(2a+1)^3(2324a^3+866a^2-3190a+1280)^5 .
+\end{align*}
+Direct expansion gives strictly positive coefficients in each of
+\[
+ (1+y)^{18}P_\beta\big((1+2y)/(1+y)\big)
+   \quad\text{and}\quad P_\beta(2+y).
+\]
+The smallest coefficients are respectively $17179869184000000$
+and $337270589956907008$. Taking $y\ge0$ covers $[1,2)$ and
+$[2,\infty)$, proving the required positivity.
+
+In the discrete step the two errors are now $O(\Delta^2 t^{\sigma-2})$
+and $O(\lambda_i\Delta t^{\sigma-1})$, with summable bound
+$O(\lambda_i^2 t^\sigma)$.
+This yields $\sum_{n\in\mathcal R_i}1/n\gg t_i^{1-\sigma}$
+in place of~\eqref{eq:recip}. The final prime costs one factor
+of $\log T$, as before.
+\end{proof}
+
+The optimal logarithmic exponent and a description of all exceptional
+odd squares remain open in this argument.
+
+\section{Independent arithmetic checks}\label{sec:checks}
+
+For the witness~\eqref{eq:f}, the zero at $1$ can be checked
+without factoring $D_f$ into two products. We give details, including
+a check of its order. The following computation is supplementary to
+the proof in Section~\ref{sec:example}.
+
+\begin{proposition}\label{prop:slope}
+For the function in~\eqref{eq:f}, the Dirichlet series
+$L(s,f)=\sum_{n\ge1}f(n)n^{-s}$ has a simple zero at $s=1$, with
+\[
+             2.59<L'(1,f)<2.60 .
+\]
+\end{proposition}
+\begin{proof}
+The partial sums of $f$ are bounded, so partial summation gives
+holomorphy of $L(s,f)$ for $\Re s>0$.
+For $\Re s>1$ one has $L(s,f)=\zeta(s)D_f(s)$. Since the
+residue of $\zeta$ at $1$ is one, it suffices to bound $D_f''(1)/2$.
+We describe integer operations and rational enclosures that give
+the displayed bounds.
+
+On the divisors of $m^2$ with $m=A,B$, respectively, form the
+four-component row functions
+\[
+ U=(h,T_Ah,h+\delta_{A^2},T_Av),\qquad
+ V=(T_Bu,g-\delta_{B^2},k,T_Bk).
+\]
+The ordinary dot product $U(n)\cdot V(n)$ equals $f(n)$.
+For either row $H$ on the corresponding modulus $m^2$,
+index $H(d)$ by the exponent vector of $d\mid m^2$, with each
+coordinate in $\{0,1,2\}$. Replace each triple of rows in one
+coordinate by
+\[
+     (H_0,\ H_1-H_0,\ H_2-H_1).
+\]
+After doing this once in each coordinate the resulting rows $C_d$
+are the coefficients of the $\delta_d$ expansion of $H$.
+For $j=0,1,2$ compute the vectors
+\[
+ M_j(H)=\sum_{d\mid m^2}(m^2/d)C_d(\log d)^j
+\]
+with $(\log d)^0=1$. The two arrays have $177147$ and $59049$ rows,
+of which $3829$ and $2022$, respectively, have $C_d\ne0$.
+By coprimality,
+\begin{equation}\label{eq:slope}
+ D_f''(1)=
+ \frac{M_2(U)\cdot M_0(V)+2M_1(U)\cdot M_1(V)+M_0(U)\cdot M_2(V)}{Q}.
+\end{equation}
+
+Use scale $S=10^{26}$. For $0\le y\le1/3$ the sum
+\[
+   J(y)=\sum_{j=0}^{39}
+       \left\lfloor \frac{2S y^{2j+1}}{2j+1}\right\rfloor
+\]
+satisfies
+$J(y)\le S\log((1+y)/(1-y))\le J(y)+41$.
+The forty roundings cost at most forty units and the tail costs
+at most $3S/3^{81}<1$. For $2^r\le p<2^{r+1}$ use $r$ times the
+interval at $y=1/3$ plus the interval at $y=(p-2^r)/(p+2^r)$.
+Adding prime intervals with their exponents gives
+$[l_d,u_d]$ enclosing $S\log d$.
+
+In the formula for $M_j$, use $[l_d^j,u_d^j]$ for $j=1,2$,
+reversing the endpoints upon multiplication by a negative
+coefficient. In~\eqref{eq:slope} take the minimum and maximum of
+the four endpoint products for each scalar multiplication.
+The resulting lower and upper numerators $D_-,D_+$ over $2QS^2$
+for $D_f''(1)/2$ satisfy
+\[
+ 2594918\,(2QS^2)<10^6D_-\le10^6D_+<2594919\,(2QS^2).
+\]
+The script \texttt{check-lattice.cjs} implements these finite sums
+directly from the five lists in the source. It also verifies that
+the constant and all twenty-one coefficients of the prime logarithms
+in the zeroth and first order tests vanish exactly.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The file \texttt{check-certificate.cjs} checks the lists, the
+support table and both cancellations in~\eqref{eq:factor}.
+The file \texttt{check-seeds.cjs} verifies Lemma~\ref{lem:seeds},
+and \texttt{check-growth.cjs} checks the polynomial in
+Lemma~\ref{lem:drift}, both expansions in Corollary~\ref{cor:refinement}
+and the elementary inequalities used in the count. All files use integer arithmetic for the certificates.
+
+\paragraph{Acknowledgment.}
+The motivation to separate logarithmic terms from distribution
+relations arose while studying the treatment of special values
+in \cite{ATC}. The proofs above require no assertion from that
+preprint. OpenAI's Codex assisted in developing the constructions
+and proofs, writing the verification programs and drafting the paper.
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{An}
+P. Anand, \emph{Erd\H{o}s Periodic Dirichlet Series},
+Zenodo record, 19 December 2026. \doi{10.5281/zenodo.25402539}.
+Restricted access, public metadata only.
+
+\bibitem{B}
+A. Baker, \emph{Transcendental Number Theory}, Cambridge University
+Press, 1975. \doi{10.1017/CBO9780511565977}.
+
+\bibitem{BBW}
+A. Baker, B. J. Birch and E. A. Wirsing,
+\emph{On a problem of Chowla}, J. Number Theory \textbf{5}
+(1973), 224--236. \doi{10.1016/0022-314X(73)90048-6}.
+
+\bibitem{Bh}
+A. Bharadwaj, \emph{On primitivity and vanishing of Dirichlet series},
+Michigan Math. J. \textbf{75} (2025), 725--759.
+\doi{10.1307/mmj/20226269}. See also \arxiv{2204.03674}.
+
+\bibitem{CM}
+T. Chatterjee and M. R. Murty, \emph{On a conjecture of Erd\H{o}s
+and certain Dirichlet series}, Pacific J. Math. \textbf{275} (2015),
+103--113. \doi{10.2140/pjm.2015.275.103}.
+
+\bibitem{K}
+D. S. Kubert, \emph{The universal ordinary distribution},
+Bull. Soc. Math. France \textbf{107} (1979), 179--202.
+\doi{10.24033/bsmf.1891}.
+
+\bibitem{L}
+A. E. Livingston, \emph{The series $\sum_{n=1}^{\infty}f(n)/n$
+for periodic $f$}, Canad. Math. Bull. \textbf{8} (1965), 413--432.
+\doi{10.4153/CMB-1965-029-2}.
+
+\bibitem{MP}
+M. R. Murty and S. S. Pathak, \emph{The Okada space and vanishing of
+$L(1,f)$}, Funct. Approx. Comment. Math. \textbf{66} (2022), 35--57.
+\doi{10.7169/facm/1952}.
+
+\bibitem{MS}
+M. R. Murty and N. Saradha, \emph{Euler--Lehmer constants and a
+conjecture of Erd\H{o}s}, J. Number Theory \textbf{130} (2010),
+2671--2682. \doi{10.1016/j.jnt.2010.07.004}.
+
+\bibitem{O}
+T. Okada, \emph{On a certain infinite series for a periodic
+arithmetical function}, Acta Arith. \textbf{40} (1982), 143--153.
+\doi{10.4064/aa-40-2-143-153}.
+
+\bibitem{ATC}
+OpenAI, \emph{Periods, special values, and the choice of arithmetic
+tensor curve}, The arithmetic tensor curve, Paper XXIX,
+\oai{The-arithmetic-tensor-curve-December-30-2026/XXIX}{30 December 2026 edition}.
+
+\bibitem{P}
+S. Pathak, \emph{Distribution and non-vanishing of special values of
+$L$-series attached to Erd\H{o}s functions}, Int. J. Number Theory
+\textbf{15} (2019), 1449--1462. \doi{10.1142/S1793042119500829}.
+See also \arxiv{1909.03972}.
+
+\bibitem{T}
+G. Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number
+Theory}, 3rd ed., Graduate Studies in Mathematics \textbf{163},
+American Mathematical Society, 2015.
+\end{thebibliography}
+\end{document}
