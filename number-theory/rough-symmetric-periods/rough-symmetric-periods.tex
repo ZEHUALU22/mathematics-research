@@ -1,0 +1,1885 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=155mm,textheight=239mm,centering,headheight=15pt,headsep=7mm]{geometry}
+\ifdefined\XeTeXversion
+ \usepackage[no-math]{fontspec}
+ \setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+ \setmonofont{lmmono10-regular.otf}
+ \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183D54}
+\definecolor{deep}{HTML}{00685F}
+\hypersetup{linkcolor=navy,citecolor=deep,urlcolor=deep,pdfauthor={ZeHua LU},
+pdftitle={Rough periods in Erdős's harmonic problem with gcd symmetry}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ga}{\gamma_{\mathrm E}}
+\newcommand{\vp}{\varphi}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sU}{\mathcal U}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sT}{\mathcal T}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\Er}{\text{Erd\H{o}s}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{navy}ZeHua LU\hfil\itshape Rough periods and gcd symmetry\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\newcommand{\nn}{\mathbb N_0}
+\newcommand{\vt}{\vartheta}
+\newcommand{\lgz}{\log_2}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sB}{\mathcal B}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\trans}{^{\top}}
+\newcommand{\sZ}{\mathcal Z}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\vol}{vol}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Rough periods in Erd\H{o}s's harmonic problem\\[5pt]
+with gcd symmetry\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+A periodic sign function that vanishes precisely on the multiples
+of its period can have harmonic sum zero even when it is constant
+on gcd classes. We ask how far the prime factors of such a period
+can be pushed away from the small primes. Suppose they are all
+at least $y$. The least possible largest prime is asymptotic to
+$y^{a}$, where $a=3.631928\ldots$ is determined by
+$2\log a+a(\log a-2)=0$. A first-moment inequality gives a
+specific prime at which to stop. For all sufficiently large $y$,
+either this prime or the next one is optimal. The same initial
+segment minimizes the number and product of the distinct primes.
+For the infimum of their reciprocal sum, keeping only this
+inequality incurs an error at most
+$6\exp(-10^{-8}(z/\log z)^{1/4})$, where $z$ is the
+stopping prime. The proof constructs a graph with prescribed
+weighted degrees to high accuracy. We balance its local errors and
+their weighted sum at different scales, then use high degrees in
+a power series to obtain an interior point. We also characterize
+equality of the two infima and show how one new prime turns
+a condition on the support of a real random series into
+strict positivity of its density.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11M06. Secondary 11A25, 11B75, 05C07, 60F05.\\
+\textit{Keywords.} Periodic harmonic series, rough numbers, prime factors,
+weighted degrees, rounding, random series.}
+
+\section{The extremal questions}\label{s:intro}
+
+For an integer $M>1$ consider functions $f$ satisfying
+\begin{equation}\label{prob}
+ \begin{gathered}
+ f(m)=f(\gcd(m,M)),\qquad
+ f(m)=0\ (M\mid m),\qquad f(m)\in\{-1,1\}\ (M\nmid m),\\
+                  \lim_{X\to\infty}\sum_{m\le X}\frac{f(m)}m=0 .
+ \end{gathered}
+\end{equation}
+The zero set forces $M$ to be the least period. Erd\H{o}s's question
+\cite[p.~430]{L} allows signs that vary within a gcd class.
+For work on nonvanishing see \cite{O,CM,P,Bh}. The examples of
+\cite{Lu1,Lu3} satisfy \eqref{prob}. The least periods with
+and without the gcd restriction differ \cite{Lu2,Lu3}. The least
+one with the restriction is
+\[
+       \left(3\cdot43\prod_{\substack{3\le p\le37\\ p\ \mathrm{prime}}}p\right)^2
+                          =478637609695245^2 .
+\]
+In particular it uses many small primes. It is natural to ask
+whether small primes are essential, and how large the largest
+factor has to be if all primes below a growing bound are excluded.
+
+Call a finite set $P$ of odd primes \emph{admissible} if it is
+exactly the set of prime factors of some $M$ in \eqref{prob}.
+The exponents may be as large as needed. For $y>2$ write
+$p_1<p_2<\cdots$ for the primes at least $y$, and set
+$P_n=\{p_1,\ldots,p_n\}$, $P_0=\varnothing$. For a finite set $P$
+write $w_p=1/p$ and define
+\begin{equation}\label{W}
+ \lambda=\sum_{p\in P}w_p,\qquad
+ S=\sum_{p\in P}\frac{w_p}{1-w_p},\qquad
+ L=\frac12\prod_{p\in P}(1-w_p)^{-1},\qquad
+ W=\lambda+L(S-2).
+\end{equation}
+We write $W(P)$ to indicate the set. The formulas also apply to
+finite lists of real weights in $[0,1)$. Let
+\begin{equation}\label{threshold}
+ n_*=\min\{n:W(P_n)>0\},\qquad z=p_{n_*},\qquad
+ P^*=P_{n_*},\qquad P^-=P_{n_*-1}.
+\end{equation}
+We use natural logarithms. Denote by $\lambda_*$ the positive
+zero of $F$ and put
+\begin{equation}\label{a}
+ F(t)=t+\tfrac12\e^t(t-2),\qquad
+ a=\e^{\lambda_*},\qquad
+ b=\frac{a/2-1}{\lambda_*},\qquad \beta=3b(1-b).
+\end{equation}
+Thus $\lambda_*=1.289763\ldots$, $a=3.631928\ldots$ and
+$\beta=0.697214\ldots$. For large $z$ define
+\begin{equation}\label{E}
+ \ell=\log z,\qquad H=10^{-8}(z/\ell)^{1/4},\qquad E_z=\e^{-H}.
+\end{equation}
+
+\begin{theorem}\label{stop}
+For all sufficiently large $y$ there is
+$N\in\{n_*,n_*+1\}$ such that $P_N$ is admissible and every
+admissible $P\subset[y,\infty)$ satisfies
+\[
+     |P|\ge N,\qquad
+     \max P\ge p_N,\qquad
+     \prod_{p\in P}p\ \ge\ \prod_{i=1}^N p_i .
+\]
+If $W(P^*)\ge E_z$ then $N=n_*$. Conversely, $N=n_*$
+implies $W(P^*)\ge\exp(-(\beta+o(1))z)$.
+For every fixed $D>0$,
+\begin{equation}\label{asymptotics}
+ z=y^a(1+O_D((\log y)^{-D})),\qquad
+ N\sim\frac{y^a}{a\log y},\qquad
+ p_N\sim\sum_{i=1}^N\log p_i\sim y^a.
+\end{equation}
+\end{theorem}
+
+This leaves open whether $N=n_*+1$ ever occurs for arbitrarily
+large $y$. The negative and positive tests above are far apart
+when applied to an exceptionally small overshoot. The result
+for the product concerns the radical of the period. It does
+not give an upper bound for the least period having those primes.
+
+\subsection{How much does the inequality lose?}
+
+Let $\Lambda(y)$ be the infimum of $\lambda(P)$ over admissible
+sets of primes at least $y$. Let $\Lambda_0(y)$ be the corresponding
+infimum with admissibility replaced by $W(P)>0$. Put $\delta=1/z$.
+If a single additional real weight is allowed at the end of
+$P^-$, it can be chosen uniquely to make $W$ vanish. Write
+\begin{equation}\label{frac}
+             W(P^-;x)=0,\qquad 0<x<\delta,\qquad
+             m(y)=\lambda(P^-)+x .
+\end{equation}
+The notation $P^-;x$ means that $x$ is appended to the list
+of reciprocal primes, with no requirement that $1/x$ be prime.
+
+\begin{theorem}\label{infs}
+As $y\to\infty$, for every fixed $D>0$,
+\begin{equation}\label{price}
+ 0\le\Lambda(y)-\Lambda_0(y)\le 6 E_z,\qquad
+ 0\le\Lambda_0(y)-m(y)\ll_D x^2(\log(1/x))^{-D}.
+\end{equation}
+In fact, for each fixed $C>0$ and all sufficiently large $y$,
+if $W(P)>0$ and $\lambda(P)\le m(y)+C\delta^2$ with all primes
+at least $y$, then either $P$ is admissible or it becomes admissible
+upon adjoining a single prime $q$ with $3E_z\le 1/q\le 6E_z$.
+\end{theorem}
+
+For a second description define
+\begin{equation}\label{AB}
+ \begin{aligned}
+ A(w)&=\frac{w^2}{1-w},&
+ B(w)&=-\log(1-w)-w,\\
+ A(P)&=\sum_{p\in P} A(w_p),&
+ B(P)&=\sum_{p\in P} B(w_p),\\
+ \mathcal W(t,A,B)&=t+\tfrac12\e^{t+B}(t+A-2).
+ \end{aligned}
+\end{equation}
+Then $W(P)=\mathcal W(\lambda(P),A(P),B(P))$. Denote the
+zero near $\lambda_*$ of $\mathcal W(t,A(P^*),B(P^*))$
+by $\xi_z$. If the second and higher order terms are instead
+summed over every prime at least $y$, write the zero as
+$\lambda_y$. Both zeros are well defined for large $y$.
+
+\begin{corollary}\label{expand}
+With $c_*=a\lambda_* /(4F'(\lambda_*))$, for every fixed $D>0$,
+\begin{equation}\label{fine}
+ \Lambda(y)=\xi_z+c_*(\delta^2-x^2)+O_D(\delta^2\ell^{-D}).
+\end{equation}
+In particular
+\begin{equation}\label{coarse}
+ \Lambda(y)=\lambda_*-\frac{c_*+o(1)}{y\log y}.
+\end{equation}
+For any fixed positive integer $k$ one also has
+\begin{equation}\label{exp}
+ \Lambda(y)=\lambda_y+\frac{c_*}{z}
+  \sum_{j=1}^k\frac{(-1)^{j-1}(j-1)!}{(\log z)^j}
+                     +O_k\left(\frac1{z(\log z)^{k+1}}\right).
+\end{equation}
+\end{corollary}
+In \eqref{exp} the exact value of $\lambda_y$ matters. Some
+nonlinear terms in its expansion about $\lambda_*$ are larger
+than the displayed correction. The quantity $\xi_z$ absorbs
+the entire tail correction at once. Formula \eqref{fine} gives
+the contribution of the fractional weight up to an absolute
+error on the scale $\delta^2$.
+
+\subsection{When do the two infima agree?}
+
+For a finite set $Q$ of odd primes let
+\begin{equation}\label{Xs}
+             X_Q=\sum_{u\in\nn^{|Q|}}\varepsilon_u w^u(1,u),
+             \qquad w^u=\prod_{p\in Q}p^{-u_p},
+\end{equation}
+where $\nn=\{0,1,\ldots\}$ and the signs are independent and
+fair. The series converges absolutely. Membership of zero in
+its support means that some infinite choice of signs gives
+the zero vector.
+
+\begin{theorem}\label{equality}
+For every sufficiently large fixed $y$, the equality
+$\Lambda(y)=\Lambda_0(y)$ holds if and only if a finite set
+$Q$ attains $\Lambda_0(y)$ and $0\in\supp X_Q$.
+In that case $Q$ is unique, every minimizing sequence of
+admissible sets eventually contains $Q$, and adjoining any
+one prime at least $y$ outside $Q$ gives an admissible set.
+\end{theorem}
+
+In particular if the relaxed infimum is unattained, the gap in
+\eqref{price} is strictly positive. We do not know which
+alternatives occur for arbitrarily large $y$. At $y=3$ we prove directly in
+Section~\ref{s:small} that the gap exceeds $0.009626$.
+The distinction between support and positive density enters through the
+following result, which has no lower cutoff on the primes.
+
+\begin{theorem}\label{extra}
+Let $Q$ consist of at least twelve odd primes. Then
+$0\in\supp X_Q$ if and only if the density of $X_{Q\cup\{q\}}$
+is positive at zero for every odd prime $q$ outside $Q$.
+Equivalently, $Q\cup\{q\}$ is admissible for infinitely
+many such primes $q$. If $0\in\supp X_Q$, a strict finite
+superset of odd primes is admissible if and only if for each
+of its primes $p$ it has another member $l$ with $p\nmid l-1$.
+\end{theorem}
+
+For $Q$ itself, the criterion in \cite{Lu4} requires positive
+density at zero in addition to the local condition. For a
+strict superset we can use mere support at zero for $Q$.
+In fact \eqref{embed} below maps the entire old support
+into the set where the new density is positive. In one new
+coordinate, at least two changes of sign in the copied layers are
+necessary and sufficient for this conclusion about the whole
+support. Proposition~\ref{separate} gives an affine separation
+criterion for any number of new coordinates.
+
+\subsection{Method and dependence on earlier results}
+
+We use the admissibility criterion and a real density lemma
+from \cite{Lu4}, recalled in Section~\ref{s:mom}. The argument
+after this reduction has two small parameters. A vertex of
+weight about $\delta$ has to see its prescribed weighted degree
+with error much smaller than $\delta$. Moreover, a simultaneous
+change of edges that corrects all degrees to order $\rho\delta$
+may change their weighted sum by only order $\rho^2\delta^2$
+per move. We retain this extra quantity during every rounding.
+Our supply of moves comes from signed sums of prime reciprocals.
+We count large prime factors in a short interval of integers
+to exclude simultaneous near resonances. In a sign matrix we first balance the rows, then resample
+one sign per row. This retains a uniform row bound and permits
+Fourier localization of all the column sums at once.
+Triangles of blocks balance the remaining weighted errors. Higher degree terms
+turn the approximate graph into a ball in the support of a
+probability law. All uses of the density criterion come after
+fixing the finite prime set.
+
+The present paper concerns a varying set of primes, whereas
+\cite{Lu4} studies large exponents on a fixed set and an extension
+by one prime of exponent two. We use none of the exponent
+bounds in estimating the cost of the extra prime in
+Theorem~\ref{infs}. The restricted record \cite{An} mentions
+counterexamples in its public metadata. Its full text was
+unavailable for comparison. We make no priority claim.
+
+\section{Valuations and a strict necessary inequality}\label{s:mom}
+
+\subsection{Two moment equations}
+
+Index $P$ by $i$, with primes $p_i$ and weights $w_i=1/p_i$
+in decreasing order of weight. When $P$ is not an initial segment,
+these are its own indices. Write $r=|P|$, $w^u=\prod_i w_i^{u_i}$
+and $|u|=\sum_i u_i$ on $\nn^r$. Let $e_i$ be the $i$th unit vector.
+For a solution of \eqref{prob} change all signs if necessary to
+make the unit class positive. Define
+\[
+       h_u=\frac{1-f(\prod_i p_i^{u_i})}{2}.
+\]
+The table takes values in $\{0,1\}$ except that $h_u=1/2$ if
+$u_i\ge v_{p_i}(M)$ for all $i$. In particular $h_0=0$.
+The equations are
+\begin{equation}\label{mom}
+       \sum_{u\in\nn^r}w^u h_u=L,\qquad
+       \sum_{u\in\nn^r}u_i w^u h_u=V_i:=Lw_i/(1-w_i).
+\end{equation}
+
+For clarity, let $U_i$ be independent with
+$\PP(U_i=k)=(1-w_i)w_i^k$ for $k\in\nn$, and let
+$d=M/\gcd(M,\prod p_i^{U_i})$. Then
+$\PP(d=d_0)=\vp(d_0)/M$ for $d_0\mid M$. Write $s_d=f(M/d)$.
+The divisor identities of \cite[Section~2]{Lu4} say
+\[
+ \sum_{d\mid M}\vp(d)s_d=0,\qquad
+ \sum_{\substack{d\mid M\\p_i\mid d}}\vp(d)s_d
+                   \big(v_{p_i}(d)+1/(p_i-1)\big)=0 .
+\]
+These follow by grouping the harmonic sum in gcd classes
+and separating the logarithms of the primes. Since
+\[
+ \E(U_i\mid d)=v_{p_i}(M)+1/(p_i-1)
+      -\one_{\{p_i\mid d\}}\big(v_{p_i}(d)+1/(p_i-1)\big),
+\]
+the identities give $\E s_d=\E(U_i s_d)=0$. Writing
+$s_d=1-2h_U$ gives \eqref{mom}. The geometric tail in this
+calculation is necessary even though the signs are constant
+once the valuations reach their respective cutoffs.
+
+Subtract twice the mass equation from the sum of the moment
+equations. As $h_0=0$, we obtain
+\begin{equation}\label{necessary}
+ W=\sum_i w_i(1-h_{e_i})
+                  +\sum_{|u|\ge3} (|u|-2)w^u h_u>0.
+\end{equation}
+The strict inequality follows from the tail where $h=1/2$.
+The degree-two choices disappear from this equation.
+They will be used to balance the individual moments.
+
+
+\subsection{A sufficient condition from a real density}
+
+We record precisely the input from \cite[Theorem~1.1 and
+Section~3]{Lu4}. For $r\ge12$ let $B_u$ be independent fair
+zero-one variables. Then
+\begin{equation}\label{Y}
+      Y=\sum_{u\in\nn^r}w^u B_u(1,u)
+\end{equation}
+has a continuous density. This remains true after deleting
+a fixed subset $\sZ$ of finitely many rays parallel to the first
+axis, since the number of deleted terms with $|u|\le R$ is
+$O_{P,\sZ}(1+R)$.
+Admissibility is equivalent to the following two conditions
+holding together.
+\begin{enumerate}
+\item For every $p\in P$ some $q\in P\setminus\{p\}$ has
+      $p\nmid q-1$.
+\item The density of $Y$ is positive at $(L,V)$ of \eqref{mom}.
+\end{enumerate}
+Indeed, if $\alpha=\prod_i(1-w_i)$, the random vector used
+in \cite{Lu4} can be written as
+\[
+ \frac{\alpha}{2}\sum_u(1-2B_u)w^u
+           \left(1,\left(\frac{1/(p_i-1)-u_i}{p_i}\right)_i\right).
+\]
+This is an invertible linear image of $Y-(L,V)$, by summing
+the geometric series. With deletions the change is affine.
+Only the real density assertion is needed for a deleted
+series. We apply the integer existence criterion to the full
+series. In the applications of Theorem~\ref{realize} the prime set
+contains the first two primes at least $y$. Every prime except the first can use
+the first as $q$. For the first use the second, since these
+are odd primes and the second is less than twice the first.
+
+\subsection{Location of the stopping prime}
+
+For each weight we have
+\begin{equation}\label{der}
+ \frac{\partial W}{\partial w_i}
+   =1+L\left(\frac{S-2}{1-w_i}+\frac{1}{(1-w_i)^2}\right)
+   \ge\frac12 .
+\end{equation}
+Indeed, for $t=1/(1-w_i)\ge1$ the expression $t(S-2)+t^2$
+is increasing on $[1,\infty)$, with minimum $S-1$. If $S<1$
+use $L\le\e^S/2$ and $(1-S)\e^S\le1$. Appending a zero
+weight has no effect. Thus among sets of the same size with
+least prime at least $y$, the initial segment maximizes $W$.
+Divergence of the sum of the prime reciprocals ensures the
+existence of $n_*$. Moreover $W(P)$ is never zero for any
+finite set of odd primes. For nonempty $P$ the largest prime
+$p$ divides the denominator of $1/p$ but no denominator
+of the other terms in \eqref{W}. For the empty set $W=-1$.
+This proves the existence and uniqueness in \eqref{frac}.
+
+At bounded $\lambda$ one has
+\begin{equation}\label{asymW}
+ W=F(\lambda)+O\left(\sum w_i^2\right)=F(\lambda)+O(1/y).
+\end{equation}
+We have $F(0)=-1$, $F(2)=2$ and
+$F'(t)=1+\e^t(t-1)/2\ge1/2$ for $t\ge0$.
+Since $W>0$ already at $\lambda\ge2$, the two sets on either
+side of the crossing have $\lambda=\lambda_*+O(1/y)$.
+We use the classical prime number theorem with the error
+$O_D(x/(\log x)^D)$ for $\pi(x)-\operatorname{li}(x)$ for
+every fixed $D>0$, as in \cite{MV}. Partial summation gives
+\[
+ \sum_{y\le p\le z}\frac1p
+       =\log\log z-\log\log y+O_D((\log y)^{-D}).
+\]
+Using $D+1$ here gives the estimate for $z$ in \eqref{asymptotics}.
+In particular $y=o(z)$ and $z<y^4$ for large $y$.
+For $n=n_*,n_*+1$, the prime number theorem now gives
+$\log(\prod_{i\le n}p_i)\sim z$ and $p_n\sim z$.
+From \eqref{der},
+\begin{equation}\label{step}
+ W(P_n)-W(P_{n-1})=\frac{F'(\lambda_*)+o(1)}z
+                 \qquad (n=n_*,n_*+1).
+\end{equation}
+To settle the upper bound it remains to realize small positive
+values of $W$. The construction takes up the next four sections.
+
+\section{Small signed sums on blocks of primes}\label{s:blocks}
+
+We first state the approximation result for a graph. We give
+it separately because it uses neither the density nor the
+particular formula for the moment targets.
+
+\begin{proposition}\label{graph}
+Let $z\to\infty$ and let $P$ be a finite set of primes with
+\begin{equation}\label{hyp}
+ \lambda\to\lambda_*,\qquad
+ \eta:=\max_i w_i\le z^{-1/4},\qquad
+ m:=\#(P\cap(z/2,z])\sim\frac{z}{2\ell}.
+\end{equation}
+Suppose the targets satisfy $\max_i|T_i-(a/2-1)|=o(1)$.
+There is a simple graph on $P$ with adjacency matrix $G$ for which
+\begin{equation}\label{accuracy}
+          \max_i\left|\sum_{j\ne i}w_jG_{ij}-T_i\right|
+                                           =o(\e^{-2H}).
+\end{equation}
+There is no bound on the number of primes above $z$.
+\end{proposition}
+
+In Sections~\ref{s:blocks}--\ref{s:round} put
+\begin{equation}\label{num}
+ K=\lceil10^{17}H^3\rceil,\quad D=1000,\quad
+ U=\exp(8H),\quad \eps=10^{-4}/H .
+\end{equation}
+Here $D$ is a number of rounds. The constants allow generous
+slack in the estimates and have no computational significance.
+We write $u_i=z/p_i$ on the $m$ vertices with $z/2<p_i\le z$.
+In these sections $u$ denotes this vector, in place of a
+valuation index.
+
+\subsection{A counting estimate}
+
+Call a set of $K$ of these vertices a good block if, for each
+$1/8\le |t|\le U$, at least $K/2$ of its indices satisfy
+\begin{equation}\label{excl}
+       \operatorname{dist}(t u_i,\pi\Z)\ge\eps .
+\end{equation}
+We can form $3B$ disjoint good blocks, with
+$B=\lfloor m/(3K)\rfloor$.
+
+To prove this, fix $1/8\le t\le 2U$. A prime $p$ failing
+\eqref{excl} with $2\eps$ in place of $\eps$ divides a positive
+integer in
+\[
+                   [tz/\pi-\eps z,tz/\pi+\eps z].
+\]
+In fact the nearest multiple of $\pi$ to $tz/p$ in this case
+is nonzero. Each integer in the interval has at most
+$\log(3Uz)/\log(z/2)$ distinct prime factors above $z/2$.
+The number of failing primes is therefore at most
+\[
+ (2\eps z+1)\frac{\log(3Uz)}{\log(z/2)}
+                \le (0.0032+o(1))m < m/64 .
+\]
+Choose a random permutation of the $m$ vertices. In any specified
+block of $K$ successive positions the probability that at least
+half fail at this $t$ is at most $2^K(1/64)^{K/2}$. This follows
+by specifying the failing positions and sampling without
+replacement. Take a grid starting at $1/8$ with step $\eps/4$
+and ending just beyond $U$. Its log cardinality is $O(H)=o(K)$.
+A union bound over its points and over the first $3B$ consecutive
+blocks of the permutation gives the claim, since $u_i\le2$
+and the test is even in $t$. Write $J$ for the union of these
+blocks and $I=P\setminus J$ for the other vertices. In particular
+\begin{equation}\label{sJ}
+       |J|\sim m,\qquad s:=\sum_{i\in J}w_i\asymp1/\ell .
+\end{equation}
+
+\subsection{Simultaneous localization of column sums}
+
+\begin{lemma}\label{matrix}
+For large $z$, on a good block let $1\le q\le 2D$ be an
+integer, let $\sigma_j\in\{-1,1\}$
+for $1\le j\le q$, and let $|h_{ij}|\le1/4$. If
+$\e^{-3H}\le\rho\le1$ and $\zeta=1/(100D)$, there is a matrix
+$X\in\{-1,1\}^{K\times q}$ with
+\begin{equation}\label{sim}
+ \left|\sum_{j=1}^q\sigma_j(X_{ij}-h_{ij})\right|\le4
+    \quad\text{for all }i,\qquad
+ \left|\sum_i u_i(X_{ij}-h_{ij})\right|<\zeta\rho
+    \quad\text{for all }j .
+\end{equation}
+In particular, for each $|\tau|\le8$ a sign vector $X$ exists
+with $|\langle u,X\rangle-\tau|<\rho/8$.
+\end{lemma}
+
+\begin{proof}
+We construct the rows independently. In a single row first
+multiply the desired coordinates by $\sigma_j$. In the cube
+$[-1,1]^q$ keep their sum fixed and, while two interior
+coordinates remain, move them in opposite directions to an
+endpoint of the available line segment, choosing probabilities
+to keep the mean. Round the last interior coordinate to a sign
+with its prescribed mean. Then undo the multiplications by
+$\sigma_j$. The resulting row has the correct coordinate
+means and its signed sum differs from the desired one by at
+most two.
+
+Now choose one of the $q$ coordinates uniformly and replace
+it by an independent sign with the same mean. The means remain
+unchanged and the signed sum differs by at most four. Denote
+the resulting row and its mean by $X_i,h_i$. For every
+$t\in\R^q$, conditioning on the coordinate chosen and the
+original row gives
+\begin{equation}\label{randomize}
+  \left|\E\exp(\mathrm i u_i\langle t,X_i-h_i\rangle)\right|
+    \le\frac1q\sum_{j=1}^q
+         \sqrt{1-(1-h_{ij}^2)\sin^2(u_i t_j)}
+    \le 1-\frac{15}{32q}\sum_{j=1}^q\sin^2(u_i t_j).
+\end{equation}
+The same conditioning
+shows that the covariance of each $X_i$ is at least
+$(15/(16q))$ times the identity in the sense of quadratic forms.
+
+Set $Z=\sum_i u_i(X_i-h_i)$ and let $\phi$ be its characteristic
+function. Choose a nonnegative nonzero smooth function $\psi$
+compactly supported in $(-\zeta,\zeta)^q$. We show that
+$\E\psi(Z/\rho)>0$. With
+$\widehat\psi(t)=\int\psi(x)\exp(-\mathrm i\langle t,x\rangle)\dd x$,
+Fourier inversion gives
+\begin{equation}\label{inversion}
+       \E\psi(Z/\rho)=\frac{\rho^q}{(2\pi)^q}
+         \int_{\R^q}\widehat\psi(\rho t)\phi(t)\dd t .
+\end{equation}
+On $\|t\|_\infty\le1/8$, \eqref{randomize} implies
+$|\phi(t)|\le\exp(-c_q K\|t\|_2^2)$. Near zero,
+\[
+         \log\phi(t)=-\tfrac12 t^\top\Sigma t
+                                      +O_q(K\|t\|_2^3),
+          \qquad \Sigma=\operatorname{Cov} Z .
+\]
+All eigenvalues of $\Sigma/K$ are in a fixed compact
+subinterval of $(0,\infty)$, by the covariance bound and
+boundedness of the rows. With $v=t\sqrt K$, on each bounded
+$v$-set the integrand is
+$\widehat\psi(0)\exp(-v^\top\Sigma v/(2K))+o(1)$ uniformly.
+The Gaussian bound controls the complement. Thus the contribution
+of this range to \eqref{inversion} has positive main term
+of order $\rho^q K^{-q/2}$, without a convergence assumption
+on $\Sigma/K$.
+
+On $1/8\le\|t\|_\infty\le U$ take a coordinate attaining the
+maximum. At least $K/2$ of its sine factors have absolute
+value at least $2\eps/\pi$. Hence by \eqref{randomize},
+\[
+       |\phi(t)|\le\exp(-K\eps^2/(16q)).
+\]
+Since $K\eps^2\ge10^9H$ and $q\le2000$, we have
+$10^9/(16q)>8q+1$. Even after multiplying by
+$K^{q/2}(2U)^q$ the bound tends to zero. On $\|t\|_\infty>U$
+use $\widehat\psi(v)\ll_N(1+\|v\|_\infty)^{-N}$ with
+$N=2q+6$. The bound relative to the main term is
+$O_N(K^{q/2}U^q(\rho U)^{-N})=o(1)$. This proves positivity,
+so some sample satisfies both bounds in \eqref{sim}.
+For the last assertion take $q=1$ and
+$h_{i1}=\tau u_i/\|u\|_2^2$.
+\end{proof}
+
+\subsection{A rounding observation}
+
+Suppose each column of a finite real matrix has at most $q$
+nonzero entries and the entries in row $i$ are bounded in
+absolute value by $c_i$. Any vector in the unit cube can be
+rounded to a zero-one vector with changes of at most $qc_i$
+in each row of its image. In fact, keep fixed the rows that
+still see more than $q$ nonintegral variables. There are fewer
+such rows than free variables, by counting incidences. Move
+in a common null direction on the free variables until one
+more variable reaches an endpoint. A row once released has
+at most $q$ variables that can still change. This proves the
+observation, including when initially there are no rows to fix.
+
+
+\section{Balancing three blocks at a time}\label{s:triangle}
+
+\subsection{Reservations}
+
+All errors in this section are the current values minus the
+targets, measured in units of $\delta=1/z$. Set
+\begin{equation}\label{rho}
+ \rho_t=2^{-t},\qquad 0\le t\le t_*=\lfloor3H/\log 2\rfloor .
+\end{equation}
+Partition the $3B$ blocks into three families, each labeled
+by $\Z/B\Z$. Give each layer $t$ its own $D$ rounds with
+indices $j=tD,\ldots,(t+1)D-1$. In round $j$ use the $B$
+triples of blocks
+\begin{equation}\label{triangles}
+                (0,i),\quad (1,i+j),\quad (2,i+2j)
+                \qquad(i\in\Z/B\Z).
+\end{equation}
+In each triple reserve all edges between every two of its
+three blocks, initially assigning them value $1/2$.
+No pair of blocks is used twice. Indeed
+\[
+ \frac{2KD(t_*+1)}{m}
+       \longrightarrow\frac{12}{\log 2}\,10^{-12}<10^{-9}
+\]
+by \eqref{E}, \eqref{hyp}, \eqref{num} and \eqref{rho}.
+In particular $2D(t_*+1)<B$. The two family labels and the
+difference of the indices determine $j$, including when
+the difference is $2j$. This also bounds the reserved degree
+of each vertex by $10^{-9}m$ for large $z$.
+
+\subsection{One layer}
+
+For each block $g$ let $r_g$ be the vector of its current errors
+and $R_g=\langle u_g,r_g\rangle$ their weighted sum, where
+$u_g$ is the restriction to $g$. At the start of a layer
+of scale $\rho=\rho_t$ suppose
+\begin{equation}\label{err}
+       \|r_g\|_\infty\le100\rho,\qquad |R_g|\le100\rho^2
+                                      \qquad\text{for every }g .
+\end{equation}
+Using only the edges of this layer we will obtain the same
+bounds with $\rho/2$ in place of $\rho$.
+
+For each pair of adjacent blocks $g,h$ in this layer the new
+edge values will be
+\begin{equation}\label{move}
+          \frac{1+\sigma_{gh}X_{i,h}X_{j,g}}2
+                       \qquad(i\in g,\ j\in h)
+\end{equation}
+with $\sigma_{gh}=\sigma_{hg}=\pm1$ and $X_{i,h}=\pm1$.
+Write $A_{g,h}=\sum_{i\in g}u_i X_{i,h}$. The change in
+$r_{g,i}$ from this pair is $\sigma_{gh}X_{i,h}A_{h,g}/2$.
+In particular, the changes in $R_g$ and $R_h$ are equal,
+both given by $\sigma_{gh}A_{g,h}A_{h,g}/2$. A single
+pair cannot change the difference of the two weighted errors.
+
+\paragraph{Choosing the signs on pairs.}
+We intend all $A_{g,h}$ to be close to $A_0=3\rho/2$.
+Put $d_g=-2R_g/(D A_0^2)$ and, in each triple $g,h,k$, set
+\[
+               \mu_{gh}=(d_g+d_h-d_k)/2 .
+\]
+The numbers have absolute value at most $300/(D(3/2)^2)<1$.
+Each block lies in $D$ triangles in the layer, with $2D$
+neighbors, and $\sum_{h\sim g}\mu_{gh}=D d_g$. Round the
+variables $(1+\mu_{gh})/2$ to zero or one while tracking
+the incident sums at each block. The column sparsity is two.
+Returning to signs, we obtain
+\begin{equation}\label{sig}
+       \left|\sum_{h\sim g}\sigma_{gh}+2R_g/A_0^2\right|\le4
+                                     \qquad\text{for every }g .
+\end{equation}
+The use of three blocks permits this prescription at all
+three ends of each triangle.
+
+\paragraph{Choosing the signs at vertices.}
+For a block $g$ and its neighbors $h$ put
+\begin{equation}\label{means}
+ b_g=-\frac{r_g-R_g u_g/\|u_g\|_2^2}{D A_0},\qquad
+ m_{i,h}=\frac{A_0u_i}{\|u_g\|_2^2}+\sigma_{gh}b_{g,i}
+                                     \qquad(i\in g).
+\end{equation}
+Since $b_g\perp u_g$ and $\|b_g\|_\infty\le
+(100+200/K)/(3D/2)$, each column has weighted sum $A_0$
+and the entries are at most $1/4$ in absolute value for
+large $K$. Apply Lemma~\ref{matrix} with $q=2D$ separately
+to each block, using the signs just fixed. It gives
+\[
+ \left|\sum_{h\sim g}\sigma_{gh}(X_{i,h}-m_{i,h})\right|\le4,\qquad
+             |A_{g,h}-A_0|<\zeta\rho .
+\]
+These choices at the two ends of a pair are compatible by
+the product formula \eqref{move}.
+
+\paragraph{The two error estimates.}
+The new individual error is
+$r_{g,i}+\tfrac12\sum_{h\sim g}\sigma_{gh}X_{i,h}A_{h,g}$.
+Replacing $A_{h,g}$ by $A_0$ costs at most $D\zeta\rho$,
+and then replacing $X_{i,h}$ by $m_{i,h}$ costs at most
+$2A_0$. The resulting expression equals
+\[
+           \frac{u_i}{\|u_g\|_2^2}
+               \left(R_g+\frac{A_0^2}2\sum_{h\sim g}\sigma_{gh}\right).
+\]
+Its absolute value is at most $2A_0^2 u_i/\|u_g\|_2^2$ by
+\eqref{sig}, so the total is below $50\rho$. For the weighted
+sum we calculate directly
+\begin{equation}\label{radial}
+ \left|R_g+\frac12\sum_{h\sim g}\sigma_{gh}A_{g,h}A_{h,g}\right|
+       \le2A_0^2+D(3\zeta+\zeta^2)\rho^2<25\rho^2.
+\end{equation}
+Adding the individual error bounds would have lost the
+quadratic scale in \eqref{radial}. We have proved \eqref{err}
+at the next scale. After the last layer the individual errors
+in original units are
+\begin{equation}\label{finish}
+                       O(\delta\e^{-3H})=o(\e^{-2H}).
+\end{equation}
+
+\section{The initial errors and the other vertices}\label{s:round}
+
+\subsection{A fractional solution}
+
+Start with the complete graph on $P$ and weights
+$G_{ij}=b+t_i+t_j$ for $i\ne j$, where $b$ is from \eqref{a}.
+The equations for the $t_i$ are
+\begin{equation}\label{inv}
+   (\lambda-2w_i)t_i+\sum_j w_j t_j
+                             =T_i-b(\lambda-w_i).
+\end{equation}
+More generally, for a set of total weight $s_0$ and maximum
+weight at most $s_0/4$, replace $\lambda$ by $s_0$ and the
+right side by $v_i$. The common term $t=\sum w_jt_j$ is
+\[
+       t=\frac{\sum w_i v_i/(s_0-2w_i)}
+                     {1+\sum w_i/(s_0-2w_i)}.
+\]
+Thus $|t|\le\|v\|_\infty$ and the inverse in the maximum norm
+has norm at most $4/s_0$. Applied to \eqref{inv} this gives
+$\max|t_i|=o(1)$. In particular all edge weights initially lie
+in $[1/4,3/4]$.
+
+\subsection{Rounding the rows in \texorpdfstring{$I$}{I}}
+
+Assign each vertex $i\in I$ to one of the $3B$ good blocks,
+always taking a block of smallest total weight assigned so
+far. The final weight assigned to each block is at most
+\begin{equation}\label{load}
+              \lambda/(3B)+\eta=O(K/m+\eta)=o(s).
+\end{equation}
+Indeed, just before its last assignment this block had at
+most the current average weight. This estimate is uniform
+even when there are arbitrarily many very small weights.
+
+Reserve the edges from $i$ to its assigned block and put them
+at $1/2$. Round all edges internal to $I$ by the observation
+with $q=2$. The error in each $I$ row is now at most
+$2K\delta+2\eta$. For each $i\in I$ add the same correction to
+each nonreserved edge from $i$ to $J$ to restore that row.
+The correction has magnitude at most
+\[
+            \frac{2K\delta+2\eta}{s-2K\delta}=o(s),
+\]
+since $K\delta+\eta=o(s^2)$. It keeps the edge weights in
+$[0,1]$. At a vertex of $J$ this correction costs at most
+$\lambda$ times its maximum size. Round the nonreserved edges
+between the two sets with $q=2$. This adds at most $4\delta$
+in magnitude to each $I$ row and $2\eta$ to each $J$ row.
+
+If an $I$ row now has error $r\delta$, use the scalar assertion
+of Lemma~\ref{matrix} on its block with $\tau=-2r$ and
+$\rho=\e^{-3H}$. Set the reserved edges to $(1+X_j)/2$.
+The remaining error has magnitude
+$\delta|r+\langle u,X\rangle/2|\le\delta\rho/16$.
+All the choices on one block may be made separately since
+the other endpoints of the edges are distinct. At each vertex
+of $J$ the effect of these reservations, including their
+initial setting, is bounded by \eqref{load}. Thus the total
+perturbation in any $J$ row so far is $o(s)$.
+
+\subsection{Restoring the rows in \texorpdfstring{$J$}{J}}
+
+Set the reserved edges inside $J$ from Section~\ref{s:triangle}
+to $1/2$. At each vertex their total neighboring weight is at
+most $2\delta\cdot10^{-9}m\le 10^{-8}s$, since $s\ge|J|\delta$.
+On the remaining edges of $J$ make corrections $t_i+t_j$ to
+restore every row. The complete operator in \eqref{inv} on
+$J$ has inverse norm at most $4/s$. Removing the reserved edges
+changes the operator by at most $2\cdot10^{-8}s$ in maximum
+norm. The geometric series for the inverse gives a bound
+$5/s$ for the remaining operator. Thus all corrections have
+absolute value at most $10^{-7}+o(1)$ and keep the weights
+within the unit interval.
+
+Round these remaining edges in units of $\delta$, including
+both individual rows and the weighted row sum of each block.
+A column for $ij$ has the two row entries $u_j,u_i$ and
+two block entries $u_iu_j$, added together if the blocks
+coincide. Thus $q=4$ suffices, and after rounding we have
+$\|r_g\|_\infty\le8$, $|R_g|\le32$ on every block.
+This starts \eqref{err} at $\rho=1$. Applying the successive
+layers gives \eqref{finish}. Together with the finished $I$
+rows this proves Proposition~\ref{graph}.
+
+\section{From the graph to a period}\label{s:realize}
+
+\begin{theorem}\label{realize}
+Suppose $P\subset[y,\infty)$ contains the first two primes at
+least $y$, satisfies \eqref{hyp} with $z$ of \eqref{threshold},
+and has
+\begin{equation}\label{slack}
+                      E_z\le W(P)\ll1/z.
+\end{equation}
+Then $P$ is admissible for all sufficiently large $y$.
+\end{theorem}
+
+We prove the theorem in this section. We use the sets $J,I$
+of Section~\ref{s:blocks}, with the indices ordered as in
+Section~\ref{s:mom}. The choice of good blocks in
+Proposition~\ref{graph} was independent of the targets, so
+we can fix these sets before choosing $T_i$. In particular
+$1\in I$ and $w_1=\eta$. We again use $u$ for a valuation
+index.
+
+\subsection{The positions kept for correction}
+
+Let
+\begin{equation}\label{depth}
+             R=\log(1/W),\qquad d=\lceil6+2R/\ell\rceil .
+\end{equation}
+Here $\ell-O(1)\le R\le H$. Let $\sD_n$ be the set of
+$u$ supported on $J$ with $|u|=n$. Take
+\begin{equation}\label{reserve}
+ \begin{split}
+ \sR_0&=\sD_d\cup\sD_{d+1}\cup
+                          \bigcup_{i\in I}(e_i+\sD_d),\\
+ \sR&=\bigcup_{j\ge0}(2j e_1+\sR_0).
+ \end{split}
+\end{equation}
+All the unions are disjoint, by the coordinates outside $J$
+and the parity of the first coordinate. The high degree is
+concentrated on $J$ so that very small coefficients are
+available even if $\eta$ is considerably larger than $1/z$.
+For sums restricted to $\sR$ put
+\[
+    W_{\sR}=\sum_{u\in\sR}(|u|-2)w^u,\qquad
+    V_{\sR,i}=\sum_{u\in\sR}u_i w^u .
+\]
+Then
+\begin{equation}\label{reservebounds}
+    (d-2)s^d/d!\le W_{\sR}\ll1,\qquad V_{\sR,i}\ll w_i .
+\end{equation}
+For the lower bound use all ordered words of length $d$ on
+$J$, divided by $d!$. The upper bounds follow from the full
+geometric series, since $\lambda$ is bounded and $\eta=o(1)$.
+
+Uniformly in \eqref{slack},
+\begin{equation}\label{cost}
+          \log((d+1)!\,s^{-d-1})\le(1/2+o(1))R .
+\end{equation}
+Indeed $d+1\le8+2R/\ell$, $\log(d+1)\le\ell/4+O(1)$,
+$\log(d+1)=o(R)$ and $\log(1/s)=O(\log\ell)$. In particular
+\begin{equation}\label{theta}
+  \theta:=W/W_{\sR}\gg W,\qquad
+  \theta\le\exp(-(1/2-o(1))R)=o(1).
+\end{equation}
+
+We now make an approximate assignment for \eqref{Y}.
+Take $B_{e_i}=1$ for all $i$ and provisionally put $B_u=\theta$
+throughout $\sR$. On $e_i+e_j$ for $i\ne j$ use the simple
+graph from Proposition~\ref{graph}, with targets
+\begin{equation}\label{targets}
+       T_i=\frac{L}{1-w_i}-1-\theta\frac{V_{\sR,i}}{w_i}.
+\end{equation}
+Use zero at every other position, including $0$ and $2e_i$.
+By \eqref{reservebounds} and \eqref{theta}, $T_i\to a/2-1$
+uniformly. Thus the $i$th moment differs from $V_i$ by
+$o(\e^{-2H})w_i$. The sum of the moments minus twice the
+mass is exactly $-\lambda+\theta W_{\sR}=W-\lambda$,
+the required value. The mass error is therefore also
+$o(\e^{-2H})$.
+
+\subsection{A ball in a fractional sum}
+
+Measure a mass and moments by
+\begin{equation}\label{norm}
+       \|(m',v)\|=\max\left(|m'|,\max_i |v_i|/w_i\right).
+\end{equation}
+Write $C_0=\sum_{u\in\sR_0}\theta w^u(1,u)$. For a sufficiently
+large absolute $C$ put
+\begin{equation}\label{radius}
+             c_0=\frac{s^{d+1}}{C(d+1)^4(d+1)!}.
+\end{equation}
+Every vector at distance at most $c_0\theta$ from $C_0$ is
+a sum on $\sR_0$ with coefficients in $[0,1]$.
+
+To see this take a perturbation $(m',v)$ of norm $h\le c_0\theta$.
+For each $i\in I$ and $u\in\sD_d$ change the coefficient at
+$e_i+u$ by
+\[
+                \frac{v_i}{w_i}
+                     \frac{d!}{s^d\prod_{k\in J}u_k!}.
+\]
+By the multinomial formula this adds mass $v_i$, moment $v_i$
+in direction $i$, and moment $d v_i w_k/s$ in direction
+$k\in J$. The remaining desired mass $m''$ is $O(h)$.
+The remaining moments $v'_k$ on $J$ have
+$|v'_k|/w_k\ll dh/s$ and $\sum_{k\in J}|v'_k|\ll dh$.
+
+Set $D_1=d(d+1)m''-d\sum_{k\in J}v'_k$, and prescribe on
+the two pure layers $\sD_d,\sD_{d+1}$ the respective moments
+\[
+        D_1w_k/s,\qquad v'_k-D_1w_k/s \qquad (k\in J).
+\]
+The two masses add to $m''$ by homogeneity, and each prescribed
+moment divided by $w_k$ is $O(d^2h/s)$. On a layer $\sD_n$
+with desired moments $t_k$ take
+\begin{equation}\label{word}
+ B'_k=\frac{n!\,t_k}{n w_k s^{n-1}},\qquad
+ a_k=B'_k-\left(1-\frac1n\right)\frac{\sum_{j\in J} w_jB'_j}{s},
+ \qquad
+ \Delta_u=\frac{\sum_{k\in J}u_k a_k}{\prod_{k\in J}u_k!}.
+\end{equation}
+The moment from the changes $\Delta_u$ is
+\[
+ \sum_{u\in\sD_n}u_k w^u\Delta_u
+  =\frac{n w_k s^{n-1}}{n!}
+       \left(a_k+(n-1)\frac{\sum_{j\in J} w_j a_j}{s}\right)=t_k.
+\]
+The identity follows by distinguishing one letter in an ordered
+word and summing over the other $n-1$. Here
+$|\Delta_u|\le2n\max|B'_k|\ll (d+1)^2(d+1)!s^{-d-1}h$.
+Together with the earlier changes this is at most $\theta$
+for sufficiently large $C$ in \eqref{radius}. Since
+$\theta=o(1)$, all fractional coefficients are allowed.
+
+\subsection{Binary sums and positive density}
+
+Translation of the indices by $2e_1$ acts on our vectors by
+\[
+       T(m',v)=\eta^2(m',v+2m'e_1).
+\]
+In the norm \eqref{norm}, $\|T^{-1}\|\ll\eta^{-3}$ and
+$\|T^j\|\to0$ for fixed $P$. A column in the zeroth block
+$\sR_0$ has at most $d+2$ nonzero entries and norm at most
+$(d+1)(2\delta)^{d-1}$. Indeed, there are at least $d$
+factors from $J$ before division by any one weight.
+
+We claim the binary sums on $\sR$ contain the closed ball
+of radius $c_0\theta$ centered at $\sum_{j\ge0}T^j C_0$.
+For a deviation $e$ in this ball about zero, express $C_0+e$
+fractionally in $\sR_0$. Round by the observation in
+Section~\ref{s:blocks}, obtaining a binary vector sum $B$.
+For the next block the requested deviation after rescaling is
+$e'=T^{-1}(C_0+e-B)$. It satisfies
+\begin{equation}\label{restart}
+ \|e'\|\ll (d+2)^2(2\delta)^{d-1}\eta^{-3}
+       \le\exp(-(2-o(1))R)=o(c_0\theta).
+\end{equation}
+Here $d-1\ge5+2R/\ell$, $\eta^{-3}\le z^3$ since $J$ is nonempty, and
+$\log(d+2)+d=o(R)$. Also \eqref{cost}, \eqref{theta}
+and \eqref{radius} give $c_0\theta\ge\exp(-(3/2+o(1))R)$.
+Repeat inside the same ball. The residual after $j$ blocks
+is $T^j$ times a bounded vector, hence tends to zero.
+This proves the claim. Since $R\le H$, the earlier error
+$o(\e^{-2H})$ is strictly smaller than the radius.
+
+For fixed $P$ the sums converge absolutely, so any prescribed
+binary sum belongs to the support of its series of fair
+choices. Indeed fixing finitely many choices has positive
+probability and the remaining tail is uniformly small.
+Consequently the target in \eqref{mom} is the sum of an
+interior point of the support for $\sR$ and a support point
+for its complement. The complement has a continuous density
+by Section~\ref{s:mom}, since \eqref{reserve} uses only a
+finite number of first-axis rays for each $P$. Arbitrarily
+close to the latter support point there are points of positive
+density. For one such point, subtracting it from the target
+gives an interior point of the former support. By continuity
+the convolution density is strictly positive at the target.
+The local condition was checked in Section~\ref{s:mom}, and
+$r\ge12$ follows for large $y$ from \eqref{hyp}. The density
+criterion proves Theorem~\ref{realize}.
+
+\section{The extremal initial segment}\label{s:stop}
+
+\subsection{Sufficiency and simultaneous minimization}
+
+Every admissible set of primes at least $y$ has at least
+$n_*$ elements by
+\eqref{necessary} and \eqref{der}. By \eqref{step}, both
+$P^*$ and $P_{n_*+1}$ have $W\ll1/z$ and the latter has
+$W\gg1/z$. Both satisfy \eqref{hyp}, using $a<4$ and the
+prime number theorem. Thus Theorem~\ref{realize} applies
+to the latter, and also to $P^*$ if $W(P^*)\ge E_z$.
+
+Suppose there exists an admissible set of $n_*$ primes
+at least $y$. If it differs
+from $P^*$, its ordered list of weights is bounded coordinate
+by coordinate by that of $P^-$ with $1/p_{n_*+1}$ appended.
+Hence by \eqref{der}
+\[
+      W(P^*)>\tfrac12(1/z-1/p_{n_*+1})\gg z^{-2}.
+\]
+This again implies admissibility of $P^*$. In either case
+the shortest admissible initial segment has the least number
+of primes of any admissible set. Since it consists of the
+smallest available primes it minimizes the maximum and the
+product as well. This proves the assertions of
+Theorem~\ref{stop} except the exponential necessary bound.
+For that bound the symmetry of the degree-two choices is
+essential to our argument.
+
+\subsection{Integer points from the second degree}
+
+Suppose $P=P^*$ is admissible and $0<W<z^{-4}$, since larger
+$W$ already satisfy the bound. Return to the table $h$ of
+Section~\ref{s:mom}. Then \eqref{necessary} gives
+$h_{e_i}=1$ for every $i$. Write $A_{ij}=h_{e_i+e_j}$,
+now including the diagonal. These values are zero or one
+because the positions do not belong to the zero class.
+Dividing the $i$th moment by $w_i$ gives
+\begin{equation}\label{rline}
+  1+\sum_{j\ne i}A_{ij}/p_j+2 A_{ii}/p_i
+       =\frac{L}{1-w_i}-r_i,\qquad 0\le r_i\le3p_i W,
+\end{equation}
+using $u_i\le3(|u|-2)$ for $|u|\ge3$. In particular, by symmetry,
+\begin{equation}\label{cols}
+              \lambda^{-1}\sum_i w_i A_{il}=b+o(1)
+                              \qquad\text{uniformly in }l .
+\end{equation}
+
+Let $Q=\prod_i p_i$ and let $F_i$ be the integer obtained by
+multiplying the left side of \eqref{rline} by $Q(p_i-1)$.
+Then
+\begin{equation}\label{intline}
+ \begin{aligned}
+       &0\le QL p_i-F_i\le3Q z^2 W,\\
+       &F_i\equiv (Q/p_l)
+             \begin{cases}
+              (p_i-1)A_{il} & (i\ne l),\\
+              -2 A_{ll}     & (i=l)
+             \end{cases}
+                       \pmod {p_l}.
+ \end{aligned}
+\end{equation}
+We need a nondegenerate triple among the points $(p_i,F_i)$.
+
+\begin{lemma}\label{line}
+The sum of $1/p_i$ over the points on any one line is
+$O((1+\log z)/y)$, uniformly in the line.
+\end{lemma}
+\begin{proof}
+A vertical line contains at most one such point. Suppose a line
+contains a set of points indexed by $I'$ with weight greater
+than $10(1+\log z)/y$. Write the line as $dF=Bp+C$ with
+$d>0$ and coprime integer coefficients taken together.
+For every $l$, the primes $p_i$ with $i\in I'$, $i\ne l$
+occupy at least three different residue classes modulo $p_l$.
+Indeed each class has reciprocal sum at most
+$1/y+(1+\log z)/p_l$ by spacing.
+
+By \eqref{intline}, each of those residues $X$ satisfies
+one of the two congruences
+\[
+            BX+C=0,\qquad BX+C=d(Q/p_l)(X-1)
+                           \quad\text{in }\mathbb F_{p_l}.
+\]
+At least one of them holds identically as a polynomial.
+If $p_l\mid d$, this forces $p_l\mid B,C$, which is impossible.
+Hence exactly one holds identically. Let $N'$ be the set of
+indices $l$ for which the second holds. At $l=i\in I'$ the
+diagonal congruence of \eqref{intline} excludes $i\in N'$,
+since $-2A_{ii}$ cannot be $-1$ modulo $p_i$. It also forces
+$A_{ii}=0$. For $l\ne i$ with $p_l\nmid p_i-1$ we get
+$A_{il}=\one_{\{l\in N'\}}$.
+
+Define the signed correction and a common coefficient by
+\[
+ S_i'=\sum_{\substack{l\ne i\\ p_l\mid p_i-1}}
+              \frac{\one_{\{l\in N'\}}-A_{il}}{p_l},
+ \qquad
+ D_0=1+\sum_{l\in N'}1/p_l-B/(dQ).
+\]
+Since $p_i-1<z<y^4$, at most three primes occur in $S_i'$.
+Thus $|S_i'|\le3/y$ and $(p_i-1)S_i'$ is an integer.
+Substitution in the line equation gives
+\begin{equation}\label{spacing}
+       D_0(p_i-1)=(p_i-1)S_i'+(B+C)/(dQ).
+\end{equation}
+From two distinct points and \eqref{intline},
+\[
+              B/(dQ)=L+O(z^2W),\qquad C/(dQ)=O(z^3W).
+\]
+Therefore $(B+C)/(dQ)\to a/2$, which is not an integer.
+By \eqref{spacing}, $D_0\ne0$ and $|D_0|\ll1/y$.
+Subtracting that formula at two points shows
+$|p_i-p_j|\ge1/|D_0|\gg y$. Summing reciprocals using
+this spacing proves the lemma.
+\end{proof}
+
+\subsection{Common columns and a determinant}
+
+Sample three indices independently with probabilities $w_i/\lambda$.
+The probability of a repeat or a collinear triple is $o(1)$,
+by Lemma~\ref{line} applied after the first two distinct points.
+For each column $l$ the probability the three entries are equal
+is $b^3+(1-b)^3+o(1)$, uniformly by \eqref{cols}. Give column
+$l$ weight $\log p_l$. Since $\log Q\sim z$, the expected
+weight of common columns is $(b^3+(1-b)^3+o(1))z$. Discarding
+the three sampled columns costs at most $3\log z$ and discarding
+degenerate triples costs $o(z)$ in expectation. Thus some
+noncollinear triple has remaining common weight at least
+$(b^3+(1-b)^3-o(1))z$.
+
+Take the determinant $\Delta$ with the three rows $(1,p_i,F_i)$.
+Each remaining common prime divides $\Delta$ by \eqref{intline},
+since the last column modulo that prime is affine in the second.
+The determinant is a nonzero integer. Subtract $QL$ times
+the second column from the third and order the three rows by
+their first prime coordinate. The absolute determinant is
+the horizontal span times the vertical deviation of the
+middle point from the chord joining the other two. By
+\eqref{intline} the ordinates belong to $[-3Qz^2W,0]$, so
+\[
+   \exp((b^3+(1-b)^3-o(1))z)\le|\Delta|\le3 Q z^3 W.
+\]
+Taking logarithms and using
+$1-b^3-(1-b)^3=3b(1-b)$ proves the remaining assertion of
+Theorem~\ref{stop}.
+
+\section{Minimizing the sum of reciprocals}\label{s:min}
+
+\subsection{Concentration of the weights}
+
+At fixed total $t$, join two pairs of data $(A,B)$ from
+\eqref{AB} by a straight segment. If $h=t+A-2$ along the
+segment, the derivative of $\mathcal W$ along it, divided
+by $\e^{t+B}/2$, is the change in $A$ plus $h$ times the
+change in $B$. A single weight enters this expression through
+\begin{equation}\label{powers}
+           A(w)+hB(w)=\sum_{j\ge2}(1+h/j)w^j.
+\end{equation}
+Every coefficient is nonnegative since $h\ge-2$. Near
+$t=\lambda_*$ the quadratic coefficient is bounded away
+from zero. Thus at equal total weight, majorization increases
+$W$. Indeed each power sum is larger on the majorizing list.
+This follows also by integrating the inequalities for
+$\sum_i(w_i-v)_+$ over $v$ against $j(j-1)v^{j-2}$.
+
+Suppose a set of primes at least $y$ has total $t\le m(y)$. Truncate the
+decreasing list $P^-;x$ of \eqref{frac} to weight $t$,
+allowing the last entry of the truncation to be fractional.
+It majorizes the prime weights since each prefix before the
+last entry takes the largest available weights. Its $W$ is
+nonpositive by \eqref{der}. Thus $\Lambda_0(y)\ge m(y)$.
+
+Conversely take the first prime $q$ at least $1/x$ and put
+$w=1/q$. The prime number theorem gives, for each fixed $D>0$,
+\[
+         0\le x-w\ll_D x(\log(1/x))^{-D}.
+\]
+Use the data $A,B$ of $P^-\cup\{q\}$ at total $t=m(y)$,
+temporarily accounting for $x-w$ only in the linear sum.
+Compared to \eqref{frac}, $\mathcal W$ has fallen by at most
+$C x(x-w)$, by \eqref{powers}. With $A,B$ fixed, its derivative
+in $t$ exceeds one in this range. Increase $t$ by $Cx(x-w)$
+and an arbitrarily small positive amount. The total in excess
+of $\lambda(P^-)+w$ can be approximated from above as closely
+as desired by reciprocals of distinct, sufficiently large
+primes, since their sum diverges. Restoring their $A,B$ data
+only helps, by \eqref{powers}. This gives the second bound of
+\eqref{price}, even if $x$ is very small relative to $\delta$.
+
+\subsection{Stability near the infimum}
+
+Let $C>0$ be fixed. Suppose $W(P)>0$ and
+$t=\lambda(P)\le m(y)+C\delta^2$ with all primes at least $y$.
+Then
+\begin{equation}\label{stable}
+ \begin{split}
+     \#(P^*\setminus P)&\ll_C\sqrt z,\qquad W(P)\ll_C\delta^2,\\
+     \sum_{p\in P^*\setminus P}w_p+
+       \sum_{p\in P\setminus P^*}w_p&\ll_C\sqrt\delta,\qquad
+     \sum_{\substack{p\in P^*\setminus P\\p\le z/2}}w_p\ll_C\delta .
+ \end{split}
+\end{equation}
+To prove this, keep $t$ fixed and change the data from those
+of $P$ to those of $P^*$. We have $m(y)\le t\le m(y)+C\delta^2$.
+The final value of $\mathcal W$ is $O_C(\delta^2)$ by
+\eqref{frac} and \eqref{powers}, since $x$ is replaced by
+$\delta$ in the higher order terms only. Along the segment let
+$f_h(w)=(A(w)+hB(w))/w$. By \eqref{powers}, $f_h'$
+is bounded below by a positive constant and $f_h(\delta)=O(\delta)$.
+Thus the derivative after division by $\e^{t+B}/2$ is at least
+\begin{equation}\label{def}
+ \begin{split}
+  &f_h(\delta)(\lambda(P^*)-t)\\
+  &\quad+c_1\sum_{p\in P^*\setminus P}w_p(w_p-\delta)
+      +c_1\sum_{p\in P\setminus P^*}w_p(\delta-w_p)
+ \end{split}
+\end{equation}
+for a constant $c_1>0$. The first term is at least
+$-O_C(\delta^3)$. Integrating gives the asserted bound for
+$W(P)$ and bounds both nonnegative sums by $O_C(\delta^2)$.
+
+If $k$ members of $P^*$ are missing, the first sum without
+its coefficient is at least $\delta^3 k(k-1)/2$, since
+$w_p(w_p-\delta)\ge(z-p)/z^3$. The missing weight below
+$z/2$ is $O_C(\delta)$, using $w_p-\delta\ge\delta$ there.
+Each other missing term is at most $2\delta$. This bounds
+the total missing weight, and the added weight follows by
+$|t-\lambda(P^*)|=O_C(\delta)$. This proves \eqref{stable}.
+
+In particular the first two primes cannot be missing, since
+each has weight asymptotic to $1/y$. Also the number of primes
+remaining in $(z/2,z]$ is still asymptotic to $z/(2\ell)$.
+All the hypotheses of Theorem~\ref{realize} except possibly
+the lower bound for $W$ are satisfied. If $0<W(P)<E_z$,
+the interval $[1/(6E_z),1/(3E_z)]$ contains an unused prime.
+Indeed the reciprocal sum on it is asymptotic to
+$(\log 2)/H$, much larger than the bound for the added weight
+in \eqref{stable}. Adjoin such a prime. By \eqref{der} the
+value of $W$ increases by at least $3E_z/2$ and by $O(E_z)$.
+Theorem~\ref{realize} applies to the enlarged set.
+
+Finally, for each sufficiently large $y$ an approximating sequence
+for $\Lambda_0(y)$ eventually satisfies the preceding hypotheses
+with $C=1$, by the second estimate of \eqref{price}. Passing
+to the infimum costs at most $6E_z$ in total weight. The
+reverse inequality follows from \eqref{necessary}. This proves
+Theorem~\ref{infs}.
+
+\subsection{The expansions}
+
+The zeros $\xi_z$ and $\lambda_y$ of Section~\ref{s:intro}
+exist and are unique near $\lambda_*$ by $F'(\lambda_*)>0$
+and $A,B=O(1/y)$. To compare $\xi_z$ and $m(y)$ note that
+\[
+ \begin{aligned}
+ A(\delta)-A(x)&=(1+O(\delta))(\delta^2-x^2),\\
+ B(\delta)-B(x)&=(1/2+O(\delta))(\delta^2-x^2).
+ \end{aligned}
+\]
+At $t=m(y)$, changing from the higher order data of $P^-;x$
+to those of $P^*$ therefore gives
+\[
+        \mathcal W(m(y),A(P^*),B(P^*))
+                 =(a\lambda_*/4+O(1/y))(\delta^2-x^2)
+\]
+by \eqref{powers}. The derivative in $t$ with the new data
+is $F'(\lambda_*)+O(1/y)$ up to the root. Using
+Theorem~\ref{infs} gives \eqref{fine}. Its error is absolute
+on the scale $\delta^2$, even when $\delta^2-x^2$ is tiny.
+
+For the infinite tail put $J_z=\sum_{p>z}p^{-2}$.
+The additional data are $J_z+O(\delta J_z)$ and
+$J_z/2+O(\delta J_z)$. The same comparison yields
+\begin{equation}\label{tailw}
+                 \xi_z-\lambda_y=c_*J_z+O(J_z/y).
+\end{equation}
+Partial summation with the prime number theorem gives
+\[
+       J_z=\int_z^\infty\frac{\dd t}{t^2\log t}
+                        +O_k(1/(z\ell^{k+1})).
+\]
+Integration by parts $k$ times, followed by \eqref{fine} and
+\eqref{tailw}, gives \eqref{exp}. Comparing the full higher
+order data with zero gives in the same way
+$\lambda_*-\lambda_y=(c_*+o(1))\sum_{p\ge y}p^{-2}$.
+Since this sum is asymptotic to $1/(y\log y)$ and
+$z\sim y^a$, this proves \eqref{coarse} and completes
+Corollary~\ref{expand}.
+
+\subsection{A finite optimization}
+
+For $M'\ge z$ take all subsets $Q$ of the primes in $[y,M']$.
+For each, minimize $t$ subject to
+\[
+           \lambda(Q)\le t\le2,\qquad
+                        \mathcal W(t,A(Q),B(Q))\ge0 .
+\]
+Let $m_{M'}$ be the overall minimum, omitting infeasible sets.
+Then
+\begin{equation}\label{finite}
+  0\le m_{M'}-\Lambda_0(y)\ll1/M',\qquad
+  m_{M'}-O(1/M')\le\Lambda(y)\le m_{M'}+6E_z .
+\end{equation}
+Indeed, for any feasible $t$ with a nonzero deficit
+$t-\lambda(Q)$, approximate that deficit from above by
+reciprocals of large primes as before. The value increases
+strictly on a small increase of $t$, since feasibility implies
+$t>1$ for large $y$ by \eqref{asymW} with the higher order
+data bounded by $O(1/y)$. A zero deficit and equality in the
+constraint are impossible by Section~\ref{s:mom}. This proves
+$\Lambda_0(y)\le m_{M'}$. Conversely, truncate a set with
+weight sufficiently close to $\Lambda_0(y)$ at $M'$.
+Keeping $t$ fixed costs $O(1/M')$ in the higher order data
+since their tails are bounded by a constant times
+$\sum_{n>M'}n^{-2}$. An increase of $O(1/M')$ in $t$ suffices,
+and there is room below two. This proves \eqref{finite} by
+Theorem~\ref{infs}. The number of scalar problems here can be
+exponential in the number of primes.
+
+\section{New primes and equality of the infima}\label{s:support}
+
+\subsection{An embedding of the entire support}
+
+We prove a stronger real statement for Theorem~\ref{extra}.
+Let $r=|Q|\ge12$, adjoin distinct odd primes $q_1,\ldots,q_k$
+outside $Q$, with $k\ge1$, and let $P$ be the enlarged set.
+For $j\in\nn^k$ put $v^j=\prod_l q_l^{-j_l}$. The $j$th
+layer contributes a copy of $X_Q$ under the map
+\begin{equation}\label{lay}
+             (m',b)\longmapsto v^j(m',b,jm').
+\end{equation}
+For a fixed assignment of signs $\sigma_j$ to the layers,
+use the same old support point $(m',b)$ in all layers, with
+its sign multiplied by $\sigma_j$. Denote the sum of
+\eqref{lay} with these signs by $E_\sigma(m',b)$.
+
+\begin{proposition}\label{separate}
+The density of $X_P$ is positive on the entire set
+$E_\sigma(\supp X_Q)$ if and only if there is no nonzero
+affine function $l$ on $\R^k$ such that
+\begin{equation}\label{weak}
+                   \sigma_j l(j)\ge0\quad(j\in\nn^k).
+\end{equation}
+When \eqref{weak} is impossible, a finite set of layers
+of size at most $2k+1$ already certifies this. In the positivity assertion, all
+layers outside such a certificate may use arbitrary and
+unrelated old support points.
+\end{proposition}
+
+For $k=1$ the condition is that the sequence $\sigma_j$
+changes sign at least twice. Indeed an affine function can
+have at most one sign change on the nonnegative integers,
+even allowing either sign at one zero. Conversely a constant
+or a function vanishing at a suitable half integer works
+when there is at most one change. In particular if $q=q_1$
+and $\sigma_j=(-1)^j$, every old support point gives a point
+of positive density at
+\begin{equation}\label{embed}
+       \left(\frac q{q+1}m',\,\frac q{q+1}b,\,
+                              -\frac q{(q+1)^2}m'\right).
+\end{equation}
+Thus zero in the old support gives positive density at zero
+with any one new prime. One can then repeat the construction.
+
+\subsection{Proof of Proposition~\ref{separate}}
+
+If \eqref{weak} holds with $l(j)=a+c\cdot j$, take the old
+point with all signs positive. Its image maximizes the
+nonzero functional with coefficients $(a,0,c)$, term by
+term over the entire enlarged support. The continuous
+density vanishes in the strict exterior half space, and hence
+at this point as well.
+
+Suppose now there is no such functional. Compactness of the
+unit sphere of coefficients gives a finite set $\sF$ of
+indices on which there is already no such functional. Thus
+zero is in the interior of the convex hull of
+$\sigma_j(1,j)$ for $j\in\sF$, by separation. In particular
+these vectors span $\R^{k+1}$, and there exist numbers
+$0<\lambda_j\le1/2$ with
+\begin{equation}\label{balance}
+            \sum_{j\in\sF}\lambda_j \sigma_j v^j(1,j)=0 .
+\end{equation}
+Indeed a convex representation of zero can use every point
+with positive coefficient, by first allowing a small mass
+on their average. Divide these coefficients by $v^j$ and
+rescale them all by a common factor. For three alternating
+layers $j=0,1,2$ in one new coordinate this simply uses
+the weighted second difference with coefficients proportional
+to $1,-2q,q^2$.
+
+Here is the certificate size bound. Start with the finite
+positive spanning set of signed vectors just obtained. Choose
+a minimal positive dependence. Its $m$ members have rank
+$m-1$, since a second independent relation would allow the
+coefficients to be varied until a member could be removed.
+Their positive cone equals their span. Pass to the quotient by
+this span, discard zero images, and repeat until the whole
+space has been spanned. Positive spanning lifts through each
+quotient since the previous cone contains the entire kernel.
+The first step adds at least two dimensions because distinct
+signed vectors here are not collinear. Every later step adds
+at least one. Thus at most $k$ steps are needed, each costing
+one vector beyond the dimension gained, giving $2k+1$ in all.
+Use such a reduced $\sF$ in \eqref{balance}.
+
+Choose signs $s_u$ representing the old point, which is
+possible by compactness and absolute convergence. Use
+$\sigma_j s_u$ on $j\in\sF$ and any signs on the other layers.
+Let $x_0$ be the resulting point. For a large integer $N$
+take the invertible transformation
+\[
+        T_N(a,b,c)=q_1^N(a,b,c-Na e_1),
+\]
+where $e_1$ is now the first new direction.
+The transformed random sum over $j_1\ge N$ has exactly the
+law of $X_P$. Its reference value $x_N$ belongs to the fixed
+compact support $\supp X_P$. Let $B(x_*,\varepsilon)$
+be any ball on which this density has a positive lower bound.
+Such a ball exists by continuity and total mass one.
+It suffices to change the transformed reference sum on
+$j_1<N$ by $x_N-x_*$ to within $\varepsilon/2$.
+Indeed the resulting head sum is a support point for the
+head law. Its neighborhood and the independent tail give
+positive density at $T_Nx_0$ for the transformed law by
+convolution. Inverting the map preserves positivity.
+
+\paragraph{A large set of small columns.}
+Write
+\[
+        d_{uj}=q_1^N w^u v^j(1,u,j-Ne_1).
+\]
+For each selected $u$ temporarily replace the signs
+$\sigma_j s_u$ by $(1-\lambda_j)\sigma_j s_u$ for $j\in\sF$,
+all now in the head. The sum is unchanged by \eqref{balance}.
+There is room to vary each of these coefficients by
+$\eta_0=\min_{j\in\sF}\lambda_j$ in either direction.
+
+To choose the positions put $\omega_i=\log p_i$ for $p_i\in Q$
+and $R'=N\log q_1+2\log N$. Fix $c_0'>0$ with
+$c_0'\sum_{i<r}\omega_i<(\log q_1)/2$. Let $\sB$ consist
+of the indices obtained by taking all
+$0\le u_i\le\lfloor c_0'N\rfloor$ for $i<r$ and putting
+\[
+              u_r=\left\lceil
+                 \frac{R'-\sum_{i<r}\omega_i u_i}{\omega_r}
+                    \right\rceil .
+\]
+Use $\sU=\sB\cup\bigcup_i(\sB+e_i)$, counting coincident
+positions only once. Then $|\sB|\gg N^{r-1}$,
+$|u|\ll N$ and $q_1^Nw^u\asymp N^{-2}$ on $\sU$,
+with constants allowed to depend on $P$ and $\sF$. Every
+transformed column being used has norm $O(1/N)$.
+
+Consider the centrally symmetric convex set
+\[
+              \sum_{u\in\sU,\ j\in\sF}[-\eta_0,\eta_0]d_{uj}.
+\]
+For a unit functional $(a,b,c)$ set
+$l_{uj}=a+b\cdot u+c\cdot(j-Ne_1)$.
+Fix $j_0\in\sF$. For each $u\in\sB$ the differences
+$l_{uj}-l_{uj_0}$ determine $c$ by a fixed linear map, since
+the $j-j_0$ span $\R^k$. Similarly
+$l_{u+e_i,j_0}-l_{uj_0}=b_i$. Recovering $a$ from $l_{uj_0}$
+and using $|u|\ll N$ gives
+\[
+             \sum_{j\in\sF}|l_{uj}|+\sum_i|l_{u+e_i,j_0}|
+                                                     \gg 1/N .
+\]
+In summing over $\sB$ each term occurs at most $r+1$ times.
+Thus the support function in every unit direction is at least
+a constant times $N^{r-1}N^{-2}N^{-1}=N^{r-4}$. By separation
+the convex set contains a ball about zero of radius tending
+to infinity.
+
+The required changes $x_N-x_*$ are bounded. For large $N$
+the indicated fractional variation can therefore produce
+this change exactly. In the full cube of coefficients
+$[-1,1]$, intersected with the $r+k+1$ equations for this
+change relative to the original signs, take a vertex.
+At most $r+k+1$ coordinates are in the interior of their
+intervals, or else there is a nonzero two-sided null direction.
+Round those coordinates to their nearest signs. The error
+is $O((r+k+1)/N)<\varepsilon/2$. This finishes the construction
+for the head and proves Proposition~\ref{separate}.
+
+\subsection{The reverse implications}
+
+The real variable in \eqref{Xs} is $2(L,V)-2Y$, so the
+equivalence for a specified strict superset follows from
+Section~\ref{s:mom}. Only the smallest prime $p$ of $Q$
+can fail the local test, as every larger prime can use $p$.
+There are infinitely many primes $q>p$ with $q\not\equiv1\bmod p$.
+Indeed, if only finitely many primes other than $p$ fail
+that congruence, subtract one from $p$ times their product.
+This integer is $-1$ modulo $p$ and is divisible by none of
+the listed primes, a contradiction since $p$ is odd.
+Thus positive density for every one-prime enlargement implies
+admissibility for infinitely many such enlargements.
+
+Finally if infinitely many $Q\cup\{q\}$ are admissible,
+take their sign representations of zero. Project to the old
+mass and moments. Terms with positive new exponent have total
+norm $O_Q(1/q)$, and the remaining terms give a point of
+$\supp X_Q$. Taking $q\to\infty$ proves $0\in\supp X_Q$
+and completes Theorem~\ref{extra}.
+
+\subsection{Limits at the relaxed infimum}
+
+Fix $y$ sufficiently large for the rest of the section.
+We consider only primes at least $y$. Let
+$t=\Lambda_0(y)=\lambda_*+O(1/y)$ and take a sequence of
+finite sets with $W>0$ and weights tending to $t$. Passing to
+a subsequence, membership stabilizes at every fixed prime.
+Let $Q$ be the limiting set. Then $\lambda(Q)\le t$ and
+\begin{equation}\label{compact}
+                     \mathcal W(t,A(Q),B(Q))\ge0 .
+\end{equation}
+Indeed, the tails above $M'$ of the higher order data are
+uniformly $O(1/M')$. At this stage $Q$ may be infinite and
+$t-\lambda(Q)$ may be positive.
+
+For any set with $\lambda(Q)<t$, a strict inequality in
+\eqref{compact} contradicts the definition of $t$. Keep a
+sufficiently large finite truncation, decrease $t$ slightly
+while retaining strict positivity, then replace the remaining
+linear weight by reciprocals of sufficiently large primes as
+in Section~\ref{s:min}. Equality in \eqref{compact} with
+$\lambda(Q)<t$ is also impossible. Add one unused prime of
+weight smaller than the difference, keeping $t$ fixed. Such
+primes exist by divergence of the prime reciprocal sum. The
+value increases strictly by \eqref{powers}. Thus
+$\lambda(Q)=t$.
+
+If $Q$ is finite then $W(Q)>0$ since it cannot vanish. If
+$Q$ is infinite, $W(Q)=0$ since a positive value would be
+preserved in a sufficiently long finite truncation of smaller
+weight. We next show why this second alternative cannot arise
+from admissible sets.
+
+\subsection{An infinite minimizing set has sparse tails}
+
+Assume $Q$ is infinite, write its weights as
+$w_1>w_2>\cdots$ and put $T_n=\sum_{j\ge n}w_j$. Then
+\begin{equation}\label{sparse}
+                       T_{n+1}=o(w_n)\qquad(n\to\infty).
+\end{equation}
+For any reciprocal prime weight $w<T_n$ not used in the
+prefix of length $n-1$, replace the tail by $w$, keeping the
+linear total $t$. By the preceding argument the new value
+must be negative. In \eqref{powers} the quadratic coefficient
+is bounded below, and the contribution from powers of order
+at least three on both sides is $O(T_n^3)$. Integrating
+along the segment of data, and using the bounded positive
+factor $\e^{t+B}/2$, gives
+\begin{equation}\label{replace}
+          w^2\le\sum_{j\ge n}w_j^2+O(T_n^3)
+                          \le w_n T_n+O(T_n^3).
+\end{equation}
+
+Whenever $w_{n-1}>T_n$, we can take $w$ to be the reciprocal
+of the first prime strictly above $1/T_n$. Then $w/T_n\to1$,
+and \eqref{replace} gives $w_n/T_n=1-o(1)$. Thus for all
+sufficiently large $n$ the inequality $w_{n-1}>T_n$ implies
+$w_n>T_{n+1}$.
+
+If this induction never starts past some point, we must have
+$w_n\le T_{n+1}$ eventually, so $T_{n+1}\ge T_n/2$. By
+\eqref{replace} every reciprocal prime in $[0.8T_n,0.9T_n]$
+then belongs to the prefix once $n$ is sufficiently large.
+Choose a subsequence of the $T_n$ by taking each time the
+first term at most half the last chosen term. Consecutive
+selected terms have ratio in $[1/4,1/2]$. The indicated
+intervals are disjoint. By the prime number theorem each
+contributes $\gg1/\log(1/T_n)$ to the weight of $Q$, and
+these lower bounds have divergent sum since $\log(1/T_n)$
+along the subsequence grows at most linearly. This is
+impossible. The induction starts and proves \eqref{sparse}.
+
+\subsection{The obstruction from a single diagonal entry}
+
+Suppose $\Lambda(y)=t$ and take the original sequence to be
+admissible. If $Q$ is infinite then $W\to0$ along the chosen
+subsequence. Each fixed prime of $Q$ eventually has
+$h_{e_i}=1$ by \eqref{necessary}. The degree-two tables are
+binary. Take a further subsequence along which these entries
+stabilize on every fixed pair in $Q$. As $\lambda(Q)=t$,
+the weight outside any long fixed prefix is uniformly small
+in the limit. Higher terms contribute at most $3W/w_i$
+to each fixed normalized moment by \eqref{necessary}. Passing
+to the limit as in \eqref{rline} yields
+\begin{equation}\label{diag}
+    \sum_{j\ne i} w_j A_{ij}+2w_i A_{ii}
+                  =\frac{L_Q}{1-w_i}-1,\qquad
+        L_Q=\tfrac12\prod_{p\in Q}(1-1/p)^{-1}.
+\end{equation}
+Here $L_Q=a/2+O(1/y)\in(1.7,1.9)$ for large $y$.
+
+Choose row indices tending to infinity along which $A_{ij}$
+is eventually equal to $a_j$ for each fixed $j$. Summability
+gives $\sum_j w_j a_j=L_Q-1$. Subtract this from \eqref{diag}:
+\begin{equation}\label{diag2}
+ \sum_{j\ne i}(A_{ij}-a_j)w_j+
+           (2A_{ii}-a_i)w_i=\frac{L_Q w_i}{1-w_i}.
+\end{equation}
+If there is an earlier differing index $j<i$ infinitely
+often, take the first such $j$. Then $j\to\infty$. The left
+side has absolute value at least $w_j-2T_{j+1}$, whereas
+the right side is $O(T_{j+1})$. This contradicts
+\eqref{sparse}. Thus eventually there is no such earlier
+index. Divide by $w_i$ and use \eqref{sparse} again.
+The integers $2A_{ii}-a_i$ tend to the noninteger $L_Q$,
+another contradiction.
+
+\subsection{The finite limit}
+
+We have proved that a pointwise limit of an admissible
+minimizing sequence at $t$ is finite, has weight $t$ and
+satisfies $W(Q)>0$. Along this subsequence every set eventually
+contains $Q$ and the remaining weight tends to zero. Each
+set has a sign representation of zero in the coordinates
+\eqref{Xs} by Section~\ref{s:mom}. Project to the mass and
+old moments of $Q$. The total norm of terms involving any
+new prime is $O_Q(\sum_{\rm new} w_i)$ by the geometric
+series. Hence zero is in the closed support of $X_Q$.
+Two distinct finite prime sets have different reciprocal
+sums, by clearing denominators and reducing modulo a prime
+in their symmetric difference. Thus this finite limit is
+unique and every admissible minimizing sequence eventually
+contains it, by the same subsequence argument.
+
+Conversely a finite set $Q$ attaining $t$ satisfies
+\eqref{stable} with $C=1$ by \eqref{price} and $x\le\delta$. It contains the first two primes and has
+at least twelve members. For any one new prime at least $y$
+the local condition holds. If $0\in\supp X_Q$,
+Theorem~\ref{extra} applies. Taking the new prime arbitrarily
+large gives $\Lambda(y)\le t$, proving Theorem~\ref{equality}.
+
+\section{A strict gap at the first odd prime}\label{s:small}
+
+At $y=3$, the moment at the smallest prime forces a substantial
+part of $W$ onto the integers $9p$. The discreteness of the
+choices of $p$ then gives a further obstruction.
+
+\begin{proposition}\label{small}
+One has
+\[
+      1.082113\le\Lambda_0(3)<1.082114,\qquad
+      1.091740\le\Lambda(3)<1.116 .
+\]
+In particular $\Lambda(3)-\Lambda_0(3)>0.009626$.
+\end{proposition}
+
+\begin{proof}
+Here $P_{10}$ consists of the odd primes through $31$.
+The inequalities $W(P_{10})<0<W(P_{11})$ give $z=37$.
+Write $U_E(t)$ for the list of reciprocals of consecutive odd
+primes, omitting those in $E$, cut off at total weight $t$
+with the last entry truncated. Put $t_-=1.082113$ and
+$t_+=1.091740$. The first comparisons are
+\begin{equation}\label{smalltable}
+ \begin{split}
+    W(U_\varnothing(t_-))&<0,\qquad
+    W(U_{\{3\}}(t_+))<0,\qquad
+    W(U_\varnothing(t_+))<0.016.
+ \end{split}
+\end{equation}
+For all numerical comparisons in this proof, start at
+$(\lambda,S,L)=(0,0,1/2)$ and for each weight $w$ add $w$ to
+$\lambda$, add $w/(1-w)$ to $S$ and divide $L$ by $1-w$.
+
+By \eqref{powers} and \eqref{der}, the first comparison proves
+the lower bound for $\Lambda_0(3)$. The set $P_{10}\cup\{61,42829\}$
+has reciprocal sum below $1.082114$ and $W>2\cdot10^{-9}$,
+giving the upper bound. The upper bound for $\Lambda(3)$
+follows from the example of \cite{Lu3} with prime set
+$P_{11}\cup\{43\}$.
+
+Suppose an admissible set $P$ has weight $t\le t_+$. Thus
+$t>t_-$, $3\in P$ and $W<0.016$, by \eqref{smalltable}.
+The coefficient of the pure cubic at $3$ in \eqref{necessary}
+is zero, since $1/27>W$ and the coefficient cannot be $1/2$
+in the presence of other primes. Define
+\[
+ C=L/2-4/9-t/3,\qquad D=W-C/2,\qquad J=4D-W.
+\]
+The maximum contribution to the moment at $3$ from degrees
+one and two is $1/3+(t+1/3)/3$. Therefore the higher degrees
+contribute at least $C$. Writing $u_3$ for the exponent at
+the prime $3$ and $d=|u|$, we get
+\begin{equation}\label{forced}
+ D\ge\sum_i w_i(1-h_{e_i})
+             +\sum_{d\ge3}\ \sum_{|u|=d}(d-2-u_3/2)w^u h_u\ge0.
+\end{equation}
+Only the excluded cubic could give a negative summand.
+
+We use two more monotonicity comparisons:
+\[
+ D=\tfrac76t+\tfrac29+L(S-9/4),\qquad
+ J=\tfrac{11}3t+\tfrac89+3L(S-7/3).
+\]
+Both increase under majorization at fixed $t\ge t_-$ by
+\eqref{powers}, since even $t+A-7/3>-2$. Along $U_E(t)$
+on $[t_-,t_+]$ the first increases if $S(U_E(t_-))>5/4$,
+the second if $S(U_E(t_-))>4/3$, by differentiation as in
+\eqref{der}. All lists below contain $P_9$ at $t_-$ and
+$S(P_9)>5/4$.
+
+If any of $P_{10}$ is missing, the available reciprocals in
+decreasing order are bounded termwise by those with $31$
+omitted. But
+\[
+ D(U_{\{31\}}(t_+))<-0.00018,\qquad
+ D(U_{\{37,41,43\}}(t_+))<-0.000038.
+\]
+The first bound forces $P_{10}\subset P$, which rules out
+$37$ by total weight. The second forces one of $41,43$,
+and both together would exceed $t_+$. Denote the one present
+by $q$, put $P'=P_{10}\cup\{q\}$, and abbreviate
+$U_{\{37,41,43\}\setminus\{q\}}(t)$ to $U'(t)$.
+For both choices, $S(U'(t_-))>4/3$ and
+$D\le D(U'(t_+))<1/486$.
+
+The pure fourth power of $3$ is excluded by $2/81>W$, the
+pure fifth by \eqref{forced} since it would cost $1/486$.
+Apart from these exclusions and the integers $9p$ with
+$p\ne3$, every term of degree $d\ge3$ satisfies
+$d-2\le4(d-2-u_3/2)$, as is seen separately for $d=3,4,5$
+and from $2d\le3(d-2)$ thereafter.
+Let $B$ consist of the primes $p\ne3$ for which the term at
+$9p$ is selected. Its coefficient is integral since $P$
+has more than two members. By \eqref{necessary} and
+\eqref{forced},
+\[
+          -9J=9W-36D\le\sum_{p\in B}1/p\le9W .
+\]
+In particular
+\[
+ .1368<-9J(U'(t_+))-(t_+-\lambda(P'))
+ \le\sum_{p\in B\cap P'}1/p
+ \le9W(U'(t_+))<.1414 .
+\]
+The outside comparisons follow by the recurrence above for
+$q=41,43$. But in both cases the largest subset sum of
+$P'\setminus\{3\}$ in reciprocal weights below $.1414$ is
+$1/17+1/23+1/29=1551/11339<.1368$. To check this last
+finite step, start at $\{0\}$ and at each of the ten primes
+replace the list by its union with its translate by $1/p$,
+discarding entries at least $.1414$. The contradiction proves
+the proposition.
+\end{proof}
+
+\section{Further questions and finite checks}
+
+The main quantitative gap is between the necessary bound
+of exponential order in $z$ and the sufficient bound of
+exponential order in $(z/\log z)^{1/4}$. The proof of
+Proposition~\ref{graph} uses order $H^3$ vertices per block
+for the simultaneous Fourier estimate, and order $H$ layers.
+Both costs count against the number of primes in $(z/2,z]$.
+An improvement in the distribution of the reciprocal phases
+or a method of using fewer layers could change this scale.
+
+A separate question is whether membership of zero in the
+support of $X_Q$ already implies positivity of the density
+there without a new prime. The proof of \eqref{embed} uses
+the freedom to take three alternating signs above \emph{each}
+old position. A representation with no such prescribed pattern
+would require a different source of fractional freedom.
+
+The program \texttt{check-primes.cjs} checks the stopping rule
+and determinant identities in finite examples.
+The sign matrix and triangle calculations are tested in
+\texttt{check-blocks.cjs}. The program \texttt{check-series.cjs}
+tests the moment and layer formulas. The existence statements
+at growing scales
+and the density arguments are proved in the text.
+
+\paragraph{Acknowledgment and disclosure.}
+The investigation of the harmonic problem began during a
+study of \cite{ATC}, as described in \cite{Lu1}. The results
+here do not rely on assertions of that preprint. The dependence
+on the earlier work \cite{Lu4} is specified in
+Section~\ref{s:mom}. OpenAI's Codex assisted in developing
+and checking the arguments, preparing the programs and
+writing the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+
+\bibitem{An}
+P. Anand, \emph{Erd\H{o}s Periodic Dirichlet Series},
+Zenodo record, 19 December 2026. \doi{10.5281/zenodo.25402539}.
+Restricted access, public metadata only.
+
+\bibitem{Bh}
+A. Bharadwaj, \emph{On primitivity and vanishing of Dirichlet series},
+Michigan Math. J. \textbf{75} (2025), 725--759.
+\doi{10.1307/mmj/20226269}. See also \arxiv{2204.03674}.
+
+\bibitem{CM}
+T. Chatterjee and M. R. Murty, \emph{On a conjecture of Erd\H{o}s
+and certain Dirichlet series}, Pacific J. Math. \textbf{275} (2015),
+103--113. \doi{10.2140/pjm.2015.275.103}.
+
+\bibitem{L}
+A. E. Livingston, \emph{The series $\sum_{n=1}^{\infty}f(n)/n$
+for periodic $f$}, Canad. Math. Bull. \textbf{8} (1965), 413--432.
+\doi{10.4153/CMB-1965-029-2}.
+
+\bibitem{Lu1}
+Z. Lu, \emph{A counterexample to Erd\H{o}s's conjecture on periodic
+harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/443efa0b77c203b070a8d3b5ecd1327df0b4c7b0/number-theory/erdos-periodic-series}{Archived version with arithmetic checks}.
+
+\bibitem{Lu2}
+Z. Lu, \emph{The least exceptional period and two counting laws
+for Erd\H{o}s's periodic harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/4e5ade1590b82b4f1fe64f8819ae78becb8e9b76/number-theory/exceptional-periods}{Archived version with arithmetic checks}.
+
+\bibitem{Lu3}
+Z. Lu, \emph{The least gcd-symmetric period in Erd\H{o}s's problem
+and the freedom of its signs}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/8c399cca9f8af7e745d08dc7fb7ed31c3a8bfead/number-theory/least-symmetric-periods}{Archived version with the two sign tables}.
+
+\bibitem{Lu4}
+Z. Lu, \emph{Prime sets, sign counts and a sharp extension theorem
+for Erd\H{o}s's periodic harmonic problem}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/06c163971e82e833545401de3d517faa6eda2005/number-theory/symmetric-prime-sets}{Archived version with lattice and transition checks}.
+
+\bibitem{MV}
+H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number
+Theory I. Classical Theory}, Cambridge Studies in Advanced
+Mathematics 97, Cambridge University Press, 2007.
+
+\bibitem{O}
+T. Okada, \emph{On a certain infinite series for a periodic
+arithmetical function}, Acta Arith. \textbf{40} (1982), 143--153.
+\doi{10.4064/aa-40-2-143-153}.
+
+\bibitem{ATC}
+OpenAI, \emph{Periods, special values, and the choice of arithmetic
+tensor curve}, The arithmetic tensor curve, Paper XXIX,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.pdf}{30 December 2026 edition}.
+
+\bibitem{P}
+S. Pathak, \emph{Distribution and non-vanishing of special values of
+$L$-series attached to Erd\H{o}s functions}, Int. J. Number Theory
+\textbf{15} (2019), 1449--1462. \doi{10.1142/S1793042119500829}.
+See also \arxiv{1909.03972}.
+\end{thebibliography}
+\end{document}

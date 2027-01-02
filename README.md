@@ -39,6 +39,14 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [Rough periods in Erdős's harmonic problem with gcd symmetry](number-theory/rough-symmetric-periods/)
+
+If every prime factor of a gcd-symmetric exceptional period is at least $y$, how small can the largest prime factor be? The minimum is asymptotic to $y^a$, where $a=3.631928\ldots$ satisfies $2\log a+a(\log a-2)=0$. For sufficiently large $y$, one initial segment of the primes starting at the first prime at least $y$ simultaneously minimizes the number, maximum and product of the distinct prime factors.
+
+Using the [fixed-prime criterion and density theorem](number-theory/symmetric-prime-sets/), the paper bounds the error in relaxing the reciprocal-sum problem to a first-moment inequality. It gives an equality criterion and proves a strict gap exceeding $0.009626$ at $y=3$.
+
+2027-01-02 · 24 pages · [PDF](number-theory/rough-symmetric-periods/rough-symmetric-periods.pdf) · [LaTeX](number-theory/rough-symmetric-periods/rough-symmetric-periods.tex) · [Full archive with three checks](number-theory/rough-symmetric-periods/rough-symmetric-periods-v1.zip)
+
 ### [Prime sets, sign counts and a sharp extension theorem for Erdős's periodic harmonic problem](number-theory/symmetric-prime-sets/)
 
 Which sets of odd primes can occur in a period admitting a gcd-symmetric sign function with vanishing harmonic sum? The paper gives a local condition and a density criterion. For a fixed admissible set $P$, let $n$ have precisely these prime factors, all with sufficiently large exponents, and put $g=\gcd_{p\in P}(p-1)$. For a new odd prime $q$, the period $(nq)^2$ works exactly when $q<n$ and $nq\equiv1\pmod{2g}$.
