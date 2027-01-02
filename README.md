@@ -114,6 +114,14 @@ The main classification is conditional on Hypothesis D. The short-exponent and d
 
 ## Extremal combinatorics
 
+### [Multicolor Ramsey numbers of blowups and the density of graph copies](extremal-combinatorics/multicolor-ramsey-blowups/)
+
+For the complete tripartite graph with three parts of size $k$, the preprint proves $q^{c(k+q)} \le r(K_{k,k,k};q) \le q^{C(k+q)}$ for all $q\ge 2$ and $k\ge 1$, with absolute constants $C>c>0$. The upper bound resolves [Conjecture 1.6 of Girão, Hunter and Wigderson](https://doi.org/10.19086/aic.2025.10). The lower bound combines known triangle bounds with a random coloring.
+
+For a fixed graph $H$ with $h$ vertices and at least one edge, the paper also determines the optimal order of the blowup size guaranteed by at least $\gamma N^h$ labeled injective copies in an $N$-vertex graph. For sufficiently large $N$ and feasible densities with $L=\log(1/\gamma)>0$ and $L^2\le\eta_h\log N$, this order is $\log(1+NL)/L$.
+
+2027-01-02 · 18 pages · [PDF](extremal-combinatorics/multicolor-ramsey-blowups/multicolor-ramsey-blowups.pdf) · [LaTeX](extremal-combinatorics/multicolor-ramsey-blowups/multicolor-ramsey-blowups.tex) · [Full archive with three checks](extremal-combinatorics/multicolor-ramsey-blowups/multicolor-ramsey-blowups-v1.zip)
+
 ### [An exponential gap between random and deterministic online Ramsey numbers](extremal-combinatorics/online-ramsey/online.pdf)
 
 For all sufficiently large $k$, forcing a monochromatic clique of order $k$ takes more than $2^{(2/3+\eta)k}$ queries for some absolute $\eta>0$. Against independent replies, even with an optimized bias, the median budget is $2^{2k/3+O(\log k)}$. Painter creates this exponential gap by adjusting the color probabilities when large common neighborhoods appear.

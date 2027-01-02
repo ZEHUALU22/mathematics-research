@@ -1,0 +1,1511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=155mm,textheight=239mm,centering,headheight=15pt,headsep=7mm]{geometry}
+\ifdefined\XeTeXversion
+ \usepackage[no-math]{fontspec}
+ \setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+ \setmonofont{lmmono10-regular.otf}
+ \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183D54}
+\definecolor{deep}{HTML}{00685F}
+\hypersetup{linkcolor=navy,citecolor=deep,urlcolor=deep,pdfauthor={ZeHua LU},
+pdftitle={Multicolor Ramsey numbers of blowups and the density of graph copies}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\law}{\mathcal L}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[2]{\|#1\|_{#2}}
+\newcommand{\bl}[2]{K_{#1}[#2]}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\sG}{\mathcal G}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sD}{\mathcal D}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\Ent}{Ent}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{navy}ZeHua LU\hfil\itshape Multicolor Ramsey numbers of blowups\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Multicolor Ramsey numbers of blowups\\[4pt]
+and the density of graph copies\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+We prove that the $q$-color Ramsey number of $K_{k,k,k}$ is
+at most $q^{C(k+q)}$ for an absolute constant $C$. This resolves
+Conjecture~1.6 of Gir\~ao, Hunter and Wigderson. Together with
+known lower bounds for the triangle and a random coloring,
+it determines the order of the logarithm uniformly in $k$ and
+$q$. For the complete $h$-partite graph with $k$ vertices per
+part we obtain $q^{O(h^5\log(2h)(k+h^2q\log q))}$. We also determine
+the optimal order of the density dependence in Nikiforov's
+blowup theorem for every fixed graph with an edge. The main
+estimate is a lower bound for the density of a blowup under
+arbitrary product measures. A maximizing product of functions
+produces a joint law. We use even moments of its pair marginals
+to control losses from negative correlations when adding one
+vertex. For three parts we locate a dense monochromatic
+triangle by hiding one vertex and deleting one query from its
+transcript.
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+For a simple graph $H$, write $H[k]$ for the graph obtained
+by replacing each vertex by $k$ independent vertices and every
+edge by a complete bipartite graph. Write $r(F;q)$ for the
+least $N$ such that every $q$-coloring of the edges of $K_N$
+contains a monochromatic copy of $F$. Throughout, copies are
+subgraphs, with no restrictions on the nonedges of the pattern.
+In particular, the edges within each part of a copy of $H[k]$
+are immaterial. We use natural logarithms and $[m]=\{1,\dots,m\}$.
+
+\subsection{The number of colors and the size of the parts}
+
+For any fixed nonbipartite graph the multicolor Ramsey number
+grows at least exponentially in $q$. For complete bipartite
+graphs with $k\ge2$ vertices per part it is polynomial in $q$ with
+exponent of order $k$. Gir\~ao, Hunter and Wigderson
+\cite[Theorem~1.3]{GHW} proved that for a fixed triangle-free
+graph $H$, the upper bound $q^{O_H(k)}$ holds for $H[k]$ once
+$k$ is large enough in terms of $q$ and $H$. They asked if this
+persists for a triangle. The following theorem gives an
+affirmative answer with a sharp order of transition.
+
+\begin{theorem}\label{t:three}
+There are absolute constants $C>c>0$ such that, for all integers
+$q\ge2$ and $k\ge1$,
+\begin{equation}\label{eq:three}
+ q^{c(k+q)}\ \le\ r(K_{k,k,k};q)\ \le\ q^{C(k+q)} .
+\end{equation}
+\end{theorem}
+
+In particular $r(K_{k,k,k};q)\le q^{2Ck}$ for $k\ge q$,
+as required in \cite[Conjecture~1.6]{GHW}. For $k=o(q)$ no
+upper bound of the form $q^{C'k}$ with fixed $C'$ can hold.
+The lower bound in \eqref{eq:three} follows from earlier work.
+Indeed $K_{k,k,k}$ contains a triangle, and the multicolor
+triangle bound of OpenAI \cite[Chapter~9, Theorem~1.1]{Ten} gives
+$r(K_3;q)\ge q^{(1/3-o(1))q}$. See also
+Steiner \cite[Theorem~1.7, $p=1$]{Steiner} and the more general
+clique result of Yang and Mao \cite{YM}. In a uniform independent
+edge coloring on $\lfloor q^{k/2}\rfloor$ vertices the expected
+number of labeled monochromatic copies of $K_{k,k,k}$ is at
+most $q^{1-3k^2/2}<1$. Taking the larger bound and adjusting
+the constant for small $q$ proves the claim.
+
+\begin{theorem}\label{t:many}
+For integers $h,q\ge2$ and $k\ge1$, with an absolute $C$,
+\begin{equation}\label{eq:many}
+    r(\bl hk;q) \le q^{C h^5\log(2h)(k+h^2q\log q)} .
+\end{equation}
+In particular every $k$-vertex graph of chromatic number at most
+$h$ satisfies the same upper bound.
+\end{theorem}
+
+Indeed any such graph embeds into $\bl hk$ by a vertex coloring.
+For $h\ge3$, the lower bound in Theorem~\ref{t:three} applies
+to $\bl hk$ as well. Both upper bounds have the following
+strengthening. Put $A=C(k+q)\log q$ in Theorem~\ref{t:three}
+(where $h=3$) and $A=C h^5\log(2h)(k+h^2q\log q)\log q$ in Theorem~\ref{t:many}.
+Enlarging $C$ if necessary, for every $N\ge\e^A$ we can choose
+\emph{one} color and a probability law on labeled injective
+copies in that color such that, for any set $I$ of positions
+and any prescribed images $z_i$,
+\begin{equation}\label{eq:spread}
+ \PP\{ \phi(i)=z_i\text{ for all }i\in I\}
+     \le (\e^{A/2}/N)^{|I|}.
+\end{equation}
+Thus in particular there are at least $(N\e^{-A/2})^{hk}$
+labeled copies in this color. We will prove the estimate
+simultaneously for all sets $I$.
+
+\subsection{Blowups of a graph with many copies}
+
+Nikiforov \cite{Nik1,Nik2} showed that an $N$-vertex graph
+with at least $\gamma N^h$ copies of a fixed $h$-vertex
+graph $H$ contains a blowup $H[b]$ with $b\ge c_H(\gamma)\log N$
+for large $N$. How large can the coefficient be? The random
+graph gives $O_H(1/\log(1/\gamma))$ for graphs with an edge.
+See Shapira and Yuster \cite[Problem~2]{SY} for triangles
+and Fox, Wigderson and Zhou \cite[Sections~1 and~7]{FWZ}
+for the question in general. For triangle-free $H$ the order
+of the coefficient was determined, with a stronger uniformity
+in $N$, by Gir\~ao, Hunter and Wigderson \cite{GHW}.
+For general $H$, Fox, Wigderson and Zhou \cite[Theorem~1.2]{FWZ}
+obtained a lower bound of order at least
+$\sqrt{\gamma}/\log^2(1/\gamma)$ by an iterative approach.
+
+For comparison, the hypergraph blowup theorem of Mubayi
+\cite[Section~2.2 and Corollary~2]{Mub} gives the correct
+order in $N$ for fixed copy density in every uniformity.
+Voskresenskii \cite[Theorem~1]{Vos} also takes account of
+the ambient edge density. For graphs we obtain the following
+scale in terms of the copy density alone.
+
+\begin{theorem}\label{t:nik}
+For each $h\ge2$ there exist constants $c_h,C_h,\eta_h>0$
+such that the following holds for all sufficiently large $N$.
+Let $H$ be an $h$-vertex graph and suppose $0<\gamma<1$,
+$L_0=\log(1/\gamma)$ and $L_0^2\le\eta_h\log N$. Put
+\begin{equation}\label{eq:scale}
+             s(N,L_0)=\frac{\log(1+NL_0)}{L_0}.
+\end{equation}
+Every $N$-vertex graph $G$ with at least $\gamma N^h$ labeled
+injective copies of $H$ contains $H[b]$ with
+$b\ge\lfloor c_h s(N,L_0)\rfloor$.
+If $H$ has an edge and $\gamma N^h\le (N)_h=N(N-1)\cdots(N-h+1)$,
+there also exists such a $G$ with no $H[b]$ for
+$b>C_h s(N,L_0)$.
+\end{theorem}
+
+For every fixed $\gamma$ the scale is asymptotic to
+$\log N/\log(1/\gamma)$. Thus the optimal coefficient has
+order $\Theta_H(1/\log(1/\gamma))$ for every graph $H$
+having an edge. The form \eqref{eq:scale} also covers
+densities tending to one. It is of order $N$ when
+$1-\gamma=O(1/N)$. The parameter in this theorem is the
+density of copies of $H$. In the related Erd\H{o}s--Stone
+problem the parameter is excess edge density above a
+Tur\'an threshold, as in Shapira and Yuster \cite{SYstone}.
+
+The quantitative estimate behind Theorem~\ref{t:nik} concerns
+a product space. Give each $i\in V(H)=[m]$ a finite set and
+a probability measure $\lambda_i$ on it. For $ij\in E(H)$,
+$i<j$, let $W_{ij}$ be any function on the corresponding pair
+of sets with values in $[0,1]$. Take $X_{ia}$ independently,
+with each $X_{ia}$ of law $\lambda_i$, and put
+\begin{equation}\label{eq:Tb}
+ T_b=\E\prod_{ij\in E(H)}\ \prod_{a,c\in[b]}
+             W_{ij}(X_{ia},X_{jc}),\qquad
+ \rho=T_1>0,\qquad L=\log(1/\rho).
+\end{equation}
+For a graph with uniform vertex measures on copies of its
+vertex set and all $W_{ij}$ equal to its adjacency matrix,
+$T_b$ is the homomorphism density of $H[b]$.
+All positions are sampled with replacement.
+
+\begin{theorem}\label{t:count}
+For every $m\ge2$ and integer $b\ge1$, in the setting of
+\eqref{eq:Tb}, there is an absolute constant $K$ such that
+\begin{equation}\label{eq:count}
+          -\log T_b\le K m^3\log(2m)\, b L(mb+L).
+\end{equation}
+\end{theorem}
+
+Thus $T_b\ge \rho^{2Km^4\log(2m) b^2}$ whenever $b\ge L$.
+For triangles this gives the bound in Shapira and Yuster
+\cite[Conjecture~1]{SY} in this range. Their conjecture asks
+for an absolute constant working for \emph{every} $b$.
+In the range $1\ll b\ll L$, \eqref{eq:count} still has a loss.
+Here and below we use the version of \cite{SY} linked in the
+bibliography. Their convention allowing adjacent vertices
+to coincide is obtained by setting the diagonal entries
+of the tables to one. For each fixed $b$ the difference in
+densities from using a zero diagonal is $O_b(1/N)$ for
+triangles. Likewise Theorem~\ref{t:nik} makes no claim
+of the same order for arbitrary $N$ relative to $\gamma$.
+
+\subsection{The two steps}
+
+We first find a color $c$ and probability measures
+$\lambda_1,\dots,\lambda_h$ on the vertices for which a sample
+of one vertex from each measure, taken \emph{independently},
+has probability $q^{-O_h(1)}$ of giving a $c$-colored clique.
+At the same time each measure must have small atoms. For three
+parts we use a hidden vertex. Two queries to it have the same
+color. Forgetting the name of the earlier query gives the
+independence we need, provided we can control both the size
+of the surviving set and the conditional law of the forgotten
+name. The latter estimate must account for all intervening
+queries. Section~\ref{s:delete} gives this argument.
+
+The second step builds a blowup from a single transversal
+of positive density. At each stage we keep an entire transversal
+available for future choices. Its law is chosen by a multilinear
+maximization. By using all pair marginals of the same optimizer
+we get compatible tests for extending the partial copy. A
+reflection inequality in real tensor powers controls the lower
+tail of a common neighborhood by positive moments of repeated
+copies of the individual tests. We prove the moment estimates
+in Sections~\ref{s:opt} and~\ref{s:reflect} and use them to
+add one vertex at a time in Section~\ref{s:extend}.
+This proves Theorems~\ref{t:three}, \ref{t:nik} and~\ref{t:count}
+without the general color argument.
+
+For fixed $h$ and $k$ sufficiently large in terms of $h,q$,
+one could use \cite[Lemma~4.1]{GHW} as the first step. Its
+sets have relative size bounded below in terms of $h,q$ and
+give transversal density at least $(2q)^{-\binom h2}$.
+To prove \eqref{eq:many} with the displayed dependence on $q$,
+we use a second reflection, now on the space of an entire
+previously chosen clique. We keep a common distribution for
+the current vertex across all colors and change the old
+measures for just one color at a time. This is done in
+Sections~\ref{s:pair} and~\ref{s:colors}.
+
+\section{A hidden vertex and a deleted query}\label{s:delete}
+
+Let $V$ have size $N$ and let $\chi$ be a $q$-coloring of
+its unordered pairs. Use the auxiliary value $\chi(x,x)=0$,
+distinct from the colors $1,\ldots,q$.
+
+\begin{lemma}\label{l:triseed}
+Put $m=q+1$, $a=16m^2$ and $\beta=1/(2m^2)$.
+If $N>a^m$, there are two probability measures $\nu,\lambda$
+on $V$ and a color $c\ne0$ with
+\[
+ \max\{\|\nu\|_\infty,\|\lambda\|_\infty\}
+       \le\frac{4m a^m}{\beta N}
+\]
+such that three independent vertices of respective laws
+$\nu,\lambda,\lambda$ form a triangle of color $c$ with
+probability at least $\beta/(2a^2)$.
+\end{lemma}
+
+\begin{proof}
+Choose a uniform hidden vertex $X\in V$. Set $S_0=V$. Given
+the transcript through time $j-1$, sample $Y_j$ uniformly
+from $S_{j-1}$ independently of $X$ conditional on that
+transcript, read $C_j=\chi(X,Y_j)$, and set
+\[
+       S_j=\{z:\chi(z,Y_l)=C_l\text{ for all }l\le j\}.
+\]
+Make $m$ queries, continuing by the same rule even after
+an answer zero. Given the transcript, $X$ is uniform on $S_j$,
+by induction. This uses that the sampling rule for a new
+query depends only on what has been recorded.
+
+\paragraph{A simultaneous bound for deletions.}
+For $i\le j$ let $S_j^{-i}$ denote the set obtained by omitting
+the $i$-th constraint and keeping the other recorded queries
+and answers unchanged. For each fixed $i$,
+\[
+                     R_j^i=\frac{|S_j^{-i}|}{|S_j|},
+                  \qquad i\le j\le m,
+\]
+is a nonnegative supermartingale for the transcript filtration,
+with $\E R_i^i\le m$. Indeed, conditional on the record through
+time $i-1$ and on $Y_i$, the expectation at time $i$ equals
+the number of possible answers. For a later query $y$, put
+$S=S_{j-1}$, $S'=S_{j-1}^{-i}$ and $D_b=\{z:\chi(z,y)=b\}$.
+The conditional expectation of the next ratio is
+\[
+ \sum_{b:S\cap D_b\ne\varnothing}\frac{|S\cap D_b|}{|S|}
+               \frac{|S'\cap D_b|}{|S\cap D_b|}
+          \le\frac{|S'|}{|S|}.
+\]
+Let $\sG_t$ be the event that $R_j^i\le a$ for all
+$1\le i\le j\le t$. Stopping each ratio at its first crossing
+of $a$ and taking a union bound gives
+$\PP(\sG_m)\ge1-m^2/a$. On $\sG_t$ we have $|S_j|\ge N/a^j$
+for every $j\le t$ since $S_j^{-j}=S_{j-1}$.
+Thus on $\sG_m$ no answer is zero, as such an answer would
+leave only one candidate. Two answers have the same color.
+We can fix $1\le i\le t\le m-1$ such that
+\begin{equation}\label{eq:repeat}
+ \PP(\sG_t,\ C_{t+1}=C_i\ne0)\ge\beta .
+\end{equation}
+
+\paragraph{The law of the missing name.}
+Let $U$ be the transcript through time $t$ with only the name
+$Y_i$ erased. Retain $C_i$. Erasing also $C_i$ gives a record
+$W$. Denote by $P_*(W)$ the probability of $W$ under the
+same procedure run for $t-1$ steps. For a full transcript
+$z=(U,y)$ of positive probability satisfying $\sG_t$,
+\begin{equation}\label{eq:path}
+ \PP(z)=\frac{|S_t|}{N}
+     \prod_{j=1}^t\frac{\one_{\{Y_j\in S_{j-1}\}}}{|S_{j-1}|}
+       \ \le\ \frac{a^{t-1}}{N}P_*(W).
+\end{equation}
+To see the inequality, the surviving set in the shortened
+record contains the original surviving set at each corresponding
+time. Earlier factors agree. The $i$-th query costs at most
+$a^{i-1}/N$. Each of the $t-i$ later factors costs at most
+$a$ times its counterpart by $\sG_t$, and the terminal factor
+can only increase upon deletion. This uses all the intermediate
+ratios, even though the surviving set in the conclusion of the
+lemma will only involve time $t$.
+
+Discard records $U$ with
+$\PP(U,\sG_t)<\beta P_*(W)/(4m)$. Their total mass on
+$\sG_t$ is at most $\beta/4$, since each $W$ admits at most
+$m$ choices of $C_i$. Among the other records of positive
+mass choose one with
+\[
+             \PP(C_{t+1}=C_i\ne0\mid U,\sG_t)
+                    \ge \beta/2,
+\]
+which is possible by \eqref{eq:repeat}. Now $c=C_i\ne0$ is
+fixed. Set
+\[
+        \nu=\law(Y_i\mid U,\sG_t),\qquad
+        \lambda=\Unif(S_t^{-i}).
+\]
+The latter set is determined by $U$. By \eqref{eq:path}
+the largest atom of $\nu$ is at most $4ma^{t-1}/(\beta N)$.
+For $\lambda$ it is at most $a^t/N$.
+
+\paragraph{Three independent choices.}
+For each $y$ of positive $\nu$-mass, conditional on
+$U,\sG_t,Y_i=y$, the vertices $X,Y_{t+1}$ are independent
+and uniform on
+\[
+          S_t=S_t^{-i}\cap\{x:\chi(x,y)=c\}.
+\]
+We have not conditioned on the next answer. Each of two
+independent draws from $\lambda$ lies in this set with
+probability at least $1/a$. If both lie there, their joint law
+is exactly the one just described. The edges to $y$ already
+have color $c$. Averaging over $y\sim\nu$ gives probability at
+least $a^{-2}\PP(C_{t+1}=c\mid U,\sG_t)\ge\beta/(2a^2)$.
+\end{proof}
+
+The comparison of full paths in \eqref{eq:path} prevents a
+single name from being forced by the other queries. If several
+names are erased together, a similar comparison only bounds
+their joint atoms. The required independence of those names
+does not follow from that comparison.
+
+\section{Maximizing a product test}\label{s:opt}
+
+All probability spaces below are finite. In formulas involving
+densities we work on the positive support of the reference
+measure. Let $Q=\bigotimes_{i=1}^m\lambda_i$ and let
+$0\le F\le1$ have positive integral. For an even integer $d\ge2$
+set $p=d/(d-1)$ and
+\begin{equation}\label{eq:B}
+ B=B_d(F;Q)=\max_{\substack{f_i\ge0\\\|f_i\|_{p,\lambda_i}=1}}
+             \int F\prod_i f_i\,\dd Q,\qquad \ell=-\log B.
+\end{equation}
+The maximum is attained and $\E_Q F\le B\le1$. For a maximizing
+tuple define
+\[
+          \dd P=B^{-1}F\prod_i f_i\,\dd Q,\qquad
+          \dd\mu_i=f_i^p\,\dd\lambda_i .
+\]
+
+\begin{lemma}\label{l:opt}
+The measures $\mu_i$ are the marginals of $P$. We have
+\begin{align}
+ f_i^{p-1}
+  &=B^{-1}\int F\prod_{j\ne i} f_j\,\dd Q_{-i}\le B^{-1},
+       & \frac{\dd\mu_i}{\dd\lambda_i}&\le \e^{d\ell},
+                      \label{eq:marg}\\
+ \E_P\prod_i g_i&\le\prod_i \|g_i\|_{p,\mu_i}
+                  \qquad (g_i\ge0). && \label{eq:HC}
+\end{align}
+Write $w_i=f_i^{1-p}$ on $\supp\mu_i$. For $I\subseteq[m]$
+let $H_I$ denote the density of $P_I$ relative to
+$\mu_I^\otimes=\bigotimes_{i\in I}\mu_i$. Then
+\begin{equation}\label{eq:H}
+ \int w_i^d\,\dd\mu_i\le1,\qquad
+ H_I\le \e^\ell\prod_{i\in I}w_i,\qquad
+ \int H_I^2\,\dd\mu_I^\otimes\le\e^\ell\quad (|I|\le d).
+\end{equation}
+Only the last bound requires the indicated restriction on $|I|$.
+\end{lemma}
+
+\begin{proof}
+With all other functions fixed, equality in H\"older's inequality
+gives \eqref{eq:marg}, including at zeros of the coefficient
+function. Its upper bound follows from $F\le1$ and
+$\|f_j\|_{1,\lambda_j}\le1$. Multiplication by $f_i\,\dd\lambda_i$
+gives the marginal identity. Inserting $f_i g_i$ into the
+homogeneous version of \eqref{eq:B} proves \eqref{eq:HC}.
+Since $d(p-1)=p$, the first integral in \eqref{eq:H} is
+$\lambda_i(\supp\mu_i)$. Integrating out the complementary
+coordinates gives the pointwise bound on $H_I$. Finally,
+\[
+  \int H_I^2\,\dd\mu_I^\otimes=\E_{P_I} H_I
+       \le \e^\ell \E_{P_I}\prod_{i\in I}w_i
+       \le\e^\ell
+\]
+by H\"older's inequality under $P_I$ and the marginal identity.
+\end{proof}
+
+Choose one of the $m$ coordinates as a center $X$ and label the
+others $Y_1,\ldots,Y_r$, where $r=m-1$. Denote their respective
+marginals by $\mu,\nu_1,\ldots,\nu_r$ and use $w_X,w_j$ for the
+corresponding functions above. Put
+\[
+        U_j(x,y)=\frac{P(Y_j=y\mid X=x)}{\nu_j(y)} .
+\]
+This is the density of a pair relative to the product of its
+marginals. Its integral in either coordinate, holding the other
+fixed, is one. By \eqref{eq:HC} and duality,
+\begin{equation}\label{eq:op}
+     \left\|\int g(x)U_j(x,\cdot)\,\dd\mu(x)\right\|_{d,\nu_j}
+                     \le\|g\|_{p,\mu}
+\end{equation}
+for $g\ge0$, and likewise with the two coordinates interchanged.
+We repeatedly use the interpolation inequality
+\begin{equation}\label{eq:inter}
+          \|g\|_p^d\le \|g\|_1^{d-2}\|g\|_2^2.
+\end{equation}
+
+A list $J=(j_1,\ldots,j_s)$ may contain repetitions. For each
+position we take a separate independent input $y_a$ of law
+$\nu_{j_a}$, even for equal indices. Write
+\begin{equation}\label{eq:star}
+ D_J(y_1,\ldots,y_s)=\int\prod_{a=1}^s U_{j_a}(x,y_a)\,\dd\mu(x),
+                \qquad D_{\varnothing}=1.
+\end{equation}
+Expectations with these independent inputs are denoted by
+$\E_{\ind}$.
+
+\begin{lemma}\label{l:positive}
+If $d\ge4m$ and $s\le2r$, then
+\[
+        \E_{\ind}D_J=1,\qquad
+        \E_{\ind}D_J^d\le\exp\{s(s-1)\ell\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The first equality is immediate. Write $R$ for $J$ without
+its last entry, and $V(x)=\prod_{a<s}U_{j_a}(x,y_a)$.
+Applying \eqref{eq:op} to $V$ and using \eqref{eq:inter} gives
+\[
+         \E_{y_s}D_J^d
+              \le D_R^{d-2}\int V^2\,\dd\mu .
+\]
+By \eqref{eq:H} for the pair densities and $2(s-1)\le d$,
+\[
+          \int V^2\,\dd\mu
+          \le \e^{2(s-1)\ell}\prod_{a<s}w_{j_a}(y_a)^2 .
+\]
+H\"older's inequality with exponents $d/(d-2)$ and $d/2$
+and independence of the inputs yield
+\[
+ \E_{\ind}D_J^d\le
+       \e^{2(s-1)\ell}(\E_{\ind}D_R^d)^{1-2/d}.
+\]
+The result follows by induction starting with the empty list.
+\end{proof}
+
+\section{Reflecting a moment bound}\label{s:reflect}
+
+The positive moments of $D_J$ do not by themselves control
+the probability that it is small. We also use the moments
+for lists with repetitions. We will keep the sizes
+of the individual lists in the estimates.
+
+\begin{lemma}[Reflection]\label{l:reflect}
+Let $v,w$ be real vector-valued functions on separate finite
+measure spaces, with values in the same inner product space.
+Use product measure for each pair of arguments, and let a
+prime stand for a separate copy. For $u\ge0$ and $d$ even,
+\begin{equation}\label{eq:reflect}
+ \|u-\ip vw\|_d \le
+       \|u+\ip v{v'}\|_d^{1/2}\,
+       \|u+\ip w{w'}\|_d^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le j\le d$ form the vectors
+$\sqrt{\binom dj u^{d-j}}\int v^{\otimes j}$, taking the
+zeroth tensor power to be $1$, and similarly for $w$.
+The integral of $(u-\ip vw)^d$ is the inner product of the
+two direct sums, after multiplying the $j$-th component of
+one by $(-1)^j$. Their squared norms are the two integrals
+with plus signs. Apply Cauchy--Schwarz and take $d$-th roots.
+\end{proof}
+
+\begin{lemma}[From repeated lists to a lower tail]\label{l:merge}
+Use the notation of Section~\ref{s:opt} and let $n\ge r$
+be the smallest power of two at least $r$. Suppose that
+$d\ge4m$ and $n^2\ell/d\le1$. With $a_n=(n^2-1)/3$,
+\begin{equation}\label{eq:neg}
+    \|1+a_n-D_{[r]}\|_{d,\ind}
+       \le a_n+2n^2(\log_2 n)\ell/d .
+\end{equation}
+For two leaves the left side is $\|2-D_{[2]}\|_d$.
+\end{lemma}
+
+\begin{proof}
+Pad with dummy leaves equal to one, each with a one-point
+probability space. For every node of size $t$ of the
+resulting balanced binary tree we prove the corresponding
+bound with $t$ in place of $n$. Only sublists of the padded
+list and two copies of such sublists are needed, so there
+are at most $2r$ genuine inputs. For $t=1$ the left hand
+side vanishes by the single-leaf identity. Split a node of
+size $t\ge2$ into halves $A,B$ and set
+\[
+ a=a_{t/2},\qquad u=1+2a,\qquad
+ V_A=\prod_{i\in A}U_i(\cdot,y_i),\qquad v_A=V_A-1
+\]
+in the real space $L^2(\mu)$, and similarly for $B$.
+The constants are chosen so that
+\begin{align*}
+ u+\ip{v_A}{v_{A'}}&=
+       D_{AA'}+(a+1-D_A)+(a+1-D_{A'}),\\
+ u+2a+1-D_{AB}&=
+       (a+1-D_A)+(a+1-D_B)+(u-\ip{v_A}{v_B}).
+\end{align*}
+Write $\Delta_t=2t^2(\log_2 t)\ell/d$. By
+Lemma~\ref{l:positive}, $\|D_{AA'}\|_{d,\ind}\le\e^{t^2\ell/d}
+\le1+2t^2\ell/d$. The first line, the triangle inequality
+and induction give a norm at most
+$u+2t^2\ell/d+2\Delta_{t/2}$. The same holds for $B$.
+Applying \eqref{eq:reflect} and then the second line gives
+a norm at most
+\[
+     2a+u+2t^2\ell/d+4\Delta_{t/2}
+               =a_t+\Delta_t .
+\]
+This completes the induction.
+\end{proof}
+
+The density of the actual leaf law $P_Y$ relative to the
+product of the $\nu_j$ has $p$-norm at most $\e^{\ell/d}$
+by \eqref{eq:H} and \eqref{eq:inter}. Put
+$J_m=10 n^2(1+\log_2 n)$. Under the assumptions of
+Lemma~\ref{l:merge}, H\"older's inequality and
+$\e^{\ell/d}-1\le2\ell/d$ give
+\begin{equation}\label{eq:A}
+  \E_{P_Y}D_{[r]}
+  \ge 1+a_n-\e^{\ell/d}\big(a_n+2n^2(\log_2 n)\ell/d\big)
+  \ge 1-J_m\ell/d .
+\end{equation}
+Only the individual inputs used in the moment calculation
+are independent. The expectation here is under the actual
+joint law of all leaves.
+
+\section{Adding vertices while retaining a transversal}\label{s:extend}
+
+For now take the tables $W_{ij}$ to be indicators. Consider a
+list of positions with fixed part indices $i_1,\ldots,i_s$.
+While choosing their images, retain a variable for each of
+the $m$ parts. At time $t$ the indicator $F_t$ on these
+variables requires all edges of the original transversal,
+as well as all required edges between the transversal and
+the first $t$ images. Thus
+$F_0=\prod_{ij\in E(H)}W_{ij}$.
+The reference measure $Q=\bigotimes_i\lambda_i$ stays fixed.
+
+For $r=m-1$ and $n,J_m$ as above let
+\[
+             C_m=2J_m+2r=O(m^2\log(2m)).
+\]
+The next lemma concerns a single step. Write $F=F_t$,
+$B=B_d(F;Q)>0$ and $\ell=-\log B$. The next part is the
+center. For a proposed image $x$ in that part, denote by
+$F^{[x]}$ the new indicator after imposing the extra edges
+from $x$ to the transversal, and set $B_x=B_d(F^{[x]};Q)$,
+taking $B_x=0$ for an empty event. The original center
+variable is still present. This is essential for future
+visits to the same part.
+
+\begin{lemma}\label{l:step}
+If $d\ge4m$ and $u=C_m\ell/d\le1/8$, the set of images $x$
+in the support of the maximizing center marginal $\mu$
+such that
+\[
+                    B_x\ge B\e^{-4u}
+\]
+has $\lambda_{i_{t+1}}$-mass at least $\e^{-d\ell}/4$.
+All these images satisfy the edge requirements to earlier
+positions.
+\end{lemma}
+
+\begin{proof}
+Use the pair densities of the optimizer for $F$. For a
+proposed $x\in\supp\mu$ define
+\[
+         A(x)=\E_{P_Y}\prod_{j=1}^r U_j(x,Y_j),
+       \qquad C(x)=\prod_{j=1}^r\|U_j(x,\cdot)\|_{p,\nu_j}.
+\]
+Where $U_j(x,y_j)>0$, the pair $(x,y_j)$ occurs in the
+support of $P$ and therefore passes the corresponding edge
+test whenever it is required. Use the previous maximizing
+function for the center and multiply each other function
+$f_j$ by $U_j(x,\cdot)$, normalizing each to $p$-norm one
+in its original measure. On the original support with all
+these multipliers positive, the added tests hold. Evaluating
+the new product test gives
+\begin{equation}\label{eq:teststep}
+                       B_x C(x)\ge B A(x).
+\end{equation}
+One may include the multipliers of nonneighbors since no
+new edge test is imposed for them.
+
+By \eqref{eq:A} and the definition of $u$,
+\begin{equation}\label{eq:meanstep}
+       \E_\mu A\ge1-J_m\ell/d
+                     \ge \exp(-2J_m\ell/d).
+\end{equation}
+Indeed $u\le1/8$ implies $n^2\ell/d\le1$ and $J_m\ell/d\le1/2$.
+Also, by \eqref{eq:inter}, H\"older's inequality with
+$2r\le d$, and \eqref{eq:H},
+\[
+    \E_\mu C^2\le
+    \E_\mu\prod_j\left(\int U_j(x,y)^2\,\dd\nu_j(y)\right)^{2/d}
+             \le \e^{2r\ell/d}.
+\]
+Cauchy--Schwarz applied to \eqref{eq:teststep} yields
+$\E_\mu(B_x/B)^2\ge\e^{-2u}$. Since $0\le B_x/B\le1$, for
+$u>0$ we obtain
+\[
+ \mu\{x:B_x/B\ge\e^{-4u}\}
+       \ge\frac{\e^{-2u}-\e^{-8u}}{1-\e^{-8u}}
+       \ge\frac{3}{4\e}>\frac14 .
+\]
+The last estimate follows by integrating $\e^{-v}$ on
+$[2u,8u]$ and bounding the denominator by $8u$. If $u=0$,
+the ratio is one almost surely. Finally use \eqref{eq:marg}
+to return to the original measure. Positive marginal mass
+implies that $x$ already satisfies all earlier edge requirements.
+\end{proof}
+
+\begin{proposition}\label{p:list}
+Suppose $\E_Q F_0=\e^{-L}>0$. Fix the list of $s\ge1$
+positions, and choose an even integer
+\begin{equation}\label{eq:choose}
+        d\ge \max\{4m,4C_m s,32 C_m L\}.
+\end{equation}
+There is a law $\Pi$ on successful lists such that for
+every $I\subseteq[s]$,
+\begin{equation}\label{eq:projection}
+     \frac{\dd\Pi_I}{\dd\bigotimes_{j\in I}\lambda_{i_j}}
+                       \le (4\e^{\e d L})^{|I|}.
+\end{equation}
+At each step one may also forbid an arbitrary set of
+$\lambda_{i_j}$-mass at most $\e^{-\e dL}/8$ chosen using
+the previous images. In that case replace $4$ by $8$.
+\end{proposition}
+
+\begin{proof}
+At every step choose from the set in Lemma~\ref{l:step}
+according to the original measure restricted and normalized
+there, after removing the forbidden set if applicable.
+For every possible history,
+\[
+        \ell_t=-\log B_d(F_t;Q)
+                  \le(1+4C_m/d)^t L\le \e L .
+\]
+Indeed $\ell_0\le L$ by the constant test. The bound through
+time $t$ implies $C_m\ell_t/d\le\e/32<1/8$ and hence allows
+the next application of Lemma~\ref{l:step}. The stated mass
+bounds leave at least $\e^{-\e dL}/4$, or $\e^{-\e dL}/8$
+with exclusions. Each required edge is tested when the later
+of its two endpoints is chosen. The one-step density bound
+holds given the whole past, hence also given any part of
+the past by averaging. Multiplication along the selected
+positions proves \eqref{eq:projection}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:count}]
+For indicators take $s=mb$, with $b$ visits to each part,
+and the smallest even integer in \eqref{eq:choose}. Then
+$d=O(m^2\log(2m)(mb+L))$. For $L\ge1$ use \eqref{eq:projection}
+on the entire list to obtain
+\[
+       -\log T_b\le mb(\log4+\e d L)
+                \le K m^3\log(2m)\, bL(mb+L)
+\]
+for an absolute $K$. For $0<L<1$ take $\lceil1/L\rceil$
+independent copies of each coordinate and require success
+in all copies. For $a=\lceil1/L\rceil$ this gives $T_b^a$
+and $1\le aL<2$. Apply the preceding bound and divide by
+$a$, increasing $K$ by an absolute factor.
+For $L=0$ all the required tests pass almost surely.
+
+For general $W_{ij}$ give each value an additional independent
+uniform label in $[t]$. For every pair of labeled arguments
+in every edge table toss an independent coin of mean
+$W_{ij}$ at the underlying arguments and fix the resulting
+zero-one tables. Their one-transversal density $\widehat\rho$
+has mean $\rho$ and variance $O_m(1/t)$, since two independent
+transversals use disjoint coins unless a labeled argument
+coincides. Their expected blowup density tends to $T_b$ as
+$t\to\infty$ for fixed $m,b$, since the probability that
+two positions in a part have the same label is at most
+$m\binom b2/t$ after summing over parts. Apply the indicator
+bound to each realization, taking the lower bound zero at
+$\widehat\rho=0$. The lower bound is a bounded continuous
+function of $\widehat\rho$ on $[0,1]$ with this convention.
+Taking expectations and passing to the limit proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:nik}]
+Take $m=h$, all measures uniform on $V(G)$, and the adjacency
+matrix of $G$ in every edge table. The transversal success
+probability is at least $\gamma$ since it includes all
+labeled injective copies. Thus $L\le L_0$. Write $x=NL_0$.
+For $b=\lfloor c_h s(N,L_0)\rfloor$ take $s=hb$ and use the
+smallest admissible $d$. For large $N$ we have $b\ge1$
+uniformly, since $s(N,L_0)$ decreases in $L_0$ and tends to
+infinity even at the upper endpoint. For a constant $A_h$,
+\[
+          \e dL\le A_h(bL_0+L_0^2).
+\]
+If $L_0\le1$, the quadratic term is at most $A_h$.
+Otherwise $L_0^2\le\eta_h\log(1+x)$. Thus for
+$A_h(c_h+\eta_h)\le1/2$ we have
+\[
+      \frac{8hb}{N}\e^{\e dL}
+          \le 8hc_h\e^{A_h}
+                  \frac{\log(1+x)\sqrt{1+x}}{x}\le1
+\]
+after decreasing $c_h$. The fraction is at most one by
+$2\sinh(t/2)\ge t$ at $t=\log(1+x)$. Forbid all previously
+chosen vertices at each step. Proposition~\ref{p:list} now
+gives an injective copy.
+
+For the other direction assume $e(H)>0$.
+When $x\le4h^2$ we have $s(N,L_0)\gg_h N$ and can use the
+complete graph. Otherwise take the independent random graph
+$G(N,p)$ with $p^{e(H)}=\e^{-L_0/2}$. The number of labeled
+injective copies divided by $N^h$ lies in $[0,1]$ and has
+expectation at least $\e^{-3L_0/4}$, since
+$(N)_h/N^h\ge\e^{-h^2/N}$ for large $N$. Hence the copy
+requirement holds with probability at least
+$\e^{-3L_0/4}-\e^{-L_0}\ge L_0\e^{-L_0}/4$.
+For $b=\lceil16h\,s(N,L_0)\rceil\le N/h$, count choices of
+disjoint sets, ignoring order within each part. The expected
+number spanning the required edges is at most
+\[
+      \binom Nb^h \e^{-L_0 b^2/2}
+          \le \exp\{hb\log(\e N/b)-L_0b^2/2\}
+          \le \e^{-L_0 b^2/4},
+\]
+as $\log(\e N/b)\le2\log(1+x)$. If $b>N/h$ the event is
+impossible. In the stated range $L_0b^2/\log N\to\infty$
+uniformly. For $x\le\sqrt N$ use $1/L_0\ge\sqrt N$ and
+$x>4h^2$, and for $x>\sqrt N$ use
+$\log(1+x)\ge(\log N)/2$ and $L_0^2\le\eta_h\log N$.
+Thus the last probability bound is less than
+$L_0\e^{-L_0}/4$ for large $N$. This proves the upper
+example upon choosing $C_h$ large enough.
+\end{proof}
+
+\begin{corollary}\label{cor:bridge}
+Suppose $h$ probability measures on the vertices of a colored
+complete graph have maximum atom at most $\e^D/N$, and an
+independent sample with one draw from each gives a clique
+of a specified color with probability $\e^{-L}>0$.
+For an absolute $K_0$ put
+\begin{equation}\label{eq:bridge}
+        B_0=D+\log(8hk)+K_0 h^2\log(2h)(hk+L)L .
+\end{equation}
+If $A\ge2B_0$ and $N\ge\e^A$, the conclusion
+\eqref{eq:spread} holds for $\bl hk$ in this color.
+\end{corollary}
+
+\begin{proof}
+Use the indicators of the specified color with the diagonal
+set to zero. For the smallest even $d$ in \eqref{eq:choose},
+$\e dL\le K_0h^2\log(2h)(hk+L)L$. The forbidden set of all earlier
+names has mass at most $hk\e^D/N\le\e^{-\e dL}/8$.
+The atom bound for any projection is at most
+$(8\e^{\e dL+D}/N)^{|I|}$ by Proposition~\ref{p:list}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:three}]
+Lemma~\ref{l:triseed} gives $D=O(q\log q)$ and $L=O(\log q)$
+for $N>(16(q+1)^2)^{q+1}$. Thus
+$B_0=O((k+q)\log q)$ in Corollary~\ref{cor:bridge}.
+Choose the absolute constant in $A$ large enough to meet
+both conditions. This proves \eqref{eq:spread} and the upper
+bound, with an immaterial enlargement of the constant for
+integer rounding. The lower bound was proved in the introduction.
+\end{proof}
+
+\section{Two vertices sharing an old clique}\label{s:pair}
+
+We now turn to arbitrary $h$. In a sequence of steps there
+will be $s$ old positions of a given color, a current vertex
+and a proposed new vertex. We need a single choice of the
+old positions that is compatible with both vertices. Moreover
+we must be able to require that the ordered pair of vertices
+belongs to a set specified \emph{after} their edge color
+is known. This section establishes the probability estimate
+needed for such a step. All constants are absolute. We make
+deliberately generous choices to keep track of the powers of $h$.
+
+Throughout Sections~\ref{s:pair} and~\ref{s:colors} let
+\begin{equation}\label{eq:pars}
+ \begin{gathered}
+ Q_0=64q,\qquad K=\log Q_0,\qquad R=Q_0^{9h},\qquad M=Q_0^{16h^2},\\
+ d=2\left\lceil10^{18}h^5\log(2h) K/2\right\rceil,\qquad
+ p=d/(d-1).
+ \end{gathered}
+\end{equation}
+In particular these parameters are separate from the $d$ used
+to obtain the blowup in Section~\ref{s:extend}.
+We write $D(\alpha\Vert\beta)$ for the relative entropy
+$\int\log(\dd\alpha/\dd\beta)\,\dd\alpha$.
+
+Let $P$ be a joint law of $X,Y_1,\ldots,Y_s$ with $1\le s\le h$.
+Write $\mu$ for the marginal of $X$, $\nu_j$ for those of $Y_j$,
+$\sigma=\bigotimes_j\nu_j$, and $P_x$ for the conditional
+law of $Y=(Y_1,\dots,Y_s)$ given $X=x$. Set
+\[
+   T_x=\frac{\dd P_x}{\dd\sigma},\qquad
+   U_j(x,\cdot)=\frac{\dd P_{x,j}}{\dd\nu_j},\qquad
+   W_x(y)=\prod_{j=1}^s U_j(x,y_j).
+\]
+Here $P_{x,j}$ is the $j$-th marginal of $P_x$.
+Assume \eqref{eq:HC} holds with respect to the indicated
+marginals and, on a set $G\subseteq\supp\mu$, assume
+\begin{equation}\label{eq:rows}
+ \|T_x\|_{d,\sigma}\le M,\quad
+ \|U_j(x,\cdot)\|_{d,\nu_j}\le R,\quad
+ \sum_j D(P_{x,j}\Vert\nu_j)\le p(8s+1)K .
+\end{equation}
+For $x,x'\in\supp\mu$ put
+\[
+ C_j(x,x')=\int U_j(x,y)U_j(x',y)\,\dd\nu_j(y),\qquad
+              \eps=R^{8/d}-1.
+\]
+
+\begin{lemma}\label{l:leaf}
+For each $j$ we have
+\[
+    \mu^{\otimes 2}\{x,x'\in G:C_j(x,x')<1-\eps\}
+                      \le 2R^{-6}.
+\]
+\end{lemma}
+
+\begin{proof}
+For fixed $x\in G$, \eqref{eq:op} in the reverse direction
+and \eqref{eq:inter} give
+\[
+       \int C_j(x,x')^d\,\dd\mu(x')
+        \le \|U_j(x,\cdot)\|_{p,\nu_j}^d
+        \le \|U_j(x,\cdot)\|_{2,\nu_j}^2\le R^2 .
+\]
+Apply Lemma~\ref{l:reflect} to $U_j(x,\cdot)-1$
+in $L^2(\nu_j)$, with $x$ distributed according to $\mu$
+restricted to $G$, without renormalizing. On $G^2$ the
+$d$-th moment of $2-C_j$ is at most $R^2$.
+Now $(1+\eps)^d=R^8$ and Markov's inequality gives the claim.
+\end{proof}
+
+\begin{proposition}\label{p:share}
+Let $H_*\subseteq G^2$ have $\mu^{\otimes2}$-mass $m_*\ge1/Q_0$,
+and suppose that $C_j(x,x')\ge1-\eps$ on $H_*$ for every $j$.
+Suppose also that each nonempty section
+$D(x')=\{x:(x,x')\in H_*\}$ has $\mu$-mass at least $1/Q_0$.
+Under the law
+\[
+              \mathcal R(\dd x,\dd x',\dd y)
+                       =\mu(\dd x)P(\dd x',\dd y)
+\]
+we have
+\begin{equation}\label{eq:share}
+ \mathcal R\{(x,x')\in H_*,\ W_x(y)>0\}
+                          \ge Q_0^{-(8s+4)} .
+\end{equation}
+For $s=0$ the same conclusion holds with the empty product.
+\end{proposition}
+
+The proof has two parts. We show that the integral of $W_x$
+over these sections is nearly $m_*$. We then bound a moment
+of order just above one, in order to recover the mass of the
+support with only a constant increment in the exponent beyond
+$8s$.
+
+\subsection{A lower bound on the weighted mass}
+We claim that
+\begin{equation}\label{eq:weighted}
+  \E_{\mathcal R}\one_{H_*} W_x
+      \ge(1-\xi)m_*,\qquad \xi=4000h^3\log(2h)K/d .
+\end{equation}
+Fix $x'$ with a nonempty section $D=D(x')$.
+Use \eqref{eq:star} with center measure $\mu(\cdot\mid D)$
+and independent leaf measures $\nu_j$. The single-leaf
+functions need no longer be constant. For every list $J$ of
+length $a\le 2h$, including repetitions, we have
+\begin{equation}\label{eq:restricted}
+               \E_{\ind}D_J^d\le R^{a(a+1)}.
+\end{equation}
+Indeed, remove the last entry, obtaining $I$, and apply
+\eqref{eq:op} to
+$V=\one_D\prod_{l<a} U_{j_l}(\cdot,y_l)/\mu(D)$.
+With $\|V\|_{1,\mu}=D_I$, interpolation bounds the integral
+over the last input by $D_I^{d-2}\int V^2\,\dd\mu$.
+On the remaining inputs Minkowski's inequality gives
+\[
+ \left\|\int V^2\,\dd\mu\right\|_{d/2,\ind}
+      \le \frac{1}{\mu(D)^2}\int_D
+             \prod_{l<a}\|U_{j_l}(x,\cdot)\|_{d,\nu_{j_l}}^2\,\dd\mu(x)
+      \le R^{2(a-1)}Q_0\le R^{2a}.
+\]
+H\"older's inequality as in Lemma~\ref{l:positive} proves
+\eqref{eq:restricted} by induction. This argument uses the
+individual row bounds $R$, which are smaller than the bound
+$M$ for a whole tuple.
+
+Pad the $s$ leaves by constant ones to the smallest power
+of two $n\ge s$, and use a balanced binary tree. For an
+internal node of size $a$ with children $A,B$ define
+\[
+              Z_{AB}=2D_A D_B-D_{A\cup B}.
+\]
+In $L^2(\mu(\cdot\mid D))$ let $V_A=\prod_{i\in A}U_i$ and
+reflect $V_B$ in the space of constant functions, sending it
+to $2D_B-V_B$. This is an isometry. The inner product of
+$V_A$ with the reflected $V_B$ is $Z_{AB}$, while the
+two self-pair inner products with independent copies are
+$D_{AA'}$ and $D_{BB'}$. Cauchy--Schwarz on the $d$-fold
+tensor powers, as in Lemma~\ref{l:reflect}, gives
+\begin{equation}\label{eq:scalar}
+      \E_{\ind}|Z_{AB}|^d
+       \le(\E_{\ind}D_{AA'}^d\,\E_{\ind}D_{BB'}^d)^{1/2}
+       \le R^{a(a+1)} .
+\end{equation}
+Both repeated lists have at most $a\le n\le2h$ genuine entries.
+
+For $Z=Z_{AB}$, or $Z=D_{\{j\}}$ at a leaf with $a=1$,
+H\"older's inequality and the bound on $T_{x'}$ yield
+\begin{align}
+      \|Z\|_{d-1,P_{x'}}
+      &\le M^{1/(d-1)} R^{a(a+1)/d}
+       \le \exp\{51(h^2+a^2h)K/d\} . \label{eq:upperZ}
+\end{align}
+Let $v$ be the node, $P_v$ the projection of $P_{x'}$ on
+its coordinates, $\sigma_v$ the product of the corresponding
+$\nu_j$, and $I_v=D(P_v\Vert\sigma_v)$. We will charge this
+entropy only once per level. With $Y^*=\log^+|Z|$, using
+$\log^+0=0$, Jensen's inequality applied after a change of
+measure gives
+\[
+    d\E_{P_v}Y^*
+        \le I_v+\log\E_{\sigma_v}\e^{dY^*}
+        \le I_v+\log 2 + a(a+1)\log R
+\]
+by \eqref{eq:restricted} or \eqref{eq:scalar}.
+For $Y^*\le1$ we have $(Z-1)_+\le2Y^*$, while the
+contribution from $Y^*>1$ is at most
+$\e^{-(d-2)}\E_{P_v}|Z|^{d-1}\le\e^{-d/2}$ by
+\eqref{eq:upperZ} and \eqref{eq:pars}. Consequently
+\[
+       \E_{P_v}(Z-1)_+\le (2I_v+5a^2\log R)/d .
+\]
+At a genuine leaf
+$\E_{P_{x'}}D_{\{j\}}=\E_{\mu(\cdot\mid D)}C_j(x,x')
+\ge1-\eps$. Thus the expected negative part
+$\E_{P_{x'}}(1-D_{\{j\}})_+$ is at most the preceding
+bound plus $\eps$. Dummy leaves have zero loss.
+At every internal node,
+\[
+   (1-D_{A\cup B})_+\le
+       2(1-D_A)_++2(1-D_B)_++(Z_{AB}-1)_+ ,
+\]
+since $D_A,D_B\ge0$.
+
+At depth $l$ from the root there are $2^l$ nodes of size
+$a=n/2^l$, each contributing with weight $2^l$. At a single
+depth,
+\[
+             \sum_v I_v\le D(P_{x'}\Vert\sigma)\le p\log M.
+\]
+Indeed the difference in the first inequality is relative
+entropy with respect to the product of the projected laws.
+The second follows by Jensen's inequality applied to
+$T_{x'}^{d-1}$ under $P_{x'}$. We therefore obtain
+\begin{align*}
+  \E_{P_{x'}}(1-D_{[s]})_+
+      &\le n^2\eps+
+        \frac{4np\log M+5n^2(1+\log_2 n)\log R}{d}
+       \le \xi ,
+\end{align*}
+using $n<2h$ and $\eps\le144hK/d$. Integrating with weights
+$\mu(D(x'))\,\dd\mu(x')$ proves \eqref{eq:weighted}.
+
+\subsection{From weights to actual choices}
+
+Set
+\[
+       \tau=\frac{10^{-6}}{h^2 K},\qquad
+       \eta=p(1+\tau)-1 .
+\]
+Then $\eta-\tau\le3/d$ and $\eta\le2\tau$.
+For fixed $x\in G$ abbreviate $U_j(x,\cdot)$ to $U_j$ and
+write $J_j=\log U_j$ under the measure $P_{x,j}=U_j\nu_j$.
+In particular the logarithm is finite almost surely there.
+We have
+\[
+ \PP(J_j<-t)\le\e^{-t},\qquad
+ \PP(J_j>t)\le R^d\e^{-(d-1)t}\quad(t>0).
+\]
+The entropy bound in \eqref{eq:rows} and
+$-v\log v\le1/\e$ for $v\in[0,1]$ give
+\[
+       \sum_j\E|J_j|\le p(8s+1)K+2s/\e\le12hK .
+\]
+It follows that
+\begin{equation}\label{eq:variance}
+       \sum_j \E J_j^2\e^{\eta(J_j)_+}\le 500 h^2K^2 .
+\end{equation}
+Indeed for $|J_j|\le18hK=2\log R$ the integrand is at most
+$36hK |J_j|$. Above this cutoff the positive tail is at most
+$\e^{-2t}$ and the negative one at most $\e^{-t}$. For clarity,
+on either side, with $a=18hK$ the contribution is at most
+$a^2\e^{-a}+\int_a^\infty(2t+t^2)\e^{-t}\,\dd t\le5$,
+by integrating the indicated tail bounds.
+Taylor's inequality $\e^u\le1+u+u^2\e^{u_+}/2$ now gives
+\begin{equation}\label{eq:taylor}
+ \sum_j\log\int U_j^{1+\eta}\,\dd\nu_j
+     \le \eta p(8s+1)K+250\eta^2h^2 K^2 .
+\end{equation}
+
+Write $H_x=\{x':(x,x')\in H_*\}$. By \eqref{eq:HC} under $P$
+with the test $\one_{H_x}$ on the center, followed by
+\eqref{eq:taylor} and concavity,
+\begin{align*}
+ \E_{\mathcal R}\one_{H_*}W_x^{1+\tau}
+ &\le \int_G \mu(H_x)^{1/p}
+            \prod_j\left(\int U_j(x,y_j)^{1+\eta}\,
+                                      \dd\nu_j(y_j)\right)^{1/p}
+                                                      \dd\mu(x)\\
+ &\le m_*^{1/p}\exp\{\eta(8s+1)K+250\eta^2 h^2K^2\}\\
+ &\le m_*\exp\{\tau(8s+2)K\}.
+\end{align*}
+For the last inequality use $-\log m_*\le K$.
+The excess over $\tau(8s+1)K$, after division by $\tau K$,
+is at most
+\[
+             \frac{1+3(8h+1)}{d\tau}+1000\tau h^2K<1 .
+\]
+Together with \eqref{eq:weighted}, H\"older's inequality yields
+\[
+ \mathcal R\{(x,x')\in H_*,\,W_x>0\}
+     \ge m_*(1-\xi)^{(1+\tau)/\tau} Q_0^{-(8s+2)}
+     \ge Q_0^{-(8s+4)},
+\]
+since $4\xi/\tau\le K$. This proves Proposition~\ref{p:share}.
+The use of the sum of the entropies in \eqref{eq:variance}
+avoids a separate worst-case loss for each old position.
+
+\section{All colors and one current vertex}\label{s:colors}
+
+We continue with the parameters in \eqref{eq:pars}. We will
+prove the following form of the first step for arbitrary $h$.
+
+\begin{proposition}\label{p:seed}
+For an absolute constant $C_0$, if
+$N\ge\exp(C_0h^7\log(2h)q\log^2 q)$, every $q$-coloring of $K_N$
+has a color $i$ and $h$ probability measures on its vertex
+set with
+\begin{align}
+    \text{maximum atom} &\le N^{-1}\exp(C_0h^7\log(2h)q\log^2 q),
+          \label{eq:atom}\\
+    \PP\{\text{a clique of color }i\}
+            &\ge Q_0^{-8h^2} \label{eq:seedprob}
+\end{align}
+when the vertices are sampled independently, one from each
+measure.
+\end{proposition}
+
+\subsection{Keeping the cost of the old clique separate}
+
+Write $\lambda$ for the uniform law on the original vertex
+set $V$. This law will never change. For each color $i$
+keep $s_i$ old positions with an independent reference measure
+$\pi_i=\bigotimes_j\pi_{ij}$ on their images. Write $B_i(y)$
+for the indicator that the old positions form a clique of
+color $i$ and $F_i(x,y)$ for the indicator that they do so
+together with $x$. In all tests an edge from a vertex to
+itself fails. For $s_i=0$ both indicators are one.
+Suppressing $i$ when discussing a single color, define
+\[
+ \theta=B_d(B_i;\pi_i),\qquad
+ Z^0(x)=\int F_i(x,y)\prod_j g^0_j(y_j)\,\dd\pi_i(y).
+\]
+Here $B_d$ is the product maximum in \eqref{eq:B}, with
+empty maximum interpreted as $1$. The functions $g^0_j$
+are stored nonnegative tests of $p$-norm one in the old
+reference measures. They need not maximize the integral.
+
+At each stage there is one nonempty set $E\subseteq V$
+of current vertices. Our two requirements for each color are
+\begin{equation}\label{eq:inv}
+     \theta\ge Q_0^{-8s^2},\qquad
+     Z^0(x)\ge\theta Q_0^{-8s}\qquad(x\in E),
+                      \qquad s=s_i .
+\end{equation}
+Initially $E=V$ and all $s_i=0$. We stop once some
+$s_i=h-1$. Only one $s_i$ increases in a step, so there
+are at most $q(h-2)+1$ steps. The factor $\theta$ in the
+second inequality is important. We only charge for the
+loss in adjoining a current vertex to a clique whose cost
+has already been taken into account.
+
+In each state maximize the product test for
+$\one_E(x)\prod_i F_i(x,y^i)$ under the reference measure
+$\lambda\otimes\bigotimes_i\pi_i$. Its value $B$ is positive
+by \eqref{eq:inv}. Write $f_0,f_{ij}$ for maximizing
+functions, $P^{\rm all}$ for their joint law as in
+Section~\ref{s:opt}, and $\mu,\nu_{ij}$ for its marginals.
+In particular $\mu$ is supported on $E$. The total number
+of positions may exceed $d$. We only use \eqref{eq:marg}
+and \eqref{eq:HC} at this stage. Write
+\[
+    Z_i(x)=\int F_i(x,y)\prod_j f_{ij}(y_j)\,\dd\pi_i(y),
+     \qquad b=B/\prod_i\theta_i .
+\]
+We have $Z_i(x)\le\theta_i$ for every $x$, hence
+\begin{equation}\label{eq:center}
+      f_0^{p-1}=B^{-1}\one_E\prod_i Z_i\le b^{-1},
+             \qquad \dd\mu/\dd\lambda\le b^{-d}.
+\end{equation}
+
+\subsection{What the maximizer tells us for one color}
+
+Fix $i$ and abbreviate its parameters by $s,\pi_j,f_j,\nu_j,
+\theta,Z$. For the measure
+\[
+    \dd\zeta=B^{-1}\one_E f_0\prod_{\ell\ne i} Z_\ell\,\dd\lambda
+\]
+we have $\mu=Z\zeta$. Replace just this color's functions
+by the stored $g^0_j$. Maximality gives
+$\int Z^0\,\dd\zeta\le1$, whence
+\begin{equation}\label{eq:onecolor}
+    \zeta(V)\le Q_0^{8s}/\theta,\qquad
+    \E_\mu(1/Z)\le Q_0^{8s}/\theta,\qquad
+    f_j^{p-1}\le Q_0^{8s}/\theta\le M .
+\end{equation}
+For the last assertion apply \eqref{eq:marg} after removing
+$f_j$ in the integral. The other functions of this color
+have $1$-norm at most one, so the remaining coefficient
+is at most $\zeta(V)$. In fact \eqref{eq:center}
+shows that $f_0=0$ wherever $Z=0$, so $\zeta\{Z=0\}=0$
+and $\E_\mu(1/Z)=\zeta(V)$. Thus
+\[
+              G_i=\{x\in\supp\mu:Z(x)\ge\theta Q_0^{-8s-1}\}
+                    \quad\text{satisfies}\quad
+                 \mu(G_i^c)\le1/Q_0 .
+\]
+
+Let $P$ be the marginal of $P^{\rm all}$ comprising the
+current vertex and this color's old positions. Use the
+notation of Section~\ref{s:pair}. The law $P$ inherits
+\eqref{eq:HC} by setting the omitted tests to one.
+Conditional on the current vertex $x$,
+\[
+   \dd P_x(y)=\frac{F_i(x,y)}{Z(x)}
+                       \prod_j f_j(y_j)\,\dd\pi_i(y),\qquad
+   T_x(y)=\frac{F_i(x,y)}{Z(x)}\prod_j f_j(y_j)^{1-p}
+\]
+on the respective positive supports. By \eqref{eq:H} for
+the functions $w_j=f_j^{1-p}$ and independence under
+$\sigma$, $\|T_x\|_{d,\sigma}\le1/Z(x)\le M$ for $x\in G_i$.
+To see the better individual bound, for arbitrary nonnegative
+$g_j$ with $\|g_j\|_{p,\nu_j}=1$ we have
+\begin{equation}\label{eq:oldtest}
+          Z(x)\E_{P_x}\prod_j g_j(Y_j)\le\theta .
+\end{equation}
+Indeed $f_jg_j$ are admissible for the old clique maximum
+and $F_i(x,\cdot)\le B_i$. Varying a single test gives
+$\|U_j(x,\cdot)\|_d\le\theta/Z(x)\le R$. Taking
+$g_j=U_j(x,\cdot)^{1/p}$ for every $j$ and using Jensen's
+inequality for the logarithm gives
+\[
+       \sum_j D(P_{x,j}\Vert\nu_j)\le p\log(\theta/Z(x))
+                                       \le p(8s+1)K.
+\]
+We have verified all of \eqref{eq:rows}.
+
+\subsection{Choosing the color}
+
+Assume for the moment that $\|\mu\|_\infty\le1/4$.
+Draw two independent vertices $x,x'$ from the common
+measure $\mu$. Demand distinct vertices, membership of
+both in every $G_i$, and $C_j(x,x')\ge1-\eps$ for all
+old positions in all colors. By Lemma~\ref{l:leaf} the
+excluded probability is at most
+\[
+            1/4+2q/Q_0+2qh R^{-6}<1/2.
+\]
+Some color $i$ therefore contributes at least $1/(2q)$
+of these ordered pairs by their actual edge color. Delete
+all second-coordinate sections of this set having measure
+less than $1/Q_0$. The remaining set $H_*$ has mass at
+least $1/Q_0$. All the hypotheses of Proposition~\ref{p:share}
+hold for this color, including the empty case.
+
+Keep the notation $P$ for the law of the current vertex
+and this color's old tuple and put $G=G_i$. Let $E'$ consist
+of $x\in G$ for which
+\begin{equation}\label{eq:chosen}
+       P\{(x',y):(x,x')\in H_*,\ W_x(y)>0\}
+                            \ge Q_0^{-8(s+1)} .
+\end{equation}
+By \eqref{eq:share} we have $\mu(E')\ge Q_0^{-8(s+1)}$
+and $E'\subseteq E$. Every tuple counted here forms
+a clique of color $i$ together with $x$. In fact $P$ already
+enforces all edges between $x'$ and the old clique,
+$W_x>0$ enforces the edges to $x$ by the support of the
+pair marginals, and $H_*$ enforces the edge $xx'$.
+Both vertices use the very same old tuple.
+
+\subsection{Changing the reference measures for the chosen color}
+
+We now encode the joint law in \eqref{eq:chosen} using a
+product reference measure and admissible tests for the next
+stage. Write $S_j=\{y_j:f_j(y_j)>0\}$ on the support of
+$\pi_j$, and $m_j=\pi_j(S_j)>0$. Give the new position index
+zero, with variable $x'$. The new reference measures are
+\begin{equation}\label{eq:newrefs}
+ \begin{aligned}
+     T&=\int_G Z(x')^{-d}\,\dd\mu(x'),&
+     \dd\pi'_0&=T^{-1}\one_G Z^{-d}\,\dd\mu,\\
+     \dd\pi'_j&=m_j^{-1}\one_{S_j}\,\dd\pi_j,&
+     a&=(T\prod_j m_j)^{-1/d}.
+ \end{aligned}
+\end{equation}
+The new old-clique indicator is $B'_i(x',y)=F_i(x',y)$.
+The restriction to each $S_j$ removes tuples at which several
+old factors might vanish simultaneously.
+
+Let $\theta'$ be its product maximum under these new
+independent reference measures. For any nonnegative tests
+$v_0,v_j$ of $p$-norm one in the respective new measures,
+the old-clique integral equals
+\begin{equation}\label{eq:changemeas}
+ \frac{1}{T\prod_j m_j}
+    \E_P\left[\one_G(x') Z(x')^{1-d}v_0(x')
+                          \prod_j \frac{v_j(Y_j)}{f_j(Y_j)}\right]
+                  \le a .
+\end{equation}
+This follows by substituting the conditional law $P_{x'}$,
+then applying \eqref{eq:HC}. The center factor has $p$-norm
+$T^{1/p}$ under $\mu$, and $v_j/f_j$ has $p$-norm
+$m_j^{1/p}$ under $\nu_j$. The displayed ratios are evaluated
+only on positive supports.
+
+Store the new tests
+\[
+       v_0^0=(T/\mu(G))^{1/p}Z^{d-1}\quad\text{on }G,
+               \qquad v_j^0=m_j^{1/p} f_j .
+\]
+Their $p$-norms are one. With these tests the entire measure
+in the integral on the left of \eqref{eq:changemeas} is
+\[
+            a\,\mu(G)^{-1/p}\one_G(x')\,P(\dd x',\dd y).
+\]
+In particular
+\begin{equation}\label{eq:theta}
+ a\ \ge\ \theta'\ \ge\ a\mu(G)^{1/d}
+   \ \ge\ \theta Q_0^{-(8s+1)}(\prod_j m_j)^{-1/d}
+   \ \ge\ Q_0^{-8(s+1)^2},
+\end{equation}
+where we used $T\le\mu(G)(\theta Q_0^{-8s-1})^{-d}$.
+For each $x\in E'$ the new row integral with the stored tests
+is at least
+$a\mu(G)^{-1/p} Q_0^{-8(s+1)}\ge\theta'Q_0^{-8(s+1)}$
+by \eqref{eq:chosen}. This proves \eqref{eq:inv} for the
+chosen color. Every other color keeps its old reference
+measures and stored tests, and $E$ is replaced by $E'$.
+This completes one step.
+
+\subsection{Accounting for the sizes of atoms}
+
+Test the next global maximum with the same $f_0$, all the
+unchanged colors' current maximizing functions and the new
+stored functions of the updated color. On $E'$ its previous
+factor was at most $\theta$ and the new one is at least
+$\theta' Q_0^{-8(s+1)}$. Consequently
+\[
+           b_{\rm next}\ge b\,\mu(E')Q_0^{-8(s+1)}
+                              \ge b\,Q_0^{-16(s+1)} .
+\]
+Initially $b=1$ and the sum of $s+1$ over all updates is
+at most $qh(h-1)/2$. By \eqref{eq:center}, at every stage
+\begin{equation}\label{eq:global}
+               \|\mu\|_\infty\le N^{-1}Q_0^{8dq h^2}.
+\end{equation}
+For $N\ge4Q_0^{8dq h^2}$ this proves inductively that the
+distinctness assumption in the color selection is valid.
+We can also maximize in the terminal state and still have
+\eqref{eq:global}.
+
+At its creation, a new position has reference law bounded
+by $2Q_0^{d(8s+1)}\mu$, since $Z\le\theta$ gives
+$T\ge\mu(G)\theta^{-d}$. For subsequent restrictions of old
+supports, rearrange \eqref{eq:theta} as
+\[
+           \prod_j m_j^{-1}
+                  \le (\theta'/\theta)^d Q_0^{d(8s+1)} .
+\]
+Multiply this bound over \emph{all} steps of one color,
+starting at $s=0$. The $\theta$ ratios telescope from $1$
+to at most $1$. Every factor on the left is at least one,
+so the total expansion of any individual reference measure
+after its creation is at most $Q_0^{O(dh^2)}$.
+
+Finally take a color with $s=h-1$. Draw the current vertex
+from its terminal law $\mu$ and independently draw each old
+vertex from
+\[
+              \dd\lambda_j^*=
+          \frac{g_j^0\,\dd\pi_j}{\int g_j^0\,\dd\pi_j}.
+\]
+Each denominator is at most one. Their product is at least
+the stored row value for any $x\in E$, hence at least
+$Q_0^{-8h^2}$ by \eqref{eq:inv}. This lower bound also holds
+for each individual denominator. The stored tests are bounded
+above by $M^{d-1}$ by \eqref{eq:onecolor} and
+$T/\mu(G)\le M^d$ in the step when they were stored.
+Thus the final maximum atom is at most
+$N^{-1}Q_0^{O(dqh^2)}$, and the independent sample passes
+with probability at least $Q_0^{-8h^2}$ by \eqref{eq:inv}.
+This proves Proposition~\ref{p:seed}.
+
+\begin{proof}[Proof of Theorem~\ref{t:many}]
+Use Proposition~\ref{p:seed} followed by
+Corollary~\ref{cor:bridge} with $L\le8h^2\log Q_0$. In
+\eqref{eq:bridge} the contribution from the atom bounds
+is $O(h^7\log(2h) q\log^2 q)$ and the last term is
+\[
+         O\big(h^5\log(2h) k\log q+h^6\log(2h)\log^2 q\big).
+\]
+Here $\log Q_0\le7\log q$. Taking $C$ sufficiently large
+in \eqref{eq:many} gives \eqref{eq:spread} and absorbs
+integer rounding in the Ramsey number.
+\end{proof}
+
+\section{Scope and further questions}
+
+Two uniformity problems remain. For the graph-density
+estimate one would like to replace $mb+L$ in
+\eqref{eq:count} by $O_m(b)$ even for $b\ll L$.
+The obstruction in this proof is the restriction
+$C_m\ell/d\le1/8$ in Lemma~\ref{l:step}. When $L$ is large
+we cannot begin with $d$ merely proportional to $b$.
+The tensor power argument used for small $L$ does not
+address this regime.
+
+For the multicolor estimate, it is natural to ask whether
+$r(\bl hk;q)\le q^{O_h(k+q)}$ for every fixed $h\ge4$.
+The factor $\log q$ in our extra term comes from taking
+$d$ proportional to $\log q$ in \eqref{eq:pars} and using
+the $d$-th power in \eqref{eq:center}. The three-part
+argument avoids this cost by erasing a single query.
+Finally, no edge within a part of a blowup has been
+controlled. For diagonal two-color clique Ramsey numbers
+the displayed bounds give no improvement on classical
+estimates.
+
+\paragraph{Reproducibility.}
+The accompanying programs test the path comparison, the
+even-moment identities and the changes of measure in
+finite examples. The proofs above are analytic and do not
+require a numerical optimization or the output of a program.
+
+\paragraph{Acknowledgment and disclosure.}
+The question of keeping a common choice across many tests was
+suggested in part by reading the simultaneous projection in
+\cite[Paper~I]{ATC} and the discussion of a single current
+for all tests in \cite[Paper~XXII]{ATC}. Here the common
+object is a finite probability law. The proofs use no
+arithmetic tensor curve theorem. OpenAI's Codex assisted
+in developing and checking the proofs, preparing the
+programs and writing the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{FWZ}
+J. Fox, Y. Wigderson and Y. Zhou,
+\emph{Finding blowups one vertex at a time},
+2026, \arxiv{2605.23301v1}.
+
+\bibitem{GHW}
+A. Gir\~ao, Z. Hunter and Y. Wigderson,
+\emph{Blowups of triangle-free graphs},
+Adv. Comb. (2025), Paper No.~10, 23 pp.
+\doi{10.19086/aic.2025.10}. See also \arxiv{2408.12913v2}.
+
+\bibitem{Mub}
+D. Mubayi, \emph{Large blow-ups of uniform hypergraphs},
+2026, \arxiv{2611.33108v1}.
+
+\bibitem{Nik1}
+V. Nikiforov, \emph{Graphs with many copies of a given
+subgraph}, Electron. J. Combin. \textbf{15} (2008), Note~6.
+
+\bibitem{Nik2}
+V. Nikiforov, \emph{Graphs with many $r$-cliques have large
+complete $r$-partite subgraphs}, Bull. Lond. Math. Soc.
+\textbf{40} (2008), 23--25.
+
+\bibitem{Ten}
+OpenAI, \emph{Ten advances in mathematics and theoretical
+computer science}, 2026, Chapter~9,
+\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Super-exponential
+lower bounds for $R(3,\ldots,3)$}, Theorem~1.1, p.~230.
+
+\bibitem{ATC}
+OpenAI, \emph{The arithmetic tensor curve}, 30 December 2026
+edition. Paper~I,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex\#L26655-L26737}{One projection for all positions}.
+Paper~XXII,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex\#L89271-L89322}{the argument after the convolution formula}.
+
+\bibitem{SY}
+A. Shapira and R. Yuster, \emph{On the density of a graph and
+its blowup}, J. Combin. Theory Ser. B \textbf{100} (2010),
+704--719. We refer to Conjecture~1 and Problem~2 on pp.~5
+and~20 of the
+\href{https://math.haifa.ac.il/raphy/papers/blow.pdf}{authors' version}.
+
+\bibitem{SYstone}
+A. Shapira and R. Yuster, \emph{A tight Erd\H{o}s--Stone
+bound for all graph densities}, 2026, \arxiv{2609.01498v1}.
+
+\bibitem{Steiner}
+R. Steiner, \emph{Locally bipartite subgraphs via multicolor
+Ramsey numbers}, 2026, \arxiv{2608.02522v2}, Theorem~1.7.
+
+\bibitem{Vos}
+A. Voskresenskii, \emph{Sparse-projection hypergraph blow-ups,
+unconditional resolution of Erd\H{o}s Problem \#161 for all
+uniformities $t\ne 3$, and the Ramsey equivalence bridge to
+Erd\H{o}s Problem \#564}, 2026, \doi{10.5281/zenodo.25470018}.
+
+\bibitem{YM}
+G. Yang and Y. Mao, \emph{The logarithm of the multicolour
+Ramsey number $R_r(k)$ has order of magnitude $rk\log r$},
+2026, \arxiv{2612.46683v1}.
+\end{thebibliography}
+\end{document}
