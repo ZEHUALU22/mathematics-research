@@ -1,0 +1,1544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=155mm,textheight=239mm,centering,headheight=15pt,headsep=7mm]{geometry}
+\ifdefined\XeTeXversion
+ \usepackage[no-math]{fontspec}
+ \setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+ \setmonofont{lmmono10-regular.otf}
+ \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183D54}
+\definecolor{deep}{HTML}{00685F}
+\hypersetup{linkcolor=navy,citecolor=deep,urlcolor=deep,pdfauthor={ZeHua LU},
+pdftitle={Prime sets, sign counts and a sharp extension theorem for Erdős's periodic harmonic problem}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ga}{\gamma_{\mathrm E}}
+\newcommand{\vp}{\varphi}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sU}{\mathcal U}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sT}{\mathcal T}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\Er}{\text{Erd\H{o}s}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{navy}ZeHua LU\hfil\itshape Prime sets and periodic harmonic series\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\newcommand{\nn}{\mathbb N_0}
+\newcommand{\vt}{\vartheta}
+\newcommand{\lgz}{\log_2}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sB}{\mathcal B}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\trans}{^{\top}}
+\newcommand{\sZ}{\mathcal Z}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\vol}{vol}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Prime sets, sign counts and a sharp extension theorem\\[5pt]
+for Erd\H{o}s's periodic harmonic problem\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+For a fixed set $P$ of at least twelve odd primes we characterize the existence of
+a period $M$ with prime set $P$ for which a gcd-invariant sign
+function, zero precisely at multiples of $M$, has vanishing
+harmonic series. The criterion uses one local condition and a
+density at the origin. Once one such period exists, all sufficiently
+high exponents are governed by the single condition that
+$M=n^2$ with $n\equiv1\pmod{2g}$, where $g=\gcd_{p\in P}(p-1)$.
+Along these periods with $D=1+|P|$, both the loss in binary logarithmic count and the
+loss in freely prescribable signs are asymptotic to $D\log_2 M$.
+We prove a local limit formula on a wide range of boxes and show
+by an integer recurrence that the formula fails on some very long
+boxes. Finally, for such a prime set $P$ and $n$ supported exactly on $P$
+with all exponents sufficiently large, the period $(nq)^2$ with
+any odd prime $q\notin P$ is possible exactly when
+$q<n$ and $nq\equiv1\pmod{2g}$. This includes the range $n-q=O(1)$.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11M06. Secondary 11A25, 11B75, 60F05.\\
+\textit{Keywords.} Periodic harmonic series, divisor sums, local limits,
+prime factors, random signs.}
+
+\section{Statements and examples}\label{s:intro}
+
+Let $M>1$. We consider the functions $h$ of period $M$ satisfying
+\begin{equation}\label{basic}
+ \begin{gathered}
+ h(m)=0\quad(M\mid m),\qquad h(m)\in\{-1,1\}\quad(M\nmid m),\\
+ h(m)=h(\gcd(m,M)),\qquad
+              \lim_{Y\to\infty}\sum_{1\le m\le Y}h(m)/m=0 .
+ \end{gathered}
+\end{equation}
+Let $H(M)$ count these functions, with $h$ and $-h$ distinct.
+The zero set fixes the least period. Let $S(M)$ be the maximum
+number of nonzero gcd classes that can be chosen in advance so
+that \emph{every} prescription of their signs extends to a solution.
+We use $S(M)$ only if $H(M)>0$.
+
+Erd\H{o}s asked whether the harmonic sum could vanish for these
+signs without the gcd condition \cite[p.~430]{L}. For related nonvanishing
+results see \cite{O,CM,P,Bh}. A construction in \cite{Lu1}
+satisfies even the gcd condition. The minimum in the general
+problem and the minimum with gcd invariance are different
+\cite{Lu2,Lu3}. The latter is
+\begin{equation}\label{example}
+ M_0=n_0^2,\qquad
+ n_0=3\cdot43\prod_{3\le p\le37}p=478637609695245,
+\end{equation}
+the product being over primes. Also $H(M)>0$ requires at least
+twelve distinct prime factors \cite{Lu3}. These facts locate the
+first example. They do not describe how the solutions vary when
+the exponents or the set of primes change.
+
+Fix a finite set $P$ of $r\ge12$ odd primes. Write
+\[
+ P^x=\prod_{p\in P}p^{x_p},\quad M=P^e,\quad D=r+1,\quad
+ \alpha=\prod_{p\in P}(1-1/p),\quad g=\gcd_{p\in P}(p-1).
+\]
+We say that $P$ is \emph{admissible} if $H(P^e)>0$ for at least
+one vector of positive exponents. In statements about high
+exponents, the limit is $\min_p e_p\to\infty$, with $P$ fixed.
+Let $\tau$ denote the number of divisors. Logarithms without a
+subscript are natural.
+
+\subsection{A criterion and its consequences}
+
+Introduce the real random vector
+\begin{equation}\label{random}
+ X_P=\tfrac12\sum_{b\in\nn^r}\varepsilon_b V_b,\qquad
+ V_b=\alpha P^{-b}
+       \left(1,\left(\frac{1/(p-1)-b_p}{p}\right)_{p\in P}\right),
+\end{equation}
+where the signs are independent and fair. We will prove that
+$X_P$ has a smooth density $f_P$. The local condition is
+\begin{equation}\label{local}
+ \text{for every }p\in P\text{ there is }q\in P\setminus\{p\}
+                           \text{ with }p\nmid q-1 .
+\end{equation}
+
+\begin{theorem}\label{exist}
+The set $P$ is admissible if and only if \eqref{local} holds and
+$f_P(0)>0$. Positivity at zero passes from $P$ to every finite
+set of odd primes containing $P$. For admissible $P$ and all
+sufficiently high exponents,
+\begin{equation}\label{cong}
+ H(M)>0\quad\Longleftrightarrow\quad M=n^2,\quad n\equiv1\pmod{2g}.
+\end{equation}
+The necessity in \eqref{cong} holds at every exponent.
+\end{theorem}
+
+This separates a condition involving the real random series from
+an obstruction at a single prime. It gives no general finite test
+for $f_P(0)>0$. For example, every finite set containing the primes
+in \eqref{example} is admissible. The original local witnesses
+persist and no new odd prime divides the old gcd $g=2$.
+On the other hand, if $P$ consists of $3$ and primes congruent to
+$1$ modulo $3$, condition \eqref{local} fails.
+
+\begin{corollary}\label{countperiods}
+For admissible $P$ the number of $M\le x$ with prime set exactly
+$P$ and $H(M)>0$ is
+\[
+ \frac{(\log x)^r}{2^{r+1}r!\prod_{p\in P}\log p}
+                          +O_P((1+\log x)^{r-1}).
+\]
+\end{corollary}
+\begin{proof}
+Write $n=P^a$. Since $g$ is even, the condition on $n$ is that
+$\sum a_p(p-1)/g$ be even. Some coefficient is odd. Counting
+integer points in $\sum a_p\log p\le(\log x)/2$ by unit cubes
+and pairing along such a coordinate gives half the volume, up to
+the stated boundary term. Bounded-width strips along the faces,
+including all excluded low exponents, cost the same order.
+\end{proof}
+
+\subsection{Counting and prescribing signs}
+
+\begin{theorem}\label{entropy}
+For admissible $P$ let $M$ satisfy the square and congruence
+conditions of \eqref{cong}. As the exponents tend to infinity,
+without an aspect ratio restriction,
+\begin{equation}\label{first}
+ \tau(M)-\lgz H(M)\ \sim\ \tau(M)-S(M)\ \sim\ D\lgz M.
+\end{equation}
+Order the exponents as $m_1\le\cdots\le m_r$. There exists
+$c_P>0$ such that
+\begin{equation}\label{reg}
+          \log(2+m_r)\le c_P\,m_1\cdots m_{r-1}
+\end{equation}
+implies the more precise estimate
+\begin{equation}\label{exact}
+       H(M)=\big(g^2 f_P(0)+o(1)\big)2^{\tau(M)-1}M^{-D}.
+\end{equation}
+For each admissible $P$ there is also a sequence satisfying the
+square and congruence conditions, with every exponent tending
+to infinity, along which $H(M)M^D2^{1-\tau(M)}$ tends to zero
+or to infinity.
+\end{theorem}
+
+In particular, the factor $M^{-D}$ in the count measures the cost
+of the $D$ equations to first order even on the boxes where the
+constant in \eqref{exact} fails. The asymptotic for $S$ requires
+an extension construction. A large set of sign strings can have
+many fewer freely prescribable coordinates than its binary
+logarithmic size.
+
+\subsection{One prime of unrestricted size}
+
+\begin{theorem}\label{newprime}
+Let $P$ be admissible, $n=P^a$, and $\min a_p$ sufficiently large
+in terms of $P$. For every odd prime $q\notin P$,
+\begin{equation}\label{cutoff}
+               H((nq)^2)>0\quad\Longleftrightarrow\quad
+                     q<n,\qquad nq\equiv1\pmod{2g}.
+\end{equation}
+The forward implication holds for all positive exponents.
+\end{theorem}
+
+The core $n^2$ need not itself admit a solution.
+The number of primes allowed by \eqref{cutoff} is asymptotic to
+$n/(\vp(2g)\log n)$, by the prime number theorem for arithmetic
+progressions. For $n=n_0^k$ with $k$ sufficiently large,
+every new prime below $n$ congruent to $1$ modulo $4$ works.
+No larger prime works.
+
+For a fixed integer factor in place of $q^2$ we give two explicit
+congruences on a finite sign string in Theorem~\ref{boundary}.
+When $g=2$ this yields a result uniform in \emph{all} exponents
+on any fixed finite set of extra primes.
+
+\paragraph{Proof outline.}
+The harmonic sum gives a mass and one moment per prime.
+The resulting integer columns recur under multiplication by
+a prime. On the frequency torus the recurrences bound the volume
+where few factors of the characteristic function are small.
+A second use of the recurrences gives smoothness on the real
+side. A covering argument on a real surface then controls almost
+all the signs in long boxes. We use a local limit in a fixed
+low box to make the final correction integral. A finite integer
+transition matrix along an exceptionally long axis explains
+the limitation of the precise counting formula. For
+Theorem~\ref{newprime} the target may approach the edge of the
+real support. We place two divisor boxes of comparable mass at
+widely separated exponent vectors and exchange mass between them
+to impose several congruences at once.
+
+The results below have proofs independent of the construction
+in \cite{Lu3}. We use that paper for the numerical examples and
+for the prior exclusion of fewer than twelve primes. A restricted
+record \cite{An} mentions counterexamples in its public metadata.
+Its text was unavailable for comparison. We make no priority claim.
+
+\section{The integer columns}\label{s:jets}
+We include the calculation from \cite[Section~2]{Lu3} to specify
+the normalizations. Index a gcd class by $d=M/\gcd(m,M)$ and write $\epsilon_d$ for the value of $h$ on that class, with $\epsilon_1=0$. Thus $d=M$ is the class of units. For a
+prime $p\mid M$ and $d\mid M$ define
+\[
+ w_d=\vp(d),\qquad
+ j_p(d)=
+ \begin{cases}
+ \dfrac{\vp(d)}p\left(v_p(d)+\dfrac1{p-1}\right),&p\mid d,\\[4pt]
+ 0,&p\nmid d .
+ \end{cases}
+\]
+Here $\vp$ is Euler's totient. We use the signed sums
+\begin{equation}\label{SJ}
+ U=\sum_{d\mid M}w_d\epsilon_d,\qquad
+ J_p=\sum_{d\mid M} j_p(d)\epsilon_d .
+\end{equation}
+
+\begin{lemma}\label{equiv}
+The numbers $j_p(d)$ are integers. A table with the prescribed signs
+and gcd symmetry satisfies \eqref{basic} if and only if $U=0$ and $J_p=0$
+for every $p\mid M$.
+\end{lemma}
+\begin{proof}
+For $p^b\parallel d$ with $b\ge1$ the local factor in $j_p(d)$ is
+$p^{b-2}(b(p-1)+1)$, equal to 1 for $b=1$. The remaining factor
+is $\vp(d/p^b)$. Write $m=(M/d)v$ and use inclusion-exclusion for
+$(v,d)=1$. With $\mu$ the M\"obius function and $\ga$ Euler's constant,
+the contribution before multiplication by $\epsilon_d$ is
+\begin{align*}
+ M\sum_{\substack{m\le Y\\ M/(m,M)=d}}\frac1m
+ &=d\sum_{a\mid d}\frac{\mu(a)}a
+       \left(\log\frac{Yd}{Ma}+\ga\right)+O_M(Y^{-1})\\
+ &=w_d\left(\log Y+\ga-\log M+\log d+
+                       \sum_{p\mid d}\frac{\log p}{p-1}\right)
+                       +O_M(Y^{-1}).
+\end{align*}
+For the second line group the terms containing a given prime in
+$\sum_{a\mid d}\mu(a)\log(a)/a$. Summing the classes gives
+\begin{equation}\label{asym}
+ M\sum_{m\le Y}\frac{h(m)}m
+   =U(\log Y+\ga-\log M)+\sum_{p\mid M}pJ_p\log p+O_M(Y^{-1}).
+\end{equation}
+Convergence requires $U=0$. Unique factorization gives the linear
+independence of the logarithms of distinct primes over $\Q$, proving
+the assertion about the limit.
+\end{proof}
+
+Put
+\[
+ \begin{split}
+ F[d]&=(w_d,(j_p(d))_p),\qquad F(x)=F[P^x],\quad w(x)=\vp(P^x),\\
+ \sB_e&=\{x\in\nn^r:0\le x\le e,\ x\ne0\},\\
+ W_e&=\sum_{x\in\sB_e}F(x)=\left(M-1,\left(e_p M/p\right)_p\right).
+ \end{split}
+\]
+Inequalities on exponent vectors are coordinatewise. The total
+follows by telescoping the local factor
+$j_p(p^b)=b p^{b-1}-(b-1)p^{b-2}$. We use $\mathbf e_p$
+for a coordinate vector and $\mathbf e_0$ for the mass direction.
+The problem is to choose a subset of the columns with sum
+$W_e/2$, namely the columns with negative sign. The class of
+$d=1$ is always omitted unless specified otherwise.
+
+\subsection{The lattice}
+
+Let $u_p=(p-1)/g$ and $T(v)=\sum_p u_p v_p$.
+The lattice generated by $F(x)$ for all $x\ne0$ is
+\begin{equation}\label{lattice}
+       L=\{(m,v)\in\Z^D:m-gT(v)\equiv0\pmod{g^2}\}.
+\end{equation}
+Indeed for a divisor supported on two or more primes, its totient
+is divisible by $g^2$ and each moment by $g$. For a prime power
+$p^b$ the difference $w_{p^b}-(p-1)j_p(p^b)$ is zero for $b=1$
+and $(1-b)p^{b-2}(p-1)^2$ for $b\ge2$.
+Conversely the columns at $p$ have the moment coordinates of
+the standard basis, and
+\[
+        F[p^2]-(2p-1)F[p]=-(p-1)^2\mathbf e_0 .
+\]
+Thus the first two powers on each axis already generate $L$,
+of index $g^2$.
+
+Integrality of $W_e/2$ requires $e=2a$ since $M$ is odd.
+For any such $M=n^2$ put
+\begin{equation}\label{residual}
+ R_M=M-1-\sum_{p\in P}(p-1)e_p M/p
+                 \equiv g^2 T(a)\pmod{2g^2}.
+\end{equation}
+To see the congruence, expand $\prod_p(1+g u_p)^{2a_p}$.
+The constant and linear terms cancel in $R_M$. Cross terms of
+degree two have even coefficients and
+$\binom{2a_p}2 u_p^2\equiv a_p u_p\bmod 2$. Higher terms vanish
+since $g$ is even. Hence $W_e/2\in L$ is equivalent to
+$n\equiv1\bmod 2g$. If \eqref{local} fails at $p$, the only
+nonzero mass modulo $p$ in $\sB_e$ occurs at $d=p$.
+No sign choice can have zero mass. This proves both arithmetic
+necessities in Theorem~\ref{exist}. Even periods are excluded
+already by the odd number of nonzero residues.
+
+\subsection{Scaling the columns}
+
+For any nonnegative integer vector $e$ define
+\[
+  B_e(m,v)=P^{-e}\left(m,(v_p-e_p m/p)_p\right).
+\]
+Its determinant is $P^{-De}$. When $x$ is positive in every
+coordinate, $B_e F(x)=V_{e-x}$. On the entire box
+\begin{equation}\label{tail}
+  |B_eF(x)|\le C_P(1+\|b\|_1)P^{-b},\qquad b=e-x .
+\end{equation}
+This follows also on a face, since $x_p=0$ implies $b_p=e_p$.
+The upper bound is summable on $\nn^r$. In particular the
+centered sums of independent zero-one choices in the box
+converge after scaling to $X_P$ as $\min_p e_p\to\infty$, by coupling
+signs at each
+fixed $b$. The same holds on deleting points whose indicator
+in the $b$ coordinates converges pointwise, with the corresponding
+points removed in \eqref{random}. The Fourier transforms converge
+uniformly on compact sets.
+
+\section{Smooth densities after sparse deletions}\label{s:smooth}
+
+We will use two kinds of deletion. On the real side the following
+linear growth condition suffices. For a set $Z\subset\nn^r$ write
+$X_Z$ for the random series \eqref{random} with $Z$ deleted,
+and use
+\[
+ \Phi_Z(\xi)=\E\exp(2\pi i\langle\xi,X_Z\rangle)
+          =\prod_{b\notin Z}\cos(\pi\langle\xi,V_b\rangle).
+\]
+We write $f=f_P$ when no points are deleted.
+
+\begin{lemma}\label{smooth}
+If $\#\{b\in Z:\|b\|_1\le R\}\le C_0(1+R)$ for every $R\ge0$,
+then
+\[
+ |\Phi_Z(\xi)|\le C\exp\{-c(\log(2+|\xi|))^{r-1}\},
+\]
+with constants depending only on $P,C_0$. The law has a smooth
+density $f_Z$. Uniformly under the same bound, $f_Z\to f$ in
+supremum norm as the least distance of a deleted point from the
+origin tends to infinity.
+\end{lemma}
+\begin{proof}
+Use blocks at $b$ with all $b_p\ge1$, containing $b$ and
+$b-\mathbf e_p$ for each $p$. Put
+\[
+ Y_b=\left(\langle\xi,V_b\rangle,
+                (\alpha P^{-b}\xi_p)_p\right).
+\]
+The first coordinate at $b-\mathbf e_p$ equals $p$ times the
+first coordinate at $b$ plus the $p$-coordinate of $Y_b$.
+Consequently if all phases in the block have distance at most
+$\epsilon$ from integers, $Y_b$ has a representative modulo
+$\Z^D$ of norm at most $C_P\epsilon$. Call such a block good
+if it also avoids deletions.
+
+For $u\in\nn^r$ with $b\ge u$, the real recursion is
+\begin{equation}\label{A}
+ Y_{b-u}=A_uY_b,\qquad
+ A_u(s,z)=P^u\left(s+\sum_p u_p z_p/p,z\right).
+\end{equation}
+Here $u$ denotes a step vector only. For $u=\one=(1,\ldots,1)$
+take $\epsilon$ so small that $(1+\|A_{\one}\|)C_P\epsilon<1$.
+Then between good blocks at this step the small representatives
+satisfy the same equality over $\R$, because their discrepancy
+is integral and has norm less than one.
+
+For large $|\xi|$ take $t=\lfloor c_1\log(2+|\xi|)\rfloor$.
+Start at $b_0=\one+a$ with $0\le a_p<t$ and the last coordinate
+of $a$ fixed to zero. From each start use the blocks
+$b_0+j\one$ up to $j=\lceil C_1\log(2+|\xi|)\rceil$.
+All $t^{r-1}$ paths of block centers are disjoint. At the deepest
+block the real vector itself is small, by \eqref{tail} or the
+formula for $V_b$, for $C_1$ sufficiently large. If an entire
+path were good, the recursion would give the real vector small
+at $b_0$. Solving first for the $\xi_p$ and then for $\xi_0$
+would give $|\xi|\le \exp(C_2 t)$ for large $t$, a contradiction
+for $c_1$ sufficiently small.
+
+At most $O_{P,C_0}(\log(2+|\xi|))$ paths meet a deletion in any
+of their blocks. Each remaining bad phase can affect at most
+$D$ paths. This gives $\gg t^{r-1}$ factors bounded in modulus
+by $\cos(\pi\epsilon)<1$. The asserted decay and smoothness
+follow by Fourier inversion. For deletions escaping to infinity,
+the characteristic functions converge uniformly on compact sets
+by the summable bound. The uniform integrable majorant completes
+the proof.
+\end{proof}
+
+\section{The local limit on the lattice}\label{s:local}
+
+For a subset $Q_e$ of $\sB_e$ let $Z_e$ be the deleted points
+expressed in the coordinates $b=e-x$. Write
+$W(Q_e)=\sum_{x\in Q_e}F(x)$. We use the following two cases.
+\begin{enumerate}
+\item[(a)] $Q_e=\sB_e$ and \eqref{reg} holds.
+\item[(b)] $e=l\one$ with $l\to\infty$. The deleted points are
+all positive in the $x$ coordinates and lie on at most a fixed
+number of lines parallel to $\one$. The indicators of $Z_e$
+converge pointwise to that of $Z$.
+\end{enumerate}
+In case (a) take $Z=\varnothing$ and choose the constant $c_P>0$
+in \eqref{reg} sufficiently small in terms of $P$ alone, independently
+of admissibility. In (b) the lines can vary with
+$l$ and may have gaps. The limiting deletions satisfy the growth
+condition of Lemma~\ref{smooth}.
+
+\begin{theorem}\label{LLT}
+Suppose \eqref{local} holds. Let $\delta_x$ be independent,
+uniform on $\{0,1\}$. In either case, as $\min e_p\to\infty$,
+if $m=m_e\in L$ and $B_e(m-W(Q_e)/2)\to y$, then
+\begin{equation}\label{LLformula}
+ \PP\left(\sum_{x\in Q_e}\delta_x F(x)=m\right)
+                 =M^{-D}\big(g^2 f_Z(y)+o(1)\big).
+\end{equation}
+\end{theorem}
+
+\subsection{Volume of sets with few bad phases}
+
+On $\R^D/\Z^D$ the integrand for the probability is
+\[
+ G_e(\theta)=\exp(-2\pi i\langle\theta,m\rangle)
+       \prod_{x\in Q_e}\frac{1+\exp(2\pi i\langle\theta,F(x)\rangle)}2 .
+\]
+Let $h$ count the phases $\langle\theta,F(x)\rangle$ at distance
+greater than a small fixed $\epsilon$ from integers. Then
+$|G_e|\le\exp(-c h)$. A block at a positive $x$ contains $x$
+and all its positive coordinate successors $x+\mathbf e_p$,
+and is used only if these lie in $\sB_e$. It is good if all its
+points are retained and all its phases are good. On positive
+coordinates
+\[
+ F(x+\mathbf e_p)=pF(x)+w(x)\mathbf e_p,\qquad
+ Y_x=\left(\langle\theta,F(x)\rangle,(w(x)\theta_p)_p\right)
+                                      \pmod{\Z^D}.
+\]
+The matrices of \eqref{A} now send $Y_x$ to $Y_{x+u}$.
+At good blocks the representatives have norm $\le C_P\epsilon$.
+For both unit steps and the step $\one$ the representative
+recursion is exact over $\R$ between good blocks, by making
+$\epsilon$ small. The map $\theta\mapsto Y_x$ preserves Haar
+probability since its matrix is integral with nonzero determinant
+$w(x)^D$.
+
+First consider case (a). Reindex the coordinates in increasing
+order of exponent $m_i$, with primes $p_i$. Choose
+$1\le t_i\le\lfloor m_i/5\rfloor$, and put $T_*=\max t_i$.
+From each $x\in\prod_i[1,t_i]$ follow the same ordered list of
+positive unit steps with total displacement $e-2t$. Every block
+including the last one fits. A bad block lies on at most
+$rT_*+1$ paths. Indeed the coordinate sum of the start fixes
+the index of the block in the list and hence the whole start.
+At most $Dh$ blocks are bad. Some path therefore has at most
+\begin{equation}\label{badmarks}
+      b_*=\left\lfloor C_P h T_*/\prod_i t_i\right\rfloor
+\end{equation}
+bad blocks, with an appropriate fixed $C_P$.
+
+For a fixed start and a specified set of at most $b_*$ possible
+bad blocks, work backwards from the last block. If both endpoints
+of a step in direction $i$ are required to be good, there is at
+most one inverse branch in the small representatives, with
+Jacobian $p_i^{-D}$. For a step with a marked endpoint allow
+all branches. The full inverse image has the same Haar measure
+as the set being pulled back. This upper bound can be iterated
+by retaining only the constraints on the small representatives
+at the required good blocks. At most $2b_*$ steps lose their
+Jacobian saving. Thus the measure for this choice is at most
+\[
+      \prod_i p_i^{-D(m_i-2t_i)}(\max p_i)^{2Db_*}.
+\]
+If there are $N$ steps, at most $(N+2)^{b_*}$ lists of bad blocks
+are needed, by padding the increasing lists. The number of starts
+is at most $T_*^r$. Consequently for each integer $h$,
+\begin{equation}\label{vol}
+ M^D\,\vol\{\theta:h(\theta)=h\}
+       \le\exp\{C'_P(T_*+b_*\log(2+m_r))\}.
+\end{equation}
+
+Put $d_i=\lfloor m_i/5\rfloor$ and set
+$t_i=\min(d_i,T_*)$ with $1\le T_*\le d_{r-1}$. Then
+\[
+       \prod_i t_i/T_* = R(T_*)=\prod_{i<r}\min(d_i,T_*).
+\]
+If possible take the least $T_*$ with $R(T_*)>C_P h$,
+using the constant from \eqref{badmarks}. Now $b_*=0$.
+For $T_*\le d_1+1$ we have $T_*\ll_P(1+h)^{1/(r-1)}$.
+For larger $T_*$,
+\[
+      (T_*-1)d_1^{r-2}\le R(T_*-1)\le C_P h .
+\]
+If there is no such $T_*$, take $T_*=d_{r-1}$. Then
+$h\gg_P m_1\cdots m_{r-1}$, $T_*/h\ll_P d_1^{-(r-2)}$,
+and $b_*\ll_P h/(m_1\cdots m_{r-1})$.
+Choose $c_P$ in \eqref{reg} sufficiently small, and then $m_1$
+sufficiently large. In this last case the exponent in \eqref{vol}
+is at most $ch/2$, with $c$ from $|G_e|\le\exp(-ch)$.
+In all cases we obtain
+\begin{equation}\label{voltail}
+ \lim_{H\to\infty}\limsup_{\min e_p\to\infty}
+               M^D\int_{h>H}|G_e(\theta)|\dd\theta=0.
+\end{equation}
+For fixed $H$ and $h\le H$ the path above can be taken entirely
+good, with start and end at bounded distances from the respective
+corners.
+
+In case (b), use starts $x_0=\one+a$ with $0\le a_i<t$ and
+$a_r=0$. Use the displacement $(l-2t)\one$ in steps of $\one$.
+A deleted line meets only a bounded number of the paths, including
+neighboring points in a block. Indeed the starts are on distinct
+lines parallel to $\one$, and there are only $D$ translates
+to consider. With $t\asymp(1+h)^{1/(r-1)}$, increasing the
+constant to allow for the fixed number of lines, there is a
+completely good path when $4t<l$. As in \eqref{vol}, the measure
+after multiplication by $M^D$ is at most $\exp(Ct)$. For $4t\ge l$
+the same bound follows by increasing $C$ and using measure at
+most one. This proves \eqref{voltail} and the bounded-distance
+assertion also in case (b).
+
+\subsection{Possible centers and their elimination}
+
+Fix $H$ and $h\le H$. On the good path just found, lift $\theta$
+to $\R^D$ and write $Y_{x_0}$ as an integer vector plus a small
+representative. Solve the integer part back to a rational vector
+$\beta$ by the matrix of the map to $Y_{x_0}$. Modulo $\Z^D$
+only finitely many $\beta$ are possible, since $x_0$ is bounded.
+Along the path the real vector obtained from $\theta-\beta$
+is exactly the small representative. At the last point $x_*$,
+\[
+ w(x_*)\asymp_{P,H} M,\qquad
+ \frac{j_p(P^{x_*})}{w(x_*)}-\frac{e_p}p=O_{P,H}(1).
+\]
+First solve the last $r$ coordinates, then the mass coordinate.
+Thus
+\begin{equation}\label{centers}
+                   \theta=\beta+B_e\trans\xi,\qquad
+                   |\xi|\le C_{P,H}.
+\end{equation}
+Constants in case (b) may additionally depend on the number of
+deleted lines. Using the last point here is important when one
+exponent is very large.
+
+Suppose $\beta$ fails to annihilate $L$ modulo one. On a generator
+$F[p]$ or $F[p^2]$ the rational phase has a nonzero component
+of prime-power order for some prime $\ell$. Along a positive
+$p$-axis the column recurrence is
+\[
+      F[p^{j+2}d]=2pF[p^{j+1}d]-p^2 F[p^jd]
+                   \qquad (j\ge1,\ p\nmid d).
+\]
+If $\ell\ne p$ this recurrence is invertible on the finite
+$\ell$-group of phases, giving infinitely many nonintegral
+phases. For $\ell=p$, take $q$ from \eqref{local}. For the
+offending divisor $d=p$ or $p^2$,
+\[
+ \begin{split}
+ F[dq]&=(q-1)F[d]+w_d\mathbf e_q,\\
+ F[dq^2]&=q(q-1)F[d]+(2q-1)w_d\mathbf e_q .
+ \end{split}
+\]
+The determinant $(q-1)^2$ is a unit modulo $p$. A nonzero
+$p$-component survives at one of these two points, and now the
+$q$-recurrence is invertible on it. This again gives infinitely
+many nonintegral phases. All points used have at most two prime
+factors in their support and avoid the deletions in (b).
+
+At any fixed finite list of these points the perturbation in
+\eqref{centers} tends uniformly to zero on bounded $\xi$ sets.
+The distances of nonintegral phases at $\beta$ are bounded below
+by the reciprocal of its denominator. Taking arbitrarily many
+fixed points proves that $|G_e|$ tends uniformly to zero there.
+There remain precisely the $g^2$ elements of the annihilator
+of $L$. For each of them the integrand agrees exactly with
+$G_e(B_e\trans\xi)$ since $m\in L$. On compact sets this tends to
+\[
+             \exp(-2\pi i\langle\xi,y\rangle)\Phi_Z(\xi).
+\]
+To conclude, include the entire annihilator in the finite list in
+\eqref{centers} and use a common radius at least $H$. For fixed
+$H$ these ellipsoids are disjoint modulo one for large exponents.
+Their complement is covered by \eqref{voltail}. Their common
+Jacobian is $M^{-D}$. Letting $H$ increase and using
+Lemma~\ref{smooth} proves Theorem~\ref{LLT}. In case (a), taking $m=W_e/2$
+gives \eqref{exact} whenever the lattice condition holds.
+
+\section{Why an aspect ratio condition occurs}\label{s:counter}
+
+Fix $p\in P$ and freeze all exponents except its own. Put
+$M=p^a Q$, $t=\tau(Q)$, and
+\[
+             A=pI+\mathbf e_p\mathbf e_0\trans .
+\]
+For $d\mid Q$ and $j\ge1$, $F[p^j d]=A^{j-1}F[pd]$.
+Let $X_0$ be the signed sum of $F[d]$ for $1<d\mid Q$.
+For each $j\ge1$ let $X_j$ be a signed sum of the $t$ columns
+$F[pd]$, $d\mid Q$. Signs in different layers are chosen
+separately. We need
+\[
+           X_0+X_1+A X_2+\cdots +A^{a-1}X_a=0.
+\]
+Set $Y_0=X_0$ and $Y_j=A^{-1}(Y_{j-1}+X_j)$. The condition
+is $Y_a=0$. If it holds then all states are integral by backward
+induction. Forward iteration shows they lie in a fixed finite
+box depending on $Q$, since
+$\|A^{-1}\|_\infty=1/p+1/p^2<1$ and the $X_j$ are bounded.
+Thus with an integer transition matrix $U$ and an initial row
+vector $v$ counting multiplicities,
+\[
+                      H(p^a Q)=v U^a e_{\rm zero},
+\]
+where the column selects the zero state. A transition to a
+nonintegral state is discarded.
+
+Take all exponents in $Q$ divisible by four and $a=4n$. The
+square and congruence conditions hold, since
+$p'^2\equiv1\bmod 2g$ for every $p'\in P$. The ratio in $n$
+predicted by the main scale of \eqref{exact} is
+$R=2^{4t}/p^{4D}$, a nonintegral rational. It cannot be a root
+of the monic integer characteristic polynomial
+$B(z)=\sum_j b_j z^j$ of $U^4$. With
+$c_n=H(p^{4n}Q)/R^n$, Cayley--Hamilton gives
+\[
+                      \sum_j b_j R^j c_{n+j}=0 .
+\]
+If $c_n$ were eventually bounded above and bounded away from
+zero, summing this equality from a fixed index to $N$ would give
+$B(R)\sum_{n\le N}c_n=O_Q(1)$, a contradiction.
+The normalization in Theorem~\ref{entropy} differs from $c_n$
+only by the positive factor $Q^D2^{1-t}$. For each $j$ set the
+other exponents equal to $4j$, and then pick $n\ge j$ with $\log n\ge j^r$ so the
+normalization is outside $[1/j,j]$. A subsequence proves the
+last assertion of Theorem~\ref{entropy}. This argument imposes
+no limit theorem on a box of fixed cross section.
+
+\section{Approximating real vectors with signs}\label{s:nets}
+
+In this section $w=(\log p)_{p\in P}$. Fix the surjective linear map
+$\pi x=(x_i-x_r)_{i<r}$ with kernel $\R\one$.
+Then $(\pi,w\cdot)$ is an isomorphism. Consider the surface
+\[
+          G(y,t)=\exp(t)(1,y,t),\qquad y\in\R^{r-1},\quad |t|<1 .
+\]
+We will use a net made of sums in which every term has sign
+$+1/2$ or $-1/2$.
+
+\begin{lemma}\label{place}
+Given finitely many points $(y_i,t_i)$ in this parameter domain,
+one can approximate them to any fixed accuracy by
+$(\pi q_i/V,w\cdot q_i)$ with $q_i\in\Z^r$ distinct and a common
+arbitrarily large $V$. A prescribed residue class for the first
+coordinate of each $q_i$ modulo a fixed positive integer is
+allowed. One can require all $\|\pi q_i\|$ to exceed a prescribed
+constant.
+\end{lemma}
+\begin{proof}
+Perturb the parameters slightly so that the $t_i$ are distinct
+and $y_i\ne0$. Solve $\pi z_i=y_i$, $w\cdot z_i=0$, multiply
+by $V$ and round in the allowed classes. The remaining corrections
+to the scalar products lie in a fixed bounded interval. For modulus
+$m$, the subgroup generated by $m\log p_1$ and $\log p_2$ is
+dense in $\R$ by unique factorization. A finite subcover of the
+interval gives integer corrections of bounded size for the
+desired accuracy. These affect the rescaled projections by
+$O(1/V)$. Separate the $t_i$ by more than twice the final
+scalar product errors.
+\end{proof}
+
+\begin{lemma}\label{surface}
+Fix $\eta>0$ and $C_*>0$. For all sufficiently large real $A$
+put
+\[
+ b=\log A,\qquad \rho=1/(C_* A(1+b)).
+\]
+One can choose
+\[
+             n\le(1+\eta)D\lgz A+O_{\eta,P,C_*}(1)
+\]
+points $G_i$ on the surface so that the sums
+$\sum_i\pm G_i/2$ form a $\rho$-net of the unit ball. The
+points can be of the form $G(\pi q_i/V,w\cdot q_i)$ as in
+Lemma~\ref{place}.
+\end{lemma}
+\begin{proof}
+Choose $W=G(y,t)$ with a smooth parameter density supported
+in a bounded open box, positive in a smaller box. Use Fourier
+phase $\exp(i\langle\xi,x\rangle)$ for this proof and write
+$\phi$ for its characteristic function. The matrix
+$\E(WW\trans)$ is positive definite. Also $|\phi(\xi)|<1$
+for $\xi\ne0$, since no nonzero linear functional on the
+surface is constant on an open patch. We have $\phi(\xi)\to0$
+as $|\xi|\to\infty$. Indeed the sum map of two points has full
+differential rank whenever $t_1\ne t_2$, since the normals are
+$(-(1+t_i),0,1)$. On this full-measure set complete the sum
+map locally to a change of variables. A countable cover and
+Fubini give absolute continuity of the sum. Apply the
+Riemann--Lebesgue lemma to $\phi^2$.
+
+Take $n_0=\lceil(1+\eta)D\lgz A\rceil$ independent copies $W_i$.
+Conditional on the points, let $\mu$ be the law of their
+independent signed half-sum. Then
+\begin{equation}\label{planch}
+ \widehat\mu(\xi)=\prod_i\cos(\langle\xi,W_i\rangle/2),
+ \qquad
+ \E|\widehat\mu(\xi)|^2=\left(\frac{1+\Re\phi(\xi)}2\right)^{n_0}.
+\end{equation}
+Smooth $\mu$ by a smooth probability kernel supported on the
+ball of radius $\rho/4$, obtained by scaling one fixed kernel.
+Split the inverse transform at a fixed small radius $c_0>0$.
+With probability tending to one the eigenvalues of
+$\Sigma=\sum_i W_i W_i\trans/(4n_0)$ lie in a fixed compact
+subinterval of $(0,\infty)$. On this event the low frequency
+part is bounded below by $c n_0^{-D/2}$ on any previously
+fixed ball, for large $A$. Indeed, with $z=\sqrt{n_0}\xi$
+the cosine product is
+\[
+        \exp(-z\trans\Sigma z/2+O(|z|^4/n_0))
+\]
+on bounded $z$ sets. Throughout the low frequency region it is
+bounded by $\exp(-c'|z|^2)$ if $c_0$ is small. The kernel factor
+tends to one on bounded $z$ sets. This proves the assertion by
+comparison with the Gaussian inverse transform at $x/\sqrt{n_0}$,
+uniformly for the indicated matrices.
+
+For the remaining part $h$, Plancherel and \eqref{planch} give
+\[
+ \E\|h\|_2^2\le C_R q_R^{n_0}
+      +C\rho^{-D}((1+\delta)/2)^{n_0}\le C' A^{-c_2}.
+\]
+Here first take $\delta>0$ so small that
+$(1+\eta)\lgz(2/(1+\delta))>1$, then take $R$ large enough
+that $|\phi|\le\delta$ beyond $R$. On $c_0\le|\xi|\le R$
+one has $q_R=\sup(1+\Re\phi)/2<1$. The squared norm of the
+kernel contributes $O(\rho^{-D})$. We can thus realize the
+low frequency event and $\|h\|_2^2\le A^{-c_2/2}$ together.
+Where the distance to all the sums is larger than $\rho/4$
+the smoothed function vanishes. Inside the fixed ball the
+volume missed by the sums at this radius is therefore
+$O(n_0^D A^{-c_2/2})\le A^{-c_3}$ for some $c_3>0$.
+
+To cover the remaining points choose two small parameter boxes
+at distinct $t$ values. For independent surface points $U,V$
+drawn there with bounded densities in the parameters, $U+V$
+has a bounded density and bounded support. Shrink the boxes
+so that one full-rank minor gives a change of variables with
+bounded inverse Jacobian, and integrate out the remaining
+bounded coordinates. The fixed ball above is chosen with radius
+greater than $2+\sup|U+V|$.
+
+Add $L_0$ independent groups of four points $U,U,V,V$. Each
+group can contribute either zero or $U+V$ by actual half-sign
+choices. For a point $x$ of a $\rho/4$-net of the unit ball,
+the probability that every shifted point $x-U-V$ misses is
+at most $(C A^{-c_3})^{L_0}$. There are $O(\rho^{-D})$
+net points. Choosing $c_3L_0>D+1$ makes the union bound less
+than one. Use one successful shift and set the other groups
+to their zero sums. Finally apply Lemma~\ref{place} to all
+points individually, including repetitions, so the total
+perturbation is at most $\rho/4$. This leaves the required
+accuracy and costs only $4L_0$ extra signs.
+\end{proof}
+
+\section{Positive density at zero}\label{s:positive}
+
+\begin{proposition}\label{positive}
+If $P$ is admissible then $f_P(0)>0$. If $f_P(0)>0$,
+positivity holds for every finite superset of odd primes.
+\end{proposition}
+\begin{proof}
+Take a solution $h$ at $N=P^E$. For each $k$ a solution at
+$N^k$ is
+\[
+       h_k(m)=\sum_{\substack{0\le j<k\\N^j\mid m}}
+                      (-1)^j h(m/N^j).
+\]
+At most one summand is nonzero, gcd invariance is preserved,
+and each summand has zero harmonic sum by substitution.
+For fixed $b=kE-x$, where $P^x$ indexes the gcd class,
+the sign stabilizes as $k$ increases.
+It is $(-1)^j$ times the original sign at the valuations of
+$m/N^j$ truncated to $E$, where $j=\min_p\lfloor b_p/E_p\rfloor$.
+Denote it by $s_b$. From \eqref{tail} and the identities for
+$h_k$ we get
+\begin{equation}\label{zeroword}
+                        \sum_b s_b V_b=0 .
+\end{equation}
+It remains to get a neighborhood in a suitable set of sums.
+Membership of zero in the support alone would be insufficient.
+
+Apply a fixed invertible map replacing $V_b$ by
+$V'_b=P^{-b}(1,-b)$. Let $d$ be a large even multiple of $E$,
+and set $A=P^d$. The signs $s_b$ are constant on $b+j d$.
+For a large integer vector $c$ and $V\ge1$, transform by
+\[
+   (m,v)\longmapsto
+   P^c\left(m,\pi(v+cm)/V,w\cdot(v+cm)\right).
+\]
+At $b_i=c-q_i$ the image of $V'_{b_i}$ equals
+$G(\pi q_i/V,w\cdot q_i)$. Moving by $d$ applies the same map
+to each image,
+\[
+ \mathcal T(m,y,z)=A^{-1}\left(m,y-(\pi d)m/V,z-(\log A)m\right).
+\]
+We have $\|\mathcal T\|<1$ and
+$\|\mathcal T^{-1}\|\le C_P A(1+\log A)$, uniformly in $V$.
+
+We can specify the initial signs $s_{b_i}$ arbitrarily when
+placing the points. Fix the residue of $c_1$ modulo $2E_1$.
+Choose the residue of $q_{i,1}$ so $b_{i,1}$ is either $0$ or
+$E_1$ modulo $2E_1$. After placement take $c_1$ sufficiently
+large, then all other $c_p$ so large that the first coordinate
+alone determines $j$ and all other valuations after division
+are at least $E_p$. After division by $N^j$, the truncated
+valuation vector is $(0,E_2,\ldots,E_r)$ in either case.
+The original sign in both cases is that
+of $d'=p_1^{E_1}$ in the original divisor table. The parity
+of $j$ supplies either sign. The rays are disjoint since
+$|w\cdot q_i|<1$, $\log A>2$ and the $q_i$ are distinct.
+
+Take a net as in Lemma~\ref{surface} with accuracy much smaller
+than $1/(C_PA(1+\log A))$. Replace each point by two points
+with opposite prescribed initial signs. By choosing exactly
+one from each pair, their signed subset sums approximate twice
+the original half-sums. Use Lemma~\ref{place} with the required
+residues for both copies and allow a sufficiently small total
+perturbation. We obtain a subset-sum net on the unit ball of
+radius less than $1/\|\mathcal T^{-1}\|$. Changing signs in
+\eqref{zeroword}, with the factor $1/2$ in \eqref{random},
+changes the sum by the negative of such signed subset sums.
+A global minus sign leaves the net property unchanged.
+
+Given any target of norm at most one, choose changes at the
+initial points and apply $\mathcal T^{-1}$ to the error. The
+new target is again in the unit ball. Iteration on successive
+layers of the rays makes the final error tend to zero.
+Thus the contribution of these finitely many rays has support
+containing a neighborhood of its value at the word $s$.
+Every infinite sign choice belongs to the support since the
+series converges absolutely and all finite cylinders have positive
+probability. By Lemma~\ref{smooth} the remaining terms have a
+continuous density and their support contains the opposite value.
+There is a point of strictly positive density in any neighborhood
+of this opposite value. Integrating over the ray contribution
+now gives $f_P(0)>0$.
+
+For the second assertion it is enough to adjoin a single prime
+$q$. Use the equivalent coordinates $P^{-b}(1,b)$ in the old
+space and the corresponding coordinates in the new space.
+The terms with new exponent $j$ are independent copies of the
+old random vector under the maps
+$(m,v)\mapsto q^{-j}(m,v,jm)$. Adding layers $0$ and $1$
+is a surjective linear map on two copies. Their product density
+is positive near zero, so the pushforward density is bounded
+below there, by integration over a small fiber neighborhood.
+The other layers have zero in their joint sum support.
+Convolution proves positivity for the enlarged prime set.
+\end{proof}
+
+\section{A uniform integral extension theorem}\label{s:extension}
+
+For $Q_e=\sB_e$ the next assertion removes the aspect ratio
+condition from the existence part of Theorem~\ref{LLT}.
+It also provides the freedom of signs needed in
+Theorem~\ref{entropy}.
+
+\begin{theorem}\label{fill}
+Suppose \eqref{local} holds and $f_P(0)>0$. Let $K$ be a
+compact subset of $\{y:f_P(y)>0\}$. For all sufficiently high
+exponents, every $m\in L$ with
+\begin{equation}\label{K}
+                        B_e(m-W_e/2)\in K
+\end{equation}
+is a subset sum of the columns of $\sB_e$. For each $\eta>0$
+one can prescribe membership on a fixed set of at least
+\[
+          \tau(M)-(1+\eta)D\lgz M-O_{P,K,\eta}(1)
+\]
+positions, with an extension to \emph{every} such $m$ for every
+prescription. The set may depend on $e$.
+\end{theorem}
+
+\begin{proof}
+Use signs $\sigma_x=+1$ for omitted and $-1$ for selected
+columns. The desired sum of signed half-columns is
+$z=W_e/2-m$. We must cancel the residual
+$\sum_x \sigma_x F(x)/2-z$. Two transformations will be useful:
+\[
+ \begin{split}
+ C(m',v)&=\alpha^{-1}\left(m',(p v_p-m'/(p-1))_p\right),\\
+ \Psi_a(u,v)&=P^{-a}\left(u,\pi(v-au)/V,w\cdot(v-au)\right).
+ \end{split}
+\]
+For $x$ positive, $C F(x)=P^x(1,x)$. Thus a block of positions
+$x=a+q_i$ yields exactly the surface points in the coordinates
+$\Psi_a C$. If $a'=a+\Delta$ with $\Delta\ge0$ and
+$b\le w\cdot\Delta\le b+C_1$, then
+\[
+ \Psi_a\Psi_{a'}^{-1}(u,y,t)=
+       P^\Delta(u,y+\pi\Delta\,u/V,t+(w\cdot\Delta)u).
+\]
+Its norm is at most $C_2 A(1+b)$ for $A=\exp b$, taking
+$C_1=w\cdot\one$, with $C_2$ depending only on $P,\pi$.
+Use Lemma~\ref{surface} with $\eta/2$ in place of $\eta$,
+$C_*>2C_2$, and $A$ large enough that $b>2$ and
+\begin{equation}\label{blockcost}
+                         n\le(1+\eta)D\lgz A .
+\end{equation}
+The constants and offsets chosen next are fixed independently
+of $e$. Blocks are disjoint when successive center increments
+are as above since $|w\cdot q_i|<1$.
+
+\paragraph{An initial family and a low box.}
+Set $h=\lceil b/(w\cdot\one)\rceil$ and plan the infinite
+initial sequence $a_j=a_0+jh\one$, $j\ge0$, with $a_0$
+a multiple of $\one$ large enough that $a_0+q_i$ are all
+positive. For any such sequence of blocks, including the
+continuation towards $e$ described below, the number of block
+points within $\ell^1$ distance $R$ below the upper corner
+is at most $C_P n(1+R)$. Indeed center scalar products are
+separated by at least $b$ and offsets contribute less than one.
+The same linear bound holds for the limiting deletions from
+a cube used below. By Lemma~\ref{smooth} there is an $R_0$
+such that deletions under this bound at distance at least
+$R_0$ leave the density positive on $K\cup(-K)\cup\{0\}$.
+Use the freedom in Lemma~\ref{place} to ensure
+$\|\pi q_i\|>\|\pi\|R_0$ for every $i$. This choice is made
+after the number of points and the bound for deletions are
+fixed. For a cube of side $l$, the projection of
+$l\one-a_j-q_i$ is $-\pi q_i$, so these points are far enough
+from the upper corner of every cube.
+
+From the nonzero positions of $[0,l]^r$ remove every point of
+the initial infinite block sequence in that cube, including
+points of partial blocks. Call the remaining positions $B$.
+For $l$ tending to infinity through multiples of $h$, the
+deletions viewed from $l\one$ stabilize pointwise. Indeed for
+fixed $b'$ the equation $b'+q_i=l\one-a_0-jh\one$ has a
+fixed congruence condition and eventually a stable condition
+$j\ge0$. Case (b) of Theorem~\ref{LLT} applies with positive
+limiting density at zero.
+
+Choose and fix $l$ so large that \emph{every} vector of the form
+\begin{equation}\label{low}
+       W(B)/2+R\in L,\qquad \|\Psi_{a_0} C R\|\le1
+\end{equation}
+is a subset sum on $B$. Indeed $R$ is in a fixed compact set
+and $B_{l\one}R$ tends uniformly to zero there. A sequence of
+failures would contradict \eqref{LLformula}. No condition on
+$W(B)/2$ by itself is used.
+
+\paragraph{Connecting the blocks to the upper corner.}
+Use the initial sequence through a fixed index where every
+center coordinate exceeds $l+1+\max_i\|q_i\|_\infty$.
+Choose a fixed large integer $L_0$ so that
+$L_0>\max_i\|q_i\|_\infty+R_0+1$.
+For all sufficiently high $e$, follow positive unit steps from
+this last center to $e-L_0\one$. Record a new center whenever
+the scalar product increment since the last recorded center
+first reaches $b$. Ignore a final increment less than $b$.
+This gives centers through $a_J$ with all required spacings
+and $\|e-a_J\|_1\le rL_0+b/\min_p w_p$.
+All blocks are inside the positive box, disjoint from $B$
+and sufficiently far from the upper corner.
+
+Delete precisely these block positions in the upper corner
+coordinates of the infinite series. The remaining density is
+positive at $B_e z$ by the choice of $R_0$. The support is
+the compact image of all sign choices, so one infinite word
+attains that point. Freeze its signs on the nonblock positions
+at distance at most $T_0$ from $e$, for a sufficiently large
+constant $T_0$. For high exponents these do not meet $B$.
+The frozen positions, the blocks and $B$ are independent of
+both the target and the prescription. Only the values on the
+frozen positions can depend on the target at this stage.
+Prescribe the signs arbitrarily at every remaining position
+outside $B$ and outside the blocks.
+
+\paragraph{Filling the reserved positions.}
+Let $R$ be the sum of the half-columns already assigned, minus
+$z$. Then $\|\Psi_{a_J} C R\|\le1$ if $T_0$ was chosen large
+enough. Indeed $\|B_eR\|$ is bounded by a constant times the
+tail in \eqref{tail}, and $\Psi_{a_J} C B_e^{-1}$ is bounded
+since it depends on $e$ only through $e-a_J$. At each block
+in decreasing order choose its signs so the updated residual
+has norm at most $\rho$ in that block's coordinates.
+The preceding block then sees norm at most one. After block
+zero we are in \eqref{low}, since
+\[
+       W(B)/2+R=m-\sum_{\substack{x\notin B\\\sigma_x=-1}} F(x)
+                       \ \in L .
+\]
+Selecting the subset on $B$ supplied by \eqref{low} cancels the
+residual exactly. The sign convention in this equality is what
+allows an arbitrary lattice target.
+
+At most $1+\log M/\log A$ blocks have been used. The low box,
+the frozen upper positions and the zero position together cost
+only a bounded number of positions for fixed $P,K,\eta$.
+Equation \eqref{blockcost} gives the result.
+\end{proof}
+
+Taking $m=W_e/2$ proves sufficiency in \eqref{cong}. If just
+\eqref{local} and $f_P(0)>0$ are known, all exponents may be
+taken large and divisible by four. Together with
+Proposition~\ref{positive} and Section~\ref{s:jets} this proves
+Theorem~\ref{exist}.
+
+\section{An upper bound for the count at arbitrary exponents}
+\label{s:entropy}
+
+We finish Theorem~\ref{entropy}. Theorem~\ref{fill} gives the
+required lower bound on $S(M)$, and $S(M)\le\lgz H(M)$.
+For the opposite estimate we expose independent signs in nested
+boxes, from the outside inwards. Fix $A$ large, $b=\log A$.
+Walk from $e$ down towards a fixed sufficiently high vector
+$l\one$ by negative unit steps. Record each exponent where the
+decrease of the scalar product with $w$ since the last record
+first reaches $b$, starting with the record $e$. Each recorded
+decrease is at most $b+w\cdot\one$. Leave an unused increment
+less than $b$ at the lower end. Each step from $a$ to
+$a-\Delta$ leaves a smaller box, with
+\[
+ B_a=T_\Delta B_{a-\Delta},\qquad
+ T_\Delta(s,v)=P^{-\Delta}(s,(v_p-\Delta_p s/p)_p).
+\]
+All scaled signed half-sums in any inner box lie in a common
+fixed ball $K_0$ by \eqref{tail}.
+
+Given the previously exposed signs, a necessary condition for
+a solution is that the signed half-sum in the new outer layer,
+in $B_a$ coordinates, lie in a translate $z+T_\Delta K_0$.
+The corresponding infinite random series splits into
+\[
+                   X_P=Y_\Delta+T_\Delta X',
+\]
+where $Y_\Delta$ consists of $b'$ failing $b'\ge\Delta$
+coordinatewise, and $X'$ is an independent copy of $X_P$.
+Couple the finite outer layer with $Y_\Delta$ by using the
+same signs at matching positions. By \eqref{tail} their
+difference, after applying $T_\Delta^{-1}$, has norm at most
+one for sufficiently large $l=l(P,A)$. Here $A$ is fixed and
+only finitely many displacements occur. The necessary event
+therefore implies
+\[
+             X_P\in z+T_\Delta(K_0+\mathbb B+\supp X_P),
+\]
+where $\mathbb B$ is the unit ball. This implication holds for
+all values of the independent $X'$. The bounded density gives
+a conditional probability at most $C_P(P^\Delta)^{-D}$, with
+$C_P$ independent of $A$ and $z$.
+
+Multiplying the bounds in exposure order, conditioning only on
+previously exposed signs, gives
+\[
+ \tau(M)-1-\lgz H(M)
+ \ \ge\ D\lgz M-O_P(\log M/\log A)-O_{P,A}(1).
+\]
+Indeed the displacements account for all but a bounded amount
+of $\log M$ for fixed $A$. Let the exponents tend to infinity,
+then let $A$ increase. This proves \eqref{first}.
+
+\section{Fixed additional factors}\label{s:boundary}
+
+In the rest of the paper $P$ is admissible,
+$A=n^2=P^{2a}$, $e=2a$, and the exponents $a_p$ are high.
+Recall $T(v)=\sum_p (p-1)v_p/g$ and $R_A$ in \eqref{residual}.
+The following signed version of Theorem~\ref{fill} is useful.
+The sum $(U,V)$ of the signed columns on $d\mid A$, $d>1$,
+necessarily satisfies
+\begin{equation}\label{signed}
+ U\equiv0\bmod 2,\qquad V\equiv0\bmod2,\qquad
+                 U-gT(V)\equiv R_A\pmod{2g^2}.
+\end{equation}
+These conditions are sufficient if $B_e(U,V)/2$ lies in a
+fixed compact subset of $\{f_P>0\}$. Indeed the negative
+columns must sum to $(W_e-(U,V))/2$, and $f_P$ is even.
+If $d=1$ is included with a prescribed sign $\epsilon$, replace
+$U$ by $U-\epsilon$ here.
+
+\begin{theorem}\label{boundary}
+Fix an odd square $Q$ relatively prime to $\prod_{p\in P}p$.
+For all sufficiently high $a$ we have $H(AQ)>0$ if and only if
+there are signs $\epsilon_h$ for $1<h\mid Q$ satisfying
+\begin{equation}\label{outside}
+ \begin{aligned}
+ \sum_{1<h\mid Q}j_q(h)\epsilon_h&\equiv0\pmod{2g}
+                                      &&(q\mid Q\ \text{prime}),\\
+ \sum_{1<h\mid Q}\vp(h)\epsilon_h+Q R_A&\equiv0\pmod{2g^2}.
+ \end{aligned}
+\end{equation}
+The conditions are necessary at all exponents. If $g=2$ and
+$\mathcal Q$ is any fixed finite set of odd primes disjoint from
+$P$, then uniformly over all squares $Q$ supported on
+$\mathcal Q$, including $1$, we have for sufficiently high $a$
+\[
+                 H(AQ)>0\quad\Longleftrightarrow\quad
+                              n\sqrt Q\equiv1\pmod4 .
+\]
+\end{theorem}
+\begin{proof}
+Write a divisor as $dh$, $d\mid A$, $h\mid Q$. For each $h$ use
+$(U_h,V_h)$ for the signed sum of the \emph{core} columns $F[d]$,
+including the sign $\epsilon_h$ at $d=1$ with $\epsilon_1=0$.
+By multiplicativity at relatively prime arguments the equations
+are
+\begin{equation}\label{joint}
+   \sum_{h\mid Q}\vp(h)(U_h,V_h)=0,\qquad
+   \sum_{h\mid Q}j_q(h) U_h=0\quad(q\mid Q\ \text{prime}).
+\end{equation}
+From \eqref{signed}, $V_h$ is even and
+$U_h-gT(V_h)\equiv R_A+\epsilon_h\bmod 2g^2$.
+Thus $U_h\equiv\epsilon_h\bmod 2g$, giving both necessities.
+
+For sufficiency set $U_h=\epsilon_h$ for $h>1$, then subtract
+$\sum_{h\mid Q}j_q(h)\epsilon_h$ from $U_q$ for each prime
+$q\mid Q$. The second equations in \eqref{joint} now hold
+because $j_q(q')$ on primes is the identity matrix. Each
+$U_h$ retains its required residue modulo $2g$. For $h>1$
+choose $V_h=2v_h$ with bounded entries such that
+\[
+             T(v_h)\equiv (U_h-\epsilon_h-R_A)/(2g)\pmod g.
+\]
+The coefficients of $T$ have gcd one, so this is possible. Set
+\[
+             (U_1,V_1)=-\sum_{1<h\mid Q}\vp(h)(U_h,V_h).
+\]
+The second congruence in \eqref{outside} gives \eqref{signed}
+for this last layer. All targets are bounded for fixed $Q$,
+so Theorem~\ref{fill} realizes them.
+
+When $g=2$ put $b_q=v_q(Q)$ and choose $U_h=1$ for $h>1$
+except $U_q=1-b_q Q/q$ for prime $q$. These numbers are odd.
+Choose $\epsilon_h\equiv U_h\bmod4$. The first congruences
+in \eqref{outside} follow by telescoping. Since $\vp(h)$ is
+even for $h>1$,
+\[
+ \sum_{1<h\mid Q}\vp(h)\epsilon_h
+   \equiv Q-1-\sum_{q\mid Q}(q-1)b_q Q/q
+   \equiv4\sum_{\substack{q\mid Q\\q\equiv3\bmod4}} b_q/2
+                                                       \pmod8 ,
+\]
+where sums with index $q$ are over primes. The final congruence
+follows as in \eqref{residual}, expanding at $2$. Thus the second
+condition holds if $n\sqrt Q\equiv1\bmod4$, and necessity was
+proved in Section~\ref{s:jets}.
+
+For uniformity, if a sequence failed with $\min a_p\to\infty$,
+pass to a subsequence on which each outside exponent is fixed
+or tends to infinity. Adjoin all primes of the second type to
+$P$. The expanded set is admissible by Proposition~\ref{positive}
+and \eqref{local}, since its gcd remains two and each new prime
+fails to divide the original gcd. The remaining square is fixed,
+contradicting the result just proved.
+\end{proof}
+
+\section{Two divisor boxes and prescribed residues}\label{s:two}
+
+The proof for a moving prime will require a prescribed mass
+close to the edge of the range and moments specified modulo
+an integer of the size of the remaining mass. We first treat
+the scalar projection of the limiting density.
+
+\begin{lemma}\label{mass}
+If $P$ is admissible, $\alpha<1/3$. For every $-1/2<t<1/2$
+there is $v\in\R^r$ such that $f_P(t,v)>0$.
+\end{lemma}
+\begin{proof}
+Use \eqref{zeroword}, changing all signs if necessary so that
+$s_0=1$. Set $\lambda=\sum_p 1/p$, $S_0=\sum_p 1/(p-1)$,
+$s=-\log\alpha$ and $a_b=(1-s_b)/2$. The zero total and
+moments give
+\[
+  \sum_b P^{-b}a_b=1/(2\alpha),\qquad
+  \sum_b\|b\|_1 P^{-b}a_b=S_0/(2\alpha).
+\]
+Subtract twice the first identity from the second. Since $a_0=0$,
+only the first-degree terms can contribute negatively. Thus
+$\lambda+(S_0-2)/(2\alpha)\ge0$. On the other hand, putting
+$u=S_0-s$,
+\[
+  0\le u\le\tfrac12\sum_p(p-1)^{-2}\le\pi^2/48,\qquad
+  s-\lambda\ge\tfrac12\sum_p p^{-2}\ge4u/9 .
+\]
+The first bound follows from $x-\log(1+x)\le x^2/2$ at
+$x=1/(p-1)$ and summing over even $p-1$. Hence
+\[
+ 0\le \lambda+(S_0-2)/(2\alpha)
+    \le s-4u/9+\e^s(s+u-2)/2 .
+\]
+The last expression is increasing in both nonnegative variables,
+with derivatives at least $1/2$ and $1/18$, respectively.
+At $s=\log3$ and $u=\pi^2/48$ it is negative.
+This proves $\alpha<1/3$.
+
+Separate the subseries $b\ge l\one$, an invertible linear image
+of $X_P$ and hence of positive density at zero. Its mass
+coefficients before the factor $1/2$ sum to $c=P^{-l\one}$.
+Choose $l$ so $2|t|<1-c$. Order the remaining coefficients
+$\alpha P^{-b}$ by decreasing size. For each such $b$ some
+$b_j<l$. The later terms include all $b+d$ with
+$d\in\nn^r\setminus\{0\}$ and $d_j=0$. The sum of these terms
+divided by the term at $b$ is
+$(1-1/p_j)/\alpha-1>1$. Greedy sign choice therefore fills the
+whole interval $[-(1-c)/2,(1-c)/2]$ in the mass coordinate.
+Indeed after each choice one can keep the residual no larger
+than half the remaining coefficient sum. A word giving $t$
+supplies a support point with some moment vector $v$.
+Convolving with the separated subseries proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{boxes}
+Allow $A=P^e$ with arbitrary high exponents, and let $m$ be
+an integer with $m\to\infty$ and $m\le A/2$. Let $k'$ be a
+positive multiple of $g$ with $k'=o(A)$ and $k'\le C m$
+for some fixed $C\ge1$. For every $j\in\Z^r$ with
+$m-gT(j)\equiv0\bmod g^2$, a subset of the columns of $\sB_e$
+has mass exactly $m$ and moments $J$ satisfying
+\[
+                      J\equiv j\pmod{k'} .
+\]
+In particular $J_p=e_pm/p+O_P(A)$.
+\end{lemma}
+\begin{proof}
+The final bound is automatic for any such subset by
+\eqref{tail}. It suffices to work along subsequences on which
+$m/A$ tends to a limit $\beta$. If $\beta>0$, use
+Lemma~\ref{mass} at $\beta-1/2$ to find $v$.
+Choose $J_p$ in its residue class within $k'$ of
+$e_p m/p+A v_p$. Then $(m,J)$ belongs to $L$ since $g\mid k'$.
+Its centered and scaled vector is
+\[
+ A^{-1}\left(m-(A-1)/2,\ (J_p-e_pm/p-e_p/(2p))_p\right).
+\]
+This tends to $(\beta-1/2,v)$,
+so Theorem~\ref{fill} applies.
+
+Suppose now $\beta=0$. Let $D_0$ be the diagonal matrix with
+entries $1/p$, and choose $0<\rho<1/100$ such that $f_P$ is
+positive on the closed cube of radius $20\rho$ about the origin
+in the maximum norm. We claim that a fixed arbitrarily large
+integer displacement $d$ can be found such that
+\begin{equation}\label{orbit}
+ \begin{gathered}
+ |w\cdot d|<\rho,\qquad
+ \{tD_0d\bmod\Z^r: |t|\le\rho/C\}
+           \text{ is a }\rho/(2C)\text{-net of }\R^r/\Z^r .
+ \end{gathered}
+\end{equation}
+Choose $v\in w^\perp$ so that the coordinates of $D_0v$ are
+linearly independent over $\Q$. Indeed, for any nonzero integer
+vector $h$, $D_0h$ cannot be parallel to $w$, since two distinct
+prime logarithms have irrational ratio. The forbidden vectors
+are in countably many proper hyperplanes. The continuous line
+$\R D_0v$ is dense in the torus by the character criterion
+for closed subgroups. A finite segment is a $\rho/(4C)$-net.
+Round $L'v$ for large $L'$ and make bounded integer adjustments
+as in Lemma~\ref{place} so $|w\cdot d|<\rho$. Now $d/L'\to v$,
+so the parameter of the fixed segment divided by $L'$ gives
+\eqref{orbit}. Only the indicated finite precision is claimed
+for the rational direction $D_0d$.
+
+Choose an integer vector $c$ so that
+\[
+ \min_p c_p,\ \min_p(e_p-c_p)\to\infty,\qquad
+                          |\log(P^c/m)|<\rho/10 .
+\]
+For this, leave $l\to\infty$ layers at each end of every axis,
+with $l$ increasing sufficiently slowly that $4l\le\min e_p$
+and $2l\sum w_p<\min(\log m,\log(A/m))$. Walk by unit steps
+from $l\one$ towards $e-l\one$ until the scalar product first
+crosses $\log m$. The overshoot is bounded and can be corrected
+to the stated accuracy by bounded changes as before.
+
+Use the divisor boxes at $c$ and $c+d$, with size parameters
+$B=P^c$ and $B'=P^{c+d}$. Their intersection has parameter
+\[
+    B''=P^{\min(c,c+d)}
+         = B\exp\left(-\sum_{d_p<0}|d_p|\log p\right).
+\]
+The direction $v$ above has both signs. Thus $d$ can be chosen
+in advance to make $C_P(1+\|d\|_1)B''/B<\rho$, for the constant
+in the geometric bound below.
+
+In the second box aim for the real vector with mass
+$m_2=B'/2+t m$, $|t|\le\rho$, and moments $m_2D_0(c+d)$.
+In the first take $m_1=m-m_2$ and moments $m_1D_0c$.
+The two masses divided by their respective parameters are
+within $4\rho$ of $1/2$. The moment total is
+\[
+                    m D_0c+(B'/2)D_0d+t m D_0d .
+\]
+By \eqref{orbit}, since $m/k'\ge1/C$, choose $t$ so this
+total is within $\rho k'/(2C)\le\rho m/2$ of some
+$J\in j+k'\Z^r$ in maximum norm. In particular $(m,J)\in L$.
+
+Round the second target to a point of $L$ with bounded error,
+for instance by rounding all entries to multiples of $g^2$.
+The centering and scaling error is $O_P((1+\log B')/B')$.
+Theorem~\ref{fill} realizes this target in the second box.
+Remove from the chosen subset every term in the intersection,
+and let $R$ be the remaining column sum. In the first box's
+$B_c$ coordinates the removed part has norm at most
+$C_P(1+\|d\|_1)B''/B<\rho$. Indeed it has bounded norm at
+the corner of the intersection by \eqref{tail}, and changing
+corners costs the displayed scaling and shear.
+The rounding error measured in $B_c$ coordinates is still
+$o(1)$ since $d$ was fixed. Thus $(m,J)-R$ is a lattice point
+whose centered $B_c$ coordinates have norm at most $10\rho$.
+Theorem~\ref{fill} realizes it in the first box. This last
+subset is disjoint from the retained subset of the second box.
+Their union proves the result.
+\end{proof}
+
+\section{Proof of the sharp cutoff}\label{s:proofcut}
+
+Return to $A=n^2=P^{2a}$. For $Q=q^2$ denote the three layers
+of \eqref{joint} by subscripts $0,1,2$ in order of increasing
+exponent of $q$. Put $k=q-1$. The mass and $q$-moment equations
+give
+\begin{equation}\label{three}
+           U_2=t,\qquad U_1=-(2q-1)t,\qquad U_0=k^2 t .
+\end{equation}
+Here $t$ is odd since the total mass in the last layer before
+sign choices is $A$. Hence $k^2\le A-1$ and $q\le n$, with
+equality excluded by $q\notin P$. Both $t$ and $-(2q-1)t$ are
+congruent to signs modulo $2g$ by \eqref{signed}. Thus
+$2q-1\equiv\pm1\bmod 2g$, or $q\equiv0,1\bmod g$. The first
+is impossible since $q$ is odd and $g$ even. We have $g\mid k$
+and the gcd on the enlarged prime set is still $g$. The
+necessity of the congruence in \eqref{cutoff} follows from
+\eqref{residual}.
+
+For sufficiency suppose $q<n$ and $nq\equiv1\bmod 2g$.
+Since $n^2\equiv1\bmod 2g$, this is equivalent to $q<n$ and
+$q\equiv n\bmod 2g$. In particular $g\mid k$ and
+$T(a)+k/g$ is even. We can assume $q\to\infty$. On a constant
+subsequence take the signs at the two outside divisors $q,q^2$
+to be $-1,1$. The two expressions in \eqref{outside} become
+$2k$ and $k^2+q^2R_A$, which satisfy the required congruences.
+This subsequence argument proves uniformity, since any sequence
+of failures has a constant or a divergent prime subsequence.
+
+Take $t=1$ in \eqref{three}, again using signs $-1,1$ at the
+two outside divisors. Write $b=(a_p A/p)_p$ and prescribe
+the negative columns in layer zero by
+\begin{equation}\label{jchoice}
+  m=(A-1-k^2)/2,\qquad
+  J\equiv b+kC_0\pmod{kg},\qquad T(C_0)\equiv-k/g\pmod g .
+\end{equation}
+The last equation is soluble because the coefficients of $T$
+have gcd one. We have $m\ge k$ and $kg=o(A)$. Since
+$(k/g)^2\equiv k/g\equiv T(a)\bmod2$, we have
+\[
+ m-gT(b)=(R_A-k^2)/2\equiv0\bmod g^2 .
+\]
+Adding $kC_0$ to $b$ does not affect compatibility. Apply
+Lemma~\ref{boxes} with $k'=kg$. This yields actual negative
+columns with \eqref{jchoice} and $J-b=O_P(A+k^2\log A)$.
+Set $C=(J-b)/k$, so $T(C)\equiv-k/g\bmod g$.
+The signed moments of the first layer (subscript zero)
+are $V_0=-2kC$.
+
+Choose a bounded integer vector $B_2$ with
+$T(B_2)\equiv-R_A/(2g)\bmod g$, set $B_1=C-qB_2$ and
+$V_i=2B_i$ for $i=1,2$. Then
+\[
+ V_0+kV_1+qkV_2=0,\qquad
+              T(B_1)\equiv-k/g-R_A/(2g)\pmod g ,
+\]
+since $(q+1)R_A/(2g)$ is divisible by $g$. These are exactly
+the remaining moment equation and the congruences
+\eqref{signed} for the two outside layers with their prescribed
+signs. Finally
+\[
+                   B_1=O_P(A/k+k\log A)=o(A)
+\]
+and the shear from the masses is only $O_P(k\log A)=o(A)$.
+The signed form of Theorem~\ref{fill} therefore realizes the
+two layers, proving Theorem~\ref{newprime}.
+
+\section{Further questions and verification}
+
+A natural question is to decide positivity at zero in
+\eqref{random} by a finite test on $P$. The proof above uses
+a real density and does not supply a bound on the first
+admissible exponent vector. A second question is to locate
+the first failure of \eqref{exact} for a specified sequence of
+cross sections. The finite transition matrix gives arbitrarily
+large deviations without a sharp threshold. Finally, the
+cutoff in Theorem~\ref{newprime} uses a new prime with exponent
+two. Larger exponents allow additional integer choices in
+\eqref{three}.
+
+The accompanying programs \texttt{check-lattice.cjs} and
+\texttt{check-transition.cjs} verify finite examples of the
+lattice, layer and transition identities by integer arithmetic.
+The tests include small sets of primes for which admissibility
+is not assumed. The limit arguments and the existence of the
+nets are proved in the text.
+
+\paragraph{Acknowledgment and disclosure.}
+The investigation of the logarithmic terms in this problem
+began during a study of \cite{ATC}, as described in \cite{Lu1}.
+The results here are independent of the assertions of that
+preprint. OpenAI's Codex assisted in developing and checking
+the arguments, writing the verification programs and preparing
+the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+
+\bibitem{An}
+P. Anand, \emph{Erd\H{o}s Periodic Dirichlet Series},
+Zenodo record, 19 December 2026. \doi{10.5281/zenodo.25402539}.
+Restricted access, public metadata only.
+
+\bibitem{Bh}
+A. Bharadwaj, \emph{On primitivity and vanishing of Dirichlet series},
+Michigan Math. J. \textbf{75} (2025), 725--759.
+\doi{10.1307/mmj/20226269}. See also \arxiv{2204.03674}.
+
+\bibitem{CM}
+T. Chatterjee and M. R. Murty, \emph{On a conjecture of Erd\H{o}s
+and certain Dirichlet series}, Pacific J. Math. \textbf{275} (2015),
+103--113. \doi{10.2140/pjm.2015.275.103}.
+
+\bibitem{L}
+A. E. Livingston, \emph{The series $\sum_{n=1}^{\infty}f(n)/n$
+for periodic $f$}, Canad. Math. Bull. \textbf{8} (1965), 413--432.
+\doi{10.4153/CMB-1965-029-2}.
+
+\bibitem{Lu1}
+Z. Lu, \emph{A counterexample to Erd\H{o}s's conjecture on periodic
+harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/443efa0b77c203b070a8d3b5ecd1327df0b4c7b0/number-theory/erdos-periodic-series}{Archived version with arithmetic checks}.
+
+\bibitem{Lu2}
+Z. Lu, \emph{The least exceptional period and two counting laws
+for Erd\H{o}s's periodic harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/4e5ade1590b82b4f1fe64f8819ae78becb8e9b76/number-theory/exceptional-periods}{Archived version with arithmetic checks}.
+
+\bibitem{Lu3}
+Z. Lu, \emph{The least gcd-symmetric period in Erd\H{o}s's problem
+and the freedom of its signs}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/8c399cca9f8af7e745d08dc7fb7ed31c3a8bfead/number-theory/least-symmetric-periods}{Archived version with the two sign tables}.
+
+\bibitem{O}
+T. Okada, \emph{On a certain infinite series for a periodic
+arithmetical function}, Acta Arith. \textbf{40} (1982), 143--153.
+\doi{10.4064/aa-40-2-143-153}.
+
+\bibitem{ATC}
+OpenAI, \emph{Periods, special values, and the choice of arithmetic
+tensor curve}, The arithmetic tensor curve, Paper XXIX,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.pdf}{30 December 2026 edition}.
+
+\bibitem{P}
+S. Pathak, \emph{Distribution and non-vanishing of special values of
+$L$-series attached to Erd\H{o}s functions}, Int. J. Number Theory
+\textbf{15} (2019), 1449--1462. \doi{10.1142/S1793042119500829}.
+See also \arxiv{1909.03972}.
+\end{thebibliography}
+\end{document}

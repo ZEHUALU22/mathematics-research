@@ -39,6 +39,14 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [Prime sets, sign counts and a sharp extension theorem for Erdős's periodic harmonic problem](number-theory/symmetric-prime-sets/)
+
+Which sets of odd primes can occur in a period admitting a gcd-symmetric sign function with vanishing harmonic sum? The paper gives a local condition and a density criterion. For a fixed admissible set $P$, let $n$ have precisely these prime factors, all with sufficiently large exponents, and put $g=\gcd_{p\in P}(p-1)$. For a new odd prime $q$, the period $(nq)^2$ works exactly when $q<n$ and $nq\equiv1\pmod{2g}$.
+
+The paper also determines the leading loss in the number of free signs and in the logarithm of the solution count. A counterexample shows why the sharper counting formula needs a restriction on how uneven the exponents can be.
+
+2027-01-02 · 19 pages · [PDF](number-theory/symmetric-prime-sets/symmetric-prime-sets.pdf) · [LaTeX](number-theory/symmetric-prime-sets/symmetric-prime-sets.tex) · [Full archive with two checks](number-theory/symmetric-prime-sets/symmetric-prime-sets-v1.zip)
+
 ### [The least gcd-symmetric period in Erdős's problem and the freedom of its signs](number-theory/least-symmetric-periods/)
 
 When the signs depend only on the gcd with the period $N=n^2$, the least period is $478637609695245^2$ and at least 12 distinct prime factors are necessary. If $n$ must be squarefree, the least root is $307444891294245705$ and the minimum number of distinct prime factors is 14.
