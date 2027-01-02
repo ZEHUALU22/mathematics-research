@@ -39,6 +39,14 @@ For each fixed positive correlation and sufficiently many labels, the paper cons
 
 ## Number theory
 
+### [The least gcd-symmetric period in Erdős's problem and the freedom of its signs](number-theory/least-symmetric-periods/)
+
+When the signs depend only on the gcd with the period $N=n^2$, the least period is $478637609695245^2$ and at least 12 distinct prime factors are necessary. If $n$ must be squarefree, the least root is $307444891294245705$ and the minimum number of distinct prime factors is 14.
+
+At the two minima one may freely prescribe signs on 669,486 and 4,162,618 gcd classes, respectively. The paper gives lower bounds on the number of extensions of every prescription. The [companion paper](number-theory/exceptional-periods/) treats the unrestricted minimum.
+
+2027-01-02 · 16 pages · [PDF](number-theory/least-symmetric-periods/least-symmetric-periods.pdf) · [LaTeX](number-theory/least-symmetric-periods/least-symmetric-periods.tex) · [Full archive with sign tables and five checks](number-theory/least-symmetric-periods/least-symmetric-periods-v1.zip)
+
 ### [The least exceptional period and two counting laws for Erdős's periodic harmonic series](number-theory/exceptional-periods/)
 
 The least exceptional period is $11025=105^2$. No witness at this period depends only on the gcd with the period. Up to $x$, the number of exceptional periods has order $\sqrt{x}/(\log x)^{\lambda_2}$, where $\lambda_2=0.4191927354\ldots$. Those admitting a gcd-symmetric witness have order $\sqrt{x}/\log x$. The paper leaves the least symmetric period undetermined.

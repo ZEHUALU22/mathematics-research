@@ -1,0 +1,1246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[textwidth=155mm,textheight=239mm,centering,headheight=15pt,headsep=7mm]{geometry}
+\ifdefined\XeTeXversion
+ \usepackage[no-math]{fontspec}
+ \setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+ \setmonofont{lmmono10-regular.otf}
+ \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{183D54}
+\definecolor{deep}{HTML}{00685F}
+\hypersetup{linkcolor=navy,citecolor=deep,urlcolor=deep,pdfauthor={ZeHua LU},
+pdftitle={The least gcd-symmetric period in Erdős's problem and the freedom of its signs}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ga}{\gamma_{\mathrm E}}
+\newcommand{\vp}{\varphi}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\sU}{\mathcal U}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\sT}{\mathcal T}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\Er}{\text{Erd\H{o}s}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\color{navy}ZeHua LU\hfil\itshape Symmetric periods and their signs\hfil\upshape\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries The least gcd-symmetric period in Erd\H{o}s's problem\\[5pt]
+and the freedom of its signs\par}
+\medskip
+{\large ZeHua LU\par}
+\end{center}
+
+\begin{abstract}
+\normalsize
+We determine the least $N>1$ for which a function of $\gcd(m,N)$,
+equal to zero on multiples of $N$ and to $\pm1$ elsewhere, satisfies
+$\sum_{m\ge1} f(m)/m=0$. It is $478637609695245^2$. The minimum
+number of distinct prime factors is twelve. If $N$ is the square of
+a squarefree integer, the corresponding answers are
+$307444891294245705^2$ and fourteen.
+At the first minimum there is a fixed set of $669486$ gcd classes
+on which the signs may be prescribed arbitrarily. Every prescription
+has at least $2^{142499}$ extensions. The fixed classes are specified by an
+explicit rule. At the squarefree-root minimum there are more
+than $2^{4612401}$ solutions. The lower bounds on the periods
+use a comparison of geometric random variables and two successive
+systems of linear inequalities. All finite certificates can be
+verified by integer arithmetic.
+\end{abstract}
+
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11M06. Secondary 11A25, 11B75, 11Y35.\\
+\textit{Keywords.} Periodic harmonic series, gcd classes, prime factors,
+signed sums, divisor functions.}
+
+\section{The two minima}\label{s:intro}
+For $N>1$ consider the functions $f$ of period $N$ subject to
+\begin{equation}\label{sign}
+ f(m)=0\quad(N\mid m),\qquad f(m)\in\{-1,1\}\quad(N\nmid m).
+\end{equation}
+We call $f$ a \emph{witness} if
+\begin{equation}\label{vanish}
+             \lim_{Y\to\infty}\sum_{1\le m\le Y}\frac{f(m)}m=0 .
+\end{equation}
+Its zero set forces $N$ to be its least positive period.
+The question of Erd\H{o}s, recorded by Livingston \cite[p.~430]{L},
+was whether any witness exists. The related nonvanishing literature
+includes \cite{O,CM,P,Bh}. In \cite{Lu1} we gave a witness
+constant on every gcd class. In \cite{Lu2} we found $11025$ as
+the minimum over all functions satisfying \eqref{sign}--\eqref{vanish}
+and gave counting estimates for the periods. That paper left open
+the minimum in the presence of gcd symmetry.
+
+We impose the symmetry
+\begin{equation}\label{sym}
+                     f(m)=h\big(\gcd(m,N)\big).
+\end{equation}
+Equivalently $f$ is invariant under multiplication by every unit
+modulo $N$. Evenness alone would only require invariance under $-1$.
+Write $\sH(N)$ for the set of witnesses satisfying \eqref{sym} and
+$H(N)$ for its cardinality. We count $f$ and $-f$ separately.
+Call $N$ symmetric if $H(N)>0$. For an odd integer $y\ge3$ put
+$Q_y=\prod_{3\le p\le y}p$, the product being over primes. Define
+\begin{align}
+ n_0&=3\cdot43Q_{37}=478637609695245,\qquad N_0=n_0^2,\label{n0}\\
+ n_1&=Q_{47}=307444891294245705,\qquad N_1=n_1^2.\label{n1}
+\end{align}
+Let $\omega$ and $\tau$ denote the number of distinct prime divisors
+and the number of positive divisors, respectively.
+
+\begin{theorem}\label{main}
+Every symmetric period is an odd square $N=n^2$, with $n\equiv1\bmod4$.
+The following minima hold.
+\begin{enumerate}
+\item We have $N\ge N_0$ and $\omega(N)\ge12$. Both equalities hold
+at $N_0$.
+\item If $\omega(N)=12$, then $3^2\cdot5\cdot7\cdot11\cdot13\cdot17
+\cdot19$ divides $n$.
+\item If $n$ is squarefree, then $N\ge N_1$ and $\omega(N)\ge14$.
+Both equalities hold at $N_1$.
+\end{enumerate}
+\end{theorem}
+
+The two restrictions in part (1) require different arguments.
+A search bounded by $N_0$ would leave open the possibility of
+arbitrarily high powers of eleven fixed primes. We exclude every
+such choice at once.
+
+The sizes of the first examples make it reasonable to ask how much
+of each sign table is forced. We say that a set of gcd classes
+\emph{admits free prescription} if every assignment of signs on it
+extends to a member of $\sH(N)$.
+
+\begin{theorem}\label{free}
+For each of the two periods there is an explicit set of $s$ gcd classes
+admitting free prescription, with more than $2^h$ extensions of
+\emph{each} prescription, as follows.
+\[
+\begin{array}{crrrr}
+\toprule
+ N&\tau(N)&s&h&\log_2 H(N)\ \text{at least}\\
+\midrule
+ N_0&885735&669486&142499&811985\\
+ N_1&4782969&4162618&449783&4612401\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+The positions are chosen in advance and specified in
+Section~7.3. We count gcd classes with equal weight.
+For example, changing the sign on the unit class simultaneously
+changes $\vp(N)$ residues, yet it amounts to changing just one
+position.
+
+\paragraph{Methods and dependencies.}
+We give the elementary harmonic calculation and congruences from
+\cite[Section~2]{Lu2} in Section~\ref{s:jets}, so that the present
+results can be checked independently of the earlier papers.
+For the lower bounds we realize the logarithmic coefficients as
+moments of geometric variables. A binomial thinning compares
+different prime sets. On the last eleven-prime set a first cost
+function leaves just a symmetric matrix of binary variables and
+a subset of ten primes. A second set of costs rules out every
+matrix that survives. The arithmetic tests are given in
+Sections~\ref{s:compare}--\ref{s:sf}.
+Two binary sign tables certify existence in Section~\ref{s:upper}.
+For Theorem~\ref{free} the certificates also specify disjoint sets
+of positions for correcting the total and each first moment.
+We solve the congruences by lifting binary digits on designated
+pairs and singletons. This leaves enough positions for a
+fourth-moment estimate uniform in the prescribed signs.
+
+A restricted record by Anand \cite{An}, dated 19 December 2026,
+mentions counterexamples in the public metadata. Its text was
+unavailable for comparison. We make no priority claim.
+
+\section{Harmonic sums and moments}\label{s:jets}
+Index a gcd class by $d=N/\gcd(m,N)$ and write $\epsilon_d$ for its
+sign, with $\epsilon_1=0$. Thus $d=N$ is the class of units. For a
+prime $p\mid N$ and $d\mid N$ define
+\[
+ w_d=\vp(d),\qquad
+ j_p(d)=
+ \begin{cases}
+ \dfrac{\vp(d)}p\left(v_p(d)+\dfrac1{p-1}\right),&p\mid d,\\[4pt]
+ 0,&p\nmid d .
+ \end{cases}
+\]
+Here $\vp$ is Euler's totient. We use the signed sums
+\begin{equation}\label{SJ}
+ S=\sum_{d\mid N}w_d\epsilon_d,\qquad
+ J_p=\sum_{d\mid N} j_p(d)\epsilon_d .
+\end{equation}
+
+\begin{lemma}\label{equiv}
+The numbers $j_p(d)$ are integers. A table with \eqref{sign} and
+\eqref{sym} represents a witness if and only if $S=0$ and $J_p=0$
+for every $p\mid N$.
+\end{lemma}
+\begin{proof}
+For $p^b\parallel d$ with $b\ge1$ the local factor in $j_p(d)$ is
+$p^{b-2}(b(p-1)+1)$, equal to 1 for $b=1$. The remaining factor
+is $\vp(d/p^b)$. Write $m=(N/d)v$ and use inclusion-exclusion for
+$(v,d)=1$. With $\mu$ the M\"obius function and $\ga$ Euler's constant,
+the contribution before multiplication by $\epsilon_d$ is
+\begin{align*}
+ N\sum_{\substack{m\le Y\\ N/(m,N)=d}}\frac1m
+ &=d\sum_{a\mid d}\frac{\mu(a)}a
+       \left(\log\frac{Yd}{Na}+\ga\right)+O_N(Y^{-1})\\
+ &=w_d\left(\log Y+\ga-\log N+\log d+
+                       \sum_{p\mid d}\frac{\log p}{p-1}\right)
+                       +O_N(Y^{-1}).
+\end{align*}
+For the second line group the terms containing a given prime in
+$\sum_{a\mid d}\mu(a)\log(a)/a$. Summing the classes gives
+\begin{equation}\label{asym}
+ N\sum_{m\le Y}\frac{f(m)}m
+   =S(\log Y+\ga-\log N)+\sum_{p\mid N}pJ_p\log p+O_N(Y^{-1}).
+\end{equation}
+Convergence requires $S=0$. Unique factorization gives the linear
+independence of the logarithms of distinct primes over $\Q$, proving
+the assertion about the limit.
+\end{proof}
+
+\begin{lemma}\label{parity}
+If $N$ is symmetric, then $N=n^2$ for an odd $n\equiv1\bmod4$.
+\end{lemma}
+\begin{proof}
+The $N-1$ nonzero signs of a period, counted with multiplicity, sum
+to zero, so $N$ is odd. Start with every nonzero class positive.
+Writing $e_p=v_p(N)$, we have
+\[
+                 S=N-1,\qquad J_p=e_p N/p .
+\]
+Indeed the sum of the local factors at $p^b$, for $1\le b\le e_p$,
+telescopes since the factor equals $b p^{b-1}-(b-1)p^{b-2}$.
+All sign changes preserve $J_p$ modulo 2. Thus each $e_p$ is even.
+Put $n=\sqrt N$ and $\sR=\{p\mid N:p\equiv3\bmod4\}$.
+
+The residue of $S-2\sum_{p\in\sR}J_p$ modulo 8 is also invariant.
+If $d$ involves two or more primes, $4\mid\vp(d)$ and all
+$j_p(d)$ are even. For $d=p^b$, $j_p(d)$ is odd and
+$\vp(d)\equiv p-1\bmod4$. In either case the change in this
+expression on flipping $\epsilon_d$ is divisible by 8.
+As $N\equiv1\bmod8$, its initial value modulo 8 is
+$4\sum_{p\in\sR}v_p(n)$. A witness makes it zero. This says
+$n\equiv1\bmod4$.
+\end{proof}
+
+\subsection{A product measure}
+Let $\sP$ be the set of prime divisors of $N$. Independently for
+each $p\in\sP$, take a random variable $K_p$ with
+\[
+ \PP(K_p=i)=(1-1/p)p^{-i},\qquad i\ge0 .
+\]
+Suppose we have a witness, normalized by changing its overall sign
+so that $\epsilon_N=1$. Set
+\[
+ F(K)=f\left(\prod_{p\in\sP}p^{K_p}\right),\qquad
+ h(K)=\frac{1-F(K)}2 .
+\]
+We use lowercase $h$ from now on for this function on exponents.
+The variables $\min(K_p,e_p)$ have the joint law of the truncated
+valuations of a uniform residue modulo $N$. Conditional on $K_p\ge e_p$
+its mean before truncation is $e_p+1/(p-1)$. Consequently
+\[
+ \E F=\frac SN,\qquad
+ \E[K_p F]=\left(e_p+\frac1{p-1}\right)\E F-\frac{pJ_p}N.
+\]
+In particular $\E h=1/2$ and $\E[K_ph]=1/(2(p-1))$.
+For algebraic convenience put
+\begin{equation}\label{weights}
+ w(k)=\prod_{p\in\sP}p^{-k_p},\qquad
+ L=\frac12\prod_{p\in\sP}\frac{p}{p-1},\qquad V_p=\frac{L}{p-1}.
+\end{equation}
+After division by the probability of $K=0$ the equations become
+\begin{equation}\label{moments}
+              \sum_k w(k)h(k)=L,\qquad
+              \sum_k k_p w(k)h(k)=V_p\quad(p\in\sP).
+\end{equation}
+All sums here and below are absolutely convergent, even after
+multiplication by a linear function of the exponents.
+
+We will sometimes write $h[a]$ for $h(k)$ with
+$a=\prod_{p\in\sP}p^{k_p}$, and write $|k|=\sum_p k_p$.
+The index $a$ records the valuations of the argument of $f$.
+The earlier class index $d$ is $N/\gcd(a,N)$. Thus $h[1]=0$.
+When all $k_p\ge e_p$, $h(k)=1/2$. Every other entry of $h$ is
+zero or one. We call \eqref{moments} with only $0\le h\le1$ and
+$h[1]=0$ the relaxed equations.
+
+\section{Comparing prime sets}\label{s:compare}
+
+\begin{lemma}[Thinning]\label{thin}
+Suppose the relaxed equations hold on a list of primes. Replacing
+each prime by a smaller or equal prime, with distinct primes in
+the new list, preserves solvability of the relaxed equations.
+If the primes in a subset are left fixed, the values of $h$ on
+the coordinate subspace supported by that subset are preserved.
+A dependence on a fixed coordinate only through a given truncation
+is preserved on the whole space.
+\end{lemma}
+\begin{proof}
+For a single replacement $q\mapsto p\le q$, take the geometric
+variable $K$ with parameter $p$ as above. Conditional on $K$, keep
+each of its $K$ units independently with probability
+$b=(p-1)/(q-1)$ and let $K'$ count those kept. Then
+\[
+     \E z^{K'}=\frac{p-1}{p-1+b(1-z)}=\frac{q-1}{q-z}.
+\]
+Hence $K'$ has the old law. Given $K'=j$, the probability of
+$K-j=u$ is proportional to $\binom{u+j}j \xi^u$, with
+$\xi=(1-b)/p$. The binomial series gives
+\[
+                       \E(K\mid K'=j)=\frac{j+\xi}{1-\xi}.
+\]
+Couple all coordinates independently and take
+$h_{\rm new}(K)=\E(h_{\rm old}(K')\mid K)$.
+The affine conditional means show that
+$\E[K_p(h_{\rm new}-1/2)]=0$ in each new coordinate, by first
+conditioning on the old list. The constant equation follows by
+averaging. Recompute $L,V$ on the new list to return to
+\eqref{moments}.
+
+An unchanged coordinate has retention probability one. A new
+coordinate equal to zero forces the corresponding old coordinate to
+be zero. These two facts give the assertion about subspaces. They
+also show that any fixed-coordinate truncations pass through the
+conditional average.
+\end{proof}
+
+One may append dummy primes before applying the lemma. Take their
+variables independent and let $h$ ignore them. We use this only for
+the relaxed equations. A general entry after thinning need not be
+integral. For example, in the replacement $5\mapsto3$, averaging
+the indicator of $K'\ge1$ at $K=1$ gives $1/2$.
+
+\subsection{Linear bounds}
+For a real vector $t$ define
+\begin{equation}\label{price}
+ U(t)=t\cdot V-L+\sum_{k\ne0}w(k)(1-t\cdot k)_+,\qquad
+                    x_+=\max(x,0).
+\end{equation}
+A necessary condition is $U(t)\ge0$. More precisely, writing
+$c_k=1-t\cdot k$, we have
+\begin{equation}\label{slack}
+ U(t)=\sum_{k\ne0} w(k)\big((c_k)_+(1-h(k))+(-c_k)_+h(k)\big).
+\end{equation}
+When an entry is specified, we may put its exact contribution
+$w(k)c_k h(k)$ in place of $w(k)(c_k)_+$ in \eqref{price}
+and omit that entry from \eqref{slack}. We call the $t_p$ prices.
+
+At the uniform price $1/2$ the bound is
+\begin{equation}\label{B}
+ B=\frac12\left(\sum_p V_p+\sum_p\frac1p\right)-L
+ =\frac12\sum_p\frac{1-h[p]}{p}
+   +\sum_{|k|\ge3}\left(\frac{|k|}2-1\right)w(k)h(k).
+\end{equation}
+When $3\in\sP$, let
+\[
+ C=V_3-\frac13-\frac29-\sum_{q\in\sP\setminus\{3\}}\frac1{3q}.
+\]
+Reducing only $t_3$ to $1/3$ gives $U(t)=B-C/6$.
+Indeed the positive terms involving 3 have indices $3,9,3q$,
+with $q\ne3$. The entry 27 has zero cost at this price.
+If $h[27]=0$ has been proved, we may reduce $t_3$ further to
+$1/4$ and omit 27. The resulting bound is
+\begin{equation}\label{D}
+                              D=B-C/4 .
+\end{equation}
+
+\subsection{First exclusions}
+Let $P_j$ denote the set of the first $j$ odd primes.
+Any comparison below between sets of the same size is made
+coordinate by coordinate in increasing order.
+
+\begin{proposition}\label{screen}
+There are no symmetric periods supported on at most ten primes.
+The only possible set of size eleven is $P_{11}$.
+If there are exactly twelve primes, the root $n$ is divisible by
+$3\prod_{p\in P_7}p$.
+\end{proposition}
+\begin{proof}
+Here are the comparisons used for the first two claims. Each entry
+in the last column is a strict rational upper bound, obtained from
+\eqref{weights}, \eqref{B} and \eqref{D}.
+\[
+\begin{array}{lcr}
+\toprule
+ \text{prime set}&\text{quantity}&\text{upper bound}\\
+\midrule
+ P_{10} &B&-.0129\\
+ P_9\cup\{37,41\} &B-C/6&-.0024\\
+ P_{10}\cup\{47\} &B-C/6&-.0008\\
+ P_{10}\cup\{41\} &D&-.0010\\
+ P_{10}\cup\{43\} &D&-.0018\\
+\bottomrule
+\end{array}
+\]
+For ten or fewer primes use dummy primes as necessary, followed
+by Lemma~\ref{thin} and the first row. An eleven-prime set missing
+a member of $P_{10}$ is at least $P_9\cup\{37,41\}$, and one
+with largest prime at least 47 is at least $P_{10}\cup\{47\}$.
+The next two rows therefore exclude them by thinning.
+
+We are left with the actual sets $P_{10}\cup\{q\}$ for
+$q\in\{37,41,43\}$. All three have $B<1/54$. Since $h[27]$ is
+integral, its contribution $h[27]/54$ to \eqref{B} forces
+$h[27]=0$. This justifies the last two rows of the table and
+leaves $P_{11}$.
+
+For twelve primes, a set omitting a member of $P_7$ is at least
+$P_{13}\setminus\{19\}$. The latter has $B-C/6<-.0010$.
+We may now thin to $P_{12}$ while fixing 3. On $P_{12}$ one has
+\[
+              B-C/6<1/27,\qquad B<1/24 .
+\]
+The pure powers of 3 keep their original entries. A zero value at
+9 alone would cost $1/27$ in \eqref{slack} at price $t_3=1/3$.
+Thus $h[9]=1$. If $v_3(n)=1$, then $h[3^a]=1$ for every $a\ge2$.
+The resulting contribution to $B$ would be at least
+\[
+                \sum_{a\ge3}(a/2-1)3^{-a}=\frac1{24}.
+\]
+This contradicts the strict bound on $B$.
+\end{proof}
+
+\section{The eleven-prime obstruction}\label{s:eleven}
+
+In this section the entire prime set is $\sP=P_{11}$.
+All entries refer to the actual table. No thinning is used and no
+bound on any prime multiplicity will be needed.
+Put $\sU=\sP\setminus\{3\}$.
+
+\subsection{The entries of low degree}
+For this set
+\[
+ L=\frac{3212440751}{1911029760},\qquad
+ C=\frac{30077673812098331501}{945416761119253463040},\qquad
+ D=\frac{174807145358020855079}{226900022668620831129600}.
+\]
+We have just proved $h[27]=0$. At price $1/4$ on 3 and $1/2$
+elsewhere, the positive entries left after omitting 27 have
+indices $p$ and $3p$ for $p\in\sP$. Omitting any one would
+cost at least $1/(12\cdot37)>D$. Each is integral since it misses
+some prime. Hence
+\begin{equation}\label{force}
+                 h[p]=h[3p]=1\qquad (p\in\sP).
+\end{equation}
+The remaining moment for the prime 3 is $C$. Since $C<4/81$, we have $h[81]=0$.
+The cost of $h[243]=1$ would be $1/972>D$, so $h[243]=0$ as well.
+
+Write $i=k_3$, $j=\sum_{q\in\sU}k_q$. The remaining entries of zero
+cost $i/4+j/2-1$ can be recorded by a subset and a symmetric
+binary matrix,
+\[
+       Y=\{q\in\sU:h[9q]=1\},\qquad
+       a_{qr}=h[qr]\quad(q,r\in\sU).
+\]
+On a diagonal we remove just the entry indexed by $q^2$, even if
+the table identifies it with higher powers. Keeping each higher
+power in the remainder gives valid necessary conditions in all
+multiplicities.
+
+After the indicated entries have been processed let $y$ be the
+vector of remaining first moments. In the order $3,5,\ldots,37$
+its coordinates are
+\begin{align}
+ \delta=y_3&=C-\sum_{q\in Y}\frac2{9q},\label{delta}\\
+ y_q&=V_q-\frac1q-\frac1{3q}-\frac{\one_{\{q\in Y\}}}{9q}
+          -\sum_{\substack{r\in\sU\\r\ne q}}\frac{a_{qr}}{qr}
+          -\frac{2a_{qq}}{q^2} .\label{y}
+\end{align}
+Put $J=\sum_{q\in\sU}y_q$. The remaining mass $M$ and the
+excess $g$ over degree three satisfy
+\begin{equation}\label{Mg}
+ M=\delta/4+J/2-D,\qquad
+ g=\delta+J-3M=\sum_{\rm rem} (|k|-3)w(k)h(k).
+\end{equation}
+Indeed $D$ equals the sum of $(i/4+j/2-1)w(k)h(k)$ over the
+remainder by \eqref{slack} and \eqref{force}.
+
+\begin{lemma}\label{row}
+For every possible pair $(Y,a)$,
+\begin{equation}\label{restr}
+ y\ge0,\qquad
+ \delta\le12D,\qquad 2J-\delta\le12D,\qquad 2J+\delta\le20D .
+\end{equation}
+In particular $J\le8D$.
+\end{lemma}
+\begin{proof}
+For a remaining term contributing positively to the mass, the pair
+$(i,j)$ dominates one of
+\[
+                     (0,3),\ (1,2),\ (3,1),\ (6,0)
+\]
+coordinatewise. This uses the removal of $9q$ and the exclusions
+of $27,81,243$. If $c=i/4+j/2-1$, then
+\[
+                   i\le12c,\qquad 2j-i\le12c,\qquad
+                   2j+i\le20c .
+\]
+After subtraction the three inequalities are equivalent to
+$i+3j\ge6$, $i+j\ge3$, $i+2j\ge5$, respectively. Each holds at
+the four displayed pairs. Summing with weights $w(k)h(k)$ gives
+\eqref{restr}. Adding the last two bounds gives $J\le8D$.
+\end{proof}
+
+\subsection{A second linear bound}
+For a putative $(Y,a)$, form a finite set $\sA$ as follows.
+List all monomials $k$ of degrees three through five in the
+eleven primes. Remove exactly $27,81,243$ and $9q$ for
+$q\in\sU$. This exclusion concerns these monomials alone.
+For instance, $27q$ is still tested. Retain a listed monomial
+only if
+\begin{equation}\label{fit}
+ w(k)\le M,\qquad k_p w(k)\le y_p\quad\text{for all }p,\qquad
+ (|k|-3)w(k)\le g .
+\end{equation}
+
+\begin{lemma}\label{dual}
+For every vector $t$ with each $t_p\ge1/6$ a necessary condition is
+\begin{equation}\label{second}
+              M\le t\cdot y+
+                       \sum_{k\in\sA}w(k)(1-t\cdot k)_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtract $t\cdot y$ from the defining sum for $M$.
+All terms of degree at least six are nonpositive. In the lower
+degrees every remaining $h(k)$ is zero or one. Indeed, a
+valuation vector giving the zero class has total degree at least
+$22$. If $h(k)=1$, the term makes its full contribution to
+the three nonnegative quantities in \eqref{fit}. Thus every
+positive term is included on the right. This argument explains
+why we returned to the original table before imposing integrality.
+\end{proof}
+
+\begin{proposition}\label{eleven}
+No symmetric period has exactly eleven distinct prime factors.
+\end{proposition}
+\begin{proof}
+In the following table a row specifies $t$ by its positive
+denominator $b$ and the eleven numerators. For every pair $(Y,a)$
+satisfying \eqref{restr}, at least one row violates \eqref{second}
+by more than $10^{-6}$.
+\begin{equation}\label{prices}
+\begin{array}{r|rrrrrrrrrrr}
+ b&3&5&7&11&13&17&19&23&29&31&37\\
+\midrule
+5&1&1&1&1&2&1&2&2&2&2&2\\
+30&5&6&8&9&10&11&12&11&13&12&13\\
+18&3&4&4&5&6&7&6&7&7&8&8\\
+78&13&18&18&18&24&18&24&30&30&24&30\\
+17&3&4&5&5&5&6&5&7&6&6&7\\
+18&3&4&4&6&6&5&6&7&8&7&7
+\end{array}
+\end{equation}
+
+We describe the finite computation in detail. For each of the
+$2^{10}$ choices of $Y$, evaluate \eqref{delta} and keep
+$0\le\delta\le12D$. There are 32 choices. For each such choice
+put
+\[
+             U=\min(6D+\delta/2,\ 10D-\delta/2).
+\]
+The following recursion enumerates the matrices.
+\begin{enumerate}
+\item For each prime $q\in\sU$, form the list of the $2^{10}$
+possible binary rows. Evaluate \eqref{y} and keep
+$0\le y_q\le8D$.
+\item Fix the rows in increasing order of $q$. When the first
+$m$ rows are fixed, restrict the list for each subsequent row by
+its first $m$ entries, which symmetry determines.
+\item Stop this branch if any list is empty or if the sum of
+the fixed deficits plus the minimum deficit in each remaining
+list exceeds $U$. Otherwise try every row on the first remaining
+list. At a full matrix require $J\le U$.
+\end{enumerate}
+The minimum of each list is a lower bound for the corresponding
+deficit under any completion. Thus the recursion misses no matrix
+satisfying \eqref{restr}, and each is generated once. There are
+$2987$ pairs, including the choice of $Y$. All have $M,g\ge0$.
+
+For each pair compute \eqref{Mg} and, for each row $(b,v)$ of
+\eqref{prices}, start with $bM-v\cdot y$. Enumerate the nondecreasing
+prime words of lengths three to five, as in the definition of
+$\sA$. Whenever \eqref{fit} holds and $v\cdot k<b$, subtract
+$(b-v\cdot k)w(k)$. The result divided by $b$ is the gap in
+\eqref{second}, with a positive sign indicating a contradiction.
+The numbers of words of positive cost before \eqref{fit}, after
+the specified exclusions, are
+\[
+                        183,\ 167,\ 175,\ 357,\ 183,\ 202 .
+\]
+The minimum over pairs of the maximum gap is greater than
+$0.000001185156$. The respective numbers of pairs assigned to the
+six rows by the largest gap are $84,1748,848,10,96,201$.
+To make the last comparison deterministic one can round the gaps
+down to units of $1/Z$, breaking ties by the first row, where
+\[
+                 Z=2^{12}3^8\,13\prod_{p\in P_{14}}p^5(p-1)^2 .
+\]
+The calculation in \texttt{check-support.cjs} uses this common
+scale and integer arithmetic. A nonpositive gap may be discarded
+as soon as its sign is known, since the subsequent subtractions
+are nonnegative. The six rational rows suffice for the verification
+irrespective of how they were found.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{main}(1)--(2)]
+By Propositions~\ref{screen} and~\ref{eleven} there are at least
+twelve prime factors. With thirteen or more the root is at least
+$41\cdot43Q_{37}>n_0$. With twelve it is a multiple of 3 times the
+product of its distinct prime factors, and is therefore at least
+$3\cdot41Q_{37}$. This number is $3\bmod4$, contrary to
+Lemma~\ref{parity}. Replacing any one prime costs a factor at
+least $43/41$, and further increasing a multiplicity costs at
+least 3. The lower bound $3\cdot43Q_{37}$ follows.
+\end{proof}
+
+\section{The squarefree root}\label{s:sf}
+
+\begin{proposition}\label{sf}
+If $N=n^2$ is symmetric and $n$ is squarefree, then
+$\omega(n)\ge14$.
+\end{proposition}
+\begin{proof}
+Suppose there are twelve or thirteen primes. Append a large dummy
+prime if necessary. A list missing any of $3,5,7$ is at least
+$P_{14}\setminus\{7\}$, which has $B<-.0589$. We may therefore
+thin to $P_{13}$ with these three coordinates unchanged.
+
+Each of these coordinates enters the table only through its
+truncation at 2. The values at $9,25,15$ are unchanged, in particular
+still integral. We treat all other coordinates as untruncated.
+In the first three coordinates use the following states, with their
+unnormalized weights and conditional means.
+\begin{equation}\label{states}
+ \begin{array}{c|ccc}
+      \text{state}&0&1&2+\\
+ \midrule
+      \text{weight}&1&1/p&1/(p(p-1))\\
+      \text{mean}&0&1&2+1/(p-1)
+ \end{array}
+\end{equation}
+Write $w^*(k)$ for the product of these weights and the ordinary
+weights of the other coordinates. Let $u(k)$ denote the vector of
+conditional means, keeping the actual exponents on the other
+coordinates. These substitutions leave the equations
+\eqref{moments} unchanged, since the function is constant on the
+fibers being averaged. In particular the index 9 now stands for
+the entire pure top state on 3, and similarly for 25 on 5.
+
+Put $a=h[9]$, $b=h[25]$, $c=h[15]$. In each row of the following
+table use the four prices shown, the last one for every prime
+$p\ge11$. An asterisk leaves a value unspecified. With $I$ the
+specified entries, define
+\begin{align*}
+ U^*={}&t\cdot V-L+
+  \sum_{\substack{k\ne0\\k\notin I}}w^*(k)(1-t\cdot u(k))_+
+       +\sum_{k\in I}w^*(k)(1-t\cdot u(k))h(k).
+\end{align*}
+A solution requires $U^*\ge0$.
+\[
+\begin{array}{ccc|cccc|rr}
+\toprule
+ a&b&c&t_3&t_5&t_7&t_p\ (p\ge11)&\#&\text{bound on }U^*\\
+\midrule
+ 0&*&*&1/4&4/9&6/13&1/2&46&<-.02415\\
+ 1&0&*&1/2&1/4&6/13&1/2&36&<-.00619\\
+ 1&1&0&1/2&1/4&6/13&1/2&35&<-.000989\\
+ 1&1&1&7/13&7/13&6/13&6/13&78&<-.000958\\
+\bottomrule
+\end{array}
+\]
+The count is the number of unspecified terms of positive cost.
+These rational inequalities require only degrees one through three,
+counting $2+$ as degree two. At larger degrees the positive part
+is zero since every price is at least $1/4$. For example the
+fixed contribution in the last row is
+\[
+ -\frac{3}{52}-\frac{11}{1040}-\frac1{195}.
+\]
+The pure squares on the ten outer coordinates still contribute
+$\sum_{p\in P_{13},\ p\ge11}1/(13p^2)$ to the positive part.
+The program \texttt{check-squarefree-lower.cjs} evaluates the
+table by \eqref{states}. All four rows contradict the necessary
+condition.
+\end{proof}
+It follows that $n\ge Q_{47}$, as required for the remaining
+lower bound in Theorem~\ref{main}.
+
+\section{The two sign tables}\label{s:upper}
+
+\subsection{Encoding and exact verification}
+The upper bounds use the two binary strings accompanying this
+paper. We give a full specification of their interpretation.
+Use the following lists, in this order,
+\[
+ \begin{split}
+   N_0:\quad &3,5,7,11,13,17,19,23,29,31,37,43,\\
+   N_1:\quad &3,5,7,11,13,17,19,23,29,31,37,41,43,47 .
+ \end{split}
+\]
+In $N_0$ the exponent of 3 is four. Every other exponent in
+the two lists is two. Write $p_i$ for prime number $i$ on the
+relevant list, with indices starting at one, and $e_i=v_{p_i}(N)$.
+Define
+\[
+              I(d)=\sum_{i=1}^r v_{p_i}(d)
+                              \prod_{j<i}(e_j+1).
+\]
+Thus the least significant digit is the exponent of 3. At $d=1$
+put $\epsilon_d=0$. For each $d>1$ read bit $I(d)-1$, with bits
+numbered from zero, least significant first within each byte. A
+set bit gives $-1$ and a clear bit gives $+1$. Padding bits are
+zero. The strings have the following sizes and counts.
+\[
+\begin{array}{llrrr}
+\toprule
+  &\text{file}&\text{bytes}&\#\{d:\epsilon_d=-1\}&
+                              \#\{d:\epsilon_d=1\}\\
+\midrule
+ N_0&\texttt{signs.bin}&110717&439117&446617\\
+ N_1&\texttt{squarefree.bin}&597871&2384698&2398270\\
+\bottomrule
+\end{array}
+\]
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{main}]
+Run over the exponent tuples in the order just specified,
+multiplying the local factors $1$ at zero and
+$p_i^{v-1}(p_i-1)$ at positive $v$. Denote the product by $w$.
+For the sums in \eqref{SJ}, the increments are
+\begin{equation}\label{updates}
+ \Delta S=\epsilon_d w,\qquad
+ \Delta(p_iJ_{p_i})=\epsilon_d
+          \left(vw+\frac{w}{p_i-1}\right)\quad(v>0).
+\end{equation}
+At $v=0$ the second increment is zero. In both strings the
+computations give $S=0$ and $p_iJ_{p_i}=0$ in every position.
+With all signs replaced by $+1$ off $d=1$, the checks give
+$N-1$ and $e_iN$, respectively. The total weights of either sign are
+\[
+ \begin{array}{cr}
+ N_0&114546980707388845210887805012\\
+ N_1&47261180591465279244233422455473512 .
+ \end{array}
+\]
+The programs \texttt{check-minimum.cjs} and
+\texttt{check-squarefree.cjs} implement \eqref{updates}, including
+file length and checksum checks. A second implementation in
+Section~\ref{s:cert} recovers the same zero sums by a product rule.
+Lemma~\ref{equiv} now proves the assertions.
+\end{proof}
+
+\subsection{Finding the tables}\label{s:find}
+We include some details on the construction because assigning the
+largest classes and satisfying the last few integer constraints
+are quite different problems. Only the final bit strings and the
+integer identities above are needed for verification.
+
+Use the vector $v(d)=(w_d,j_1(d),\ldots,j_r(d))$, here numbering
+the moment coordinates by the ordered primes. Starting from the
+all-positive table, the negative classes must sum to half the total
+vector on $d>1$. We fixed the class of units positive and sorted
+the others by decreasing $w_d$. The first phase treated a leading
+segment by mixed integer linear feasibility, with a longer fractional
+segment and the remaining tail held at one half. For $N_0$ the
+initial segments had lengths $160$ and $8000$ including the
+integral part. For $N_1$ they had lengths $110$ and $10000$.
+A sequence of linear programs then incorporated more variables.
+At a vertex of a box cut by $r+1$ equations there are at most
+$r+1$ genuinely fractional entries. We compared their roundings
+using the squared norm $u^\top G^{-1}u$ of the residual $u$,
+where $G$ is the sum of $v(d)v(d)^\top$ over a remaining segment,
+in the same row scaling as $u$.
+
+For the middle ranges we repeatedly recomputed the exact residual,
+chose a band of comparable weights and solved for a correction
+of small Euclidean norm in that band. In the coordinates obtained
+from a Cholesky factor of its Gram matrix we rounded successively,
+choosing the sign that reduced the current error. The inverse
+matrices and numerical choices in these steps are only search
+devices. Failure of a rounding, or infeasibility with a particular
+tail fixed at one half, gives no exclusion of a period.
+
+For the last step take the core primes $3,5,7$. We saved some
+classes supported on them and, for each outer prime $q$, some
+classes $d=qh$ with $h$ supported on the core. They satisfy
+\begin{equation}\label{core}
+ w_{qh}=(q-1)w_h,\quad j_q(qh)=w_h,\quad
+ j_p(qh)=(q-1)j_p(h)\quad(p\mid h).
+\end{equation}
+Thus fixing the negative mass in the $q$ moment fixes the ordinary
+mass of that group, and no other outer moment is affected.
+For $N_0$ we kept 36 pure core classes and 21 choices of $h$ in
+each of nine outer groups. For $N_1$ the corresponding counts
+were 25 and 19 in eleven groups. They result from the cutoffs
+$w_h\le1680$ on the pure core, excluding $h=1$, and $w_h\le120$
+or $w_h\le200$ on the outer groups, including $h=1$.
+After listing subsets at the prescribed weights, only three core
+moments remained. We split the groups into two collections,
+sampled sums in each and matched complementary integer triples.
+The two exact tables resulted from this procedure.
+
+\section{Extending arbitrary sign prescriptions}\label{s:freedom}
+
+We prove a general criterion and then verify its hypotheses for
+the two tables. We use $\sigma_d$ for a fixed witness and write
+$j(d)$ for the column with entries $j_p(d)$. If a set of signs is
+flipped, the change in the signed sums is $-2$ times
+\begin{equation}\label{move}
+                 \sum_{\text{flipped }d}\sigma_d(w_d,j(d)).
+\end{equation}
+We refer to this latter sum as the contribution of the flips.
+By Lemma~\ref{equiv}, the resulting signs form a witness exactly
+when the contribution vanishes.
+
+\subsection{Correcting the integer contributions}
+Write $r=\omega(N)$. Reserve disjoint sets of positions for
+$r+1$ corrections, and use none of them for the initial
+prescription. Suppose the following data are available.
+\begin{enumerate}
+\item The mass correction consists of positions $\sC_0$ for which
+$256\mid w_d$ and $16\mid j_p(d)$ for all $p$. The subset sums of
+$\sigma_d w_d$ on $\sC_0$ cover every multiple of 256 in
+$[-A_0^-,A_0^+]$.
+\item There are integer columns $b_1,\ldots,b_r$ and an integer
+matrix $R$ satisfying
+\begin{equation}\label{inverse}
+                  R[\,b_1\ \cdots\ b_r\,]=2I_r .
+\end{equation}
+Using the $l$th correction set $\sC_l$, one may obtain the
+contribution $(0,m b_l)$ for every multiple $m$ of a fixed
+step $s_l\in\{4,8\}$ in
+$[-A_l^-,A_l^+]$.
+\end{enumerate}
+All the $A$'s are nonnegative. Select rational numbers
+$\lambda_l$ and use the coordinates on contributions,
+initially evaluated on a single unsigned column.
+\begin{equation}\label{shear}
+ z_0(d)=w_d,\qquad
+ z_l(d)=\tfrac12(Rj(d))_l-\lambda_l w_d,\quad 1\le l\le r .
+\end{equation}
+Subtracting a multiple of the mass reduces dispersion in the
+estimates below. After the mass is corrected, this subtraction
+has no effect. By \eqref{inverse} the $l$th moment correction moves
+just coordinate $l$, by $m$.
+
+For $l>0$ let
+\begin{equation}\label{interference}
+ P_l=\sum_{d\in\sC_0}(\sigma_d z_l(d))_+,\qquad
+ Q_l=\sum_{d\in\sC_0}(-\sigma_d z_l(d))_+ .
+\end{equation}
+Every use of the mass correction contributes between $-Q_l$ and
+$P_l$ to coordinate $l$. Put $P_0=Q_0=0$.
+
+Outside all the reserved sets choose two disjoint sets of nonzero
+classes $\sL,\sM$, with $256\mid w_d$ and $16\mid j_p(d)$ on
+$\sM$. Put, for $0\le l\le r$,
+\begin{align}
+ \mu_l&=\tfrac12\sum_{d\in\sL\cup\sM}\sigma_d z_l(d),&
+ a_l&=\tfrac12\sum_{d\in\sL}|z_l(d)|,&
+ v_l&=\tfrac14\sum_{d\in\sM}z_l(d)^2 ,\label{quant}\\
+ g_l&=\min\{A_l^- -\mu_l-a_l-P_l,\ 
+                  A_l^+ +\mu_l-a_l-Q_l\}.
+                  \notag
+\end{align}
+In the second line the minimum includes the error in correcting
+the mass. The minus capacity bounds a positive initial contribution.
+
+The congruences needed on a contribution $(w,j)$ are
+\begin{equation}\label{cong}
+               256\mid w,\qquad 2s_l\mid(Rj)_l\quad(1\le l\le r).
+\end{equation}
+Every individual flip in $\sM$ or $\sC_0$ satisfies them.
+
+\begin{proposition}\label{extend}
+Suppose the data above satisfy
+\begin{equation}\label{cheb}
+        g_l>0\quad(0\le l\le r),\qquad
+        \sum_{l=0}^r 3v_l^2/g_l^4<1/2 .
+\end{equation}
+Suppose there is a set $I\subset\sL$ such that every choice on
+$\sL\setminus I$ has at least $2^\beta$ completions on $I$ for
+which the flips on $\sL$ satisfy \eqref{cong}. Then every choice
+on $\sL\setminus I$ has more than $2^{|\sM|-1+\beta}$
+extensions to witnesses.
+\end{proposition}
+\begin{proof}
+For each completion on $I$, flip independently with probability
+$1/2$ in $\sM$. In each coordinate the contribution so far is
+$\mu_l+\delta_l+X_l$, where $|\delta_l|\le a_l$ and $X_l$ is a
+sum of independent fair signs times $z_l(d)/2$ over $d\in\sM$.
+In particular $\E X_l^2=v_l$. Expansion of the fourth power gives
+\[
+ \E X_l^4=3v_l^2-2\sum_{d\in\sM}(z_l(d)/2)^4\le3v_l^2.
+\]
+By Markov's inequality and a union bound, more than half the
+choices on $\sM$ have $|X_l|<g_l$ simultaneously.
+No independence between coordinates is required.
+
+For each such choice the negative of the mass is in
+$[-A_0^-,A_0^+]$ and is divisible by 256. Use $\sC_0$ to make
+the mass zero. Relations \eqref{cong} still hold. Thus by
+\eqref{shear} each remaining coordinate is an integer multiple
+of $s_l$. By \eqref{interference} and the definition of $g_l$,
+its negative belongs to $[-A_l^-,A_l^+]$.
+We can cancel it independently by $\sC_l$.
+Now \eqref{inverse} gives zero contribution in all original
+coordinates. Distinct choices on $I$ and $\sM$ remain distinct
+in the final table.
+\end{proof}
+
+\subsection{The finite data}\label{s:cert}
+
+We describe how to read the certificate \texttt{reservoirs.json}.
+All its indices are mixed-radix indices $I(d)$ as in
+Section~\ref{s:upper}. The first object refers to $N_0$, the
+second to $N_1$. Each list in the field \texttt{vector} starts
+with a short list $t$ of signed divisors. For clarity we record
+these lists in the order used for \eqref{inverse}.
+\[
+\begin{array}{rlrl}
+\toprule
+ l & t & l & t\\
+\midrule
+ 1&(21,-7,-9)&2 &(15,-3,-9)\\
+ 3&(11,-5,-9)&4 &(11,-3,-15)\\
+ 5&(13,-21)&6 &(17,-5,-13)\\
+ 7&(19,-3,-17)&8 &(23,-3,-25)\\
+ 9&(29,-5,-35)&10&(31,-7,-35)\\
+ 11&(37,-17,-25)& &\\
+\bottomrule
+\end{array}
+\]
+For $N_0$ append $(43,-49)$. For $N_1$ append
+$(41,-55),(43,-49),(47,-5,-49)$.
+Each list satisfies
+\[
+  \sum_i \operatorname{sgn}(t_i)\vp(|t_i|)=0,\qquad
+  b_l=\sum_i\operatorname{sgn}(t_i)j(|t_i|).
+\]
+For instance the first equality in row 1 reads $12-6-6=0$,
+and $b_1=(1,0,1,0,\ldots,0)^\top$.
+
+For each number $I(h)$ in the associated field \texttt{idx}, use
+the group of positions $h|t_i|$, one for each entry of the list.
+For each group we check the relations
+\[
+ (h,|t_i|)=1,\quad h|t_i|\mid N,\quad
+          \sigma_{h|t_i|}=\zeta_h\operatorname{sgn}(t_i),\quad \zeta_h\in\{\pm1\}.
+\]
+In particular each group can be flipped as a whole. The product rule
+\begin{equation}\label{prod}
+  j(ab)=w_a j(b)+w_b j(a),\qquad (a,b)=1,
+\end{equation}
+implies that its contribution is $(0,\zeta_h\vp(h)b_l)$. All groups
+are disjoint, including across different lists, and avoid the
+single positions indexed by \texttt{mass}. The latter form
+$\sC_0$. The fields \texttt{R} and \texttt{c} specify $R$ in
+\eqref{inverse} and $\lambda_l=\texttt{c}[l]/10000$ in list
+order, respectively.
+
+Here is the exact subset-sum check. For a moment list divide its
+numbers $\zeta_h\vp(h)$ by \texttt{step}, the step $s_l$.
+For the mass list divide $\sigma_d w_d$ by 256. Verify all
+divisions. For the first \texttt{n0} numbers in each list compute
+the set of attainable sums, starting from $\{0\}$ and replacing a
+set $T$ by $T\cup(T+b)$ on reading the number $b$.
+Take the largest interval of consecutive integers through zero
+in this set. From then on, if the current interval is $[-u,v]$,
+check $|b|\le u+v+1$. The interval and its translate then cover
+\[
+                  [-u+\min(0,b),\,v+\max(0,b)]\cap\Z .
+\]
+After restoring the divisor, the two endpoints give
+$-A_l^-,A_l^+$. These checks use only groups with the required sign pattern
+already present in the original witness.
+\subsection{The classes for prescribing signs}
+
+Exclude the correction sets and $d=1$. In
+\texttt{reservoirs.json} let $B_*,W_*$ be the integers in the
+fields \texttt{B} and \texttt{W}. Set $\nu=105$ for $N_0$ and
+$\nu=104$ for $N_1$. On the remaining classes take
+\begin{align*}
+ \sL&=\{d:w_d\le B_*\}\ \cup\
+       \{d:100w_d\le101B_*,\ 256\mid w_d\},\\
+ \sM&=\{d:101B_*<100w_d\le\nu W_*,\ 256\mid w_d\}.
+\end{align*}
+For our primes $v_2(p-1)\le4$. Thus $256\mid w_d$ implies
+$16\mid j_p(d)$ for all $p$, since $p$ is odd.
+
+We will prescribe the signs on $\sL\setminus I$. First we specify
+the set $I$. On each pure axis of length $e_p$, take the pairs
+\[
+                 (p^u,p^{u+e_p/2}),\qquad 1\le u\le e_p/2 .
+\]
+Put just the first member of each pair into $I$. For all the mixed
+classes in the following lists, put every member in $I$. The numbers
+are the actual divisors $d$, not the indices $I(d)$ from the binary
+encoding. The letters $A,B,C,D$ refer only to these lists.
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+ & $N_0$\\
+\midrule
+$A$&$15,21,33,39,51,57,63,69,77,87,93,111,129$\\
+$B$&$65,85,145,285$\\
+$C$&$(75,55),(115,95),(117,91),(155,135),$\\
+   &$(215,175),(247,143),(363,99)$\\
+$D$&$7161,195,2145,255$\\
+\midrule
+ & $N_1$\\
+\midrule
+$A$&$15,21,33,39,51,57,63,69,77,87,93,111,123,129,141$\\
+$B$&$65,145,165,185,221,1025$\\
+$C$&$(45,35),(75,55),(115,95),(117,91),(175,155),$\\
+   &$(225,215),(245,235),(247,143),(363,99)$\\
+$D$&$5313,455,1845,255$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lifting}
+These choices of $I$ have sizes 48 and 57, respectively. For
+each prescription off $I$ in $\sL$, the number of completions on
+$I$ satisfying \eqref{cong} is at least 32 and 128, respectively.
+\end{lemma}
+\begin{proof}
+All positions listed, including both members of every pure pair,
+are distinct and in $\sL$. Set the flip bit on the first member
+of each pure pair equal to the bit on the second. The original
+signs of the two are opposite. Their combined signed mass and
+all their combined signed moments are multiples of four.
+This follows also from $j_p(p^u)\equiv1\bmod4$ and
+$\vp(p^u)\equiv p-1\bmod4$ for odd $p$.
+
+For any mixed divisor $d$, both $w_d$ and each component of
+$Rj(d)$ are divisible by four. Indeed, each moment is even and
+the only row of $R$ with odd entries is the second, where they
+are precisely the columns $p\equiv3\bmod4$. With three or more
+prime factors, each moment is divisible by four. With two prime
+factors both congruent to 3, their moments are both 2 modulo 4.
+If one prime is congruent to 1, the moment on the other prime is
+divisible by four. This proves the assertion.
+
+It follows that we may take the signed vectors
+\[
+ u_d=\tfrac14\sigma_d(w_d,Rj(d))\pmod{(64,s_1/2,\ldots,s_r/2)}
+\]
+on mixed positions. Use the corresponding combined vector on
+each pure pair, adding before division. To obtain \eqref{cong},
+the sum of the selected vectors must vanish in these moduli.
+For $N_0$ the steps $s_1,s_{11}$ are 4 and the others are 8.
+For $N_1$ all steps are 8.
+
+For each pair $(a,b)$ in $C$ choose a relation between its flip
+bits, either $(x,x)$ or $(x,1-x)$. Its contribution is,
+respectively,
+\[
+              x(u_a+u_b),\qquad u_b+x(u_a-u_b).
+\]
+Before solving even the first bit, include the constant $u_b$ in
+every case of the second type. The following are the columns used
+to solve the successive binary digits.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+bit & columns & rank for $N_0$ & rank for $N_1$\\
+\midrule
+0 & single columns of $A$ &13&15\\
+1 & single columns of $B$ and paired columns of $C$ &11&15\\
+2 through 5 & the four single columns of $D$, in order &1 each&1 each\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ranks in the middle row hold for 32 of the $2^7$ and
+128 of the $2^9$ choices of relations, respectively.
+To check the ranks on bit $j$, reduce the coordinates to
+nonnegative residues in their moduli. Check that all entries of
+the indicated columns are divisible by $2^j$. Divide by $2^j$,
+reduce modulo two and use binary elimination. The computed rank
+equals the number of moduli greater than $2^j$.
+
+Consequently, at each bit one can correct the actual residue in
+all active coordinates simultaneously. No lower digit changes.
+Use integer addition to recompute the residue before treating the
+next digit, so that carries are included. Every successful choice
+of the relations gives a different completion, since the exclusive
+or of the final flip bits in each pair recovers its relation.
+The sizes of $I$ are $13+13+4+14+4$ and $14+15+6+18+4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{free}]
+The following counts and bounds follow from \eqref{quant}, rounding
+each summand $3v_l^2/g_l^4$ up to a multiple of $10^{-10}$.
+\[
+\begin{array}{lrr}
+\toprule
+ &N_0&N_1\\
+\midrule
+ B_*&6\cdot10^{16}&4\cdot10^{21}\\
+ W_*&16\cdot10^{18}&165\cdot10^{22}\\
+ \#\text{ correction positions}&2887&3995\\
+ |\sL|&669534&4162675\\
+ |\sM|&142495&449777\\
+ |I|&48&57\\
+ \beta&5&7\\
+ \text{upper bound on }\sum_l3v_l^2/g_l^4&.4884874072&.4842102612\\
+\bottomrule
+\end{array}
+\]
+The program \texttt{check-freedom.cjs} checks the sign patterns,
+disjointness, \eqref{inverse}, the intervals, Lemma~\ref{lifting}
+and \eqref{cheb}, including positivity of every $g_l$.
+For the full table it splits the list of primes in two for
+\eqref{prod}, subtracting the multiple of the mass in
+\eqref{shear} on just one side. The coordinates with $l>0$
+are multiplied by $10000$ throughout to use integers. This
+calculation also gives zero for the signed total in every
+transformed coordinate. Proposition~\ref{extend} gives
+$s=|\sL|-|I|$ and $h=|\sM|-1+\beta$, as required.
+\end{proof}
+\section{Questions and reproducibility}\label{s:end}
+
+At either minimum, what is the largest possible number of
+freely prescribable signs? One upper bound follows from the
+pure prime powers. Each coefficient $j_p(p^u)$ for $u>1$ is
+larger than the sum $(u-1)p^{u-2}$ of its predecessors.
+Once the mixed signs have been fixed, the equation $J_p=0$
+determines the signs on this axis uniquely if a solution exists.
+Consequently
+\[
+     s\le\log_2 H(N)\le \tau(N)-1-\sum_{p\mid N}e_p
+\]
+for any set of $s$ freely prescribable signs. Sharpening these
+bounds at a given period would require more information about
+the interaction between different axes.
+
+\paragraph{Verification files.}
+The five programs use only standard modules of Node.js.
+The files in the first two rows below have no data dependency.
+The file \texttt{SHA256SUMS} lists checksums of the paper, source,
+programs and data. The checksums of both binary strings are also
+embedded in their direct verifiers.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Program&Calculation\\
+\midrule
+\texttt{check-support.cjs}&Prime sets and the eleven-prime exclusion\\
+\texttt{check-squarefree-lower.cjs}&The four bounds for a squarefree root\\
+\texttt{check-minimum.cjs}&The table in \texttt{signs.bin}\\
+\texttt{check-squarefree.cjs}&The table in \texttt{squarefree.bin}\\
+\texttt{check-freedom.cjs}&Both tables and \texttt{reservoirs.json}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Acknowledgment and disclosure.}
+The initial investigation of logarithmic terms in this problem
+arose during a study of \cite{ATC}, as described in \cite{Lu1}.
+All results here are independent of the assertions of that preprint.
+OpenAI's Codex assisted in developing the mathematical arguments,
+constructing the tables, writing and testing the verification
+programs and preparing the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+
+\bibitem{An}
+P. Anand, \emph{Erd\H{o}s Periodic Dirichlet Series},
+Zenodo record, 19 December 2026. \doi{10.5281/zenodo.25402539}.
+Restricted access, public metadata only.
+
+\bibitem{Bh}
+A. Bharadwaj, \emph{On primitivity and vanishing of Dirichlet series},
+Michigan Math. J. \textbf{75} (2025), 725--759.
+\doi{10.1307/mmj/20226269}. See also \arxiv{2204.03674}.
+
+\bibitem{CM}
+T. Chatterjee and M. R. Murty, \emph{On a conjecture of Erd\H{o}s
+and certain Dirichlet series}, Pacific J. Math. \textbf{275} (2015),
+103--113. \doi{10.2140/pjm.2015.275.103}.
+
+\bibitem{L}
+A. E. Livingston, \emph{The series $\sum_{n=1}^{\infty}f(n)/n$
+for periodic $f$}, Canad. Math. Bull. \textbf{8} (1965), 413--432.
+\doi{10.4153/CMB-1965-029-2}.
+
+\bibitem{Lu1}
+Z. Lu, \emph{A counterexample to Erd\H{o}s's conjecture on periodic
+harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/443efa0b77c203b070a8d3b5ecd1327df0b4c7b0/number-theory/erdos-periodic-series}{Archived version with arithmetic checks}.
+
+\bibitem{Lu2}
+Z. Lu, \emph{The least exceptional period and two counting laws
+for Erd\H{o}s's periodic harmonic series}, companion preprint, 2027.
+\href{https://github.com/ZEHUALU22/mathematics-research/tree/4e5ade1590b82b4f1fe64f8819ae78becb8e9b76/number-theory/exceptional-periods}{Archived version with arithmetic checks}.
+
+\bibitem{O}
+T. Okada, \emph{On a certain infinite series for a periodic
+arithmetical function}, Acta Arith. \textbf{40} (1982), 143--153.
+\doi{10.4064/aa-40-2-143-153}.
+
+\bibitem{ATC}
+OpenAI, \emph{Periods, special values, and the choice of arithmetic
+tensor curve}, The arithmetic tensor curve, Paper XXIX,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.pdf}{30 December 2026 edition}.
+
+\bibitem{P}
+S. Pathak, \emph{Distribution and non-vanishing of special values of
+$L$-series attached to Erd\H{o}s functions}, Int. J. Number Theory
+\textbf{15} (2019), 1449--1462. \doi{10.1142/S1793042119500829}.
+See also \arxiv{1909.03972}.
+\end{thebibliography}
+\end{document}
